@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-243 (2026-12-01) — 手机端改七步：例词并入电打，新增选结构、数笔画、第几笔 -->
+<!-- 斑斓部件 · 部件联动-244 (2026-12-01) — 电脑端也改成一页一步（七步），结构题只用左右/上下，书写页加笔顺参考图 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-243">
+<meta name="version" content="部件联动-244">
 <title>斑斓练字 · HSK 3.0</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -239,6 +239,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .quiz-content{display:none;flex:1;width:100%;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:calc(14px*var(--ui-scale))}
 .quiz-char{display:flex;align-items:center;justify-content:center;width:calc(92px*var(--ui-scale));height:calc(92px*var(--ui-scale));padding:4px;background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:9px;color:#243a30;font-size:calc(3.4rem*var(--ui-scale));font-family:'Kaiti SC','STKaiti','KaiTi','楷体',serif;box-sizing:border-box}
 .quiz-char svg{width:100%;height:100%}
+.first-stroke-prompt .fs-n{color:#8b2c2c;font-style:normal;font-weight:700;font-size:1.15em}   /* ★ 244：第几笔的数字用猪肝红 */
 .quiz-prompt,.first-stroke-prompt{color:#fff;text-align:center;font-size:calc(1.15rem*var(--ui-scale));line-height:1.4}
 .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(12px*var(--ui-scale));width:min(100%,calc(430px*var(--ui-scale)))}
 .quiz-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:calc(96px*var(--ui-scale));padding:calc(8px*var(--ui-scale));border:1.5px solid rgba(255,255,255,.35);border-radius:10px;background:#97a99f;color:#243a30;font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
@@ -255,6 +256,11 @@ body::before{content:'';position:fixed;inset:0;background:
 /* 书写练习字台：白底 + 米字格 + HanziWriter + 打勾层 */
 .write-stage{position:relative;width:calc(240px*var(--ui-scale)*var(--write-boost,1));height:calc(240px*var(--ui-scale)*var(--write-boost,1));background:#ffffff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,0.12)}
 .write-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.write-ref{display:none}   /* ★ 部件联动-244：书写参考图，仅电脑端一页一步时显示 */
+.write-ref svg{width:100%;height:100%;display:block}
+.write-ref .grid-line{stroke:#6a6a6a;stroke-width:4.2;stroke-dasharray:8,4;fill:none}
+.write-ref .stroke-num-circle{stroke:#fff;stroke-width:1.5}
+.write-ref .stroke-num-text{fill:#fff;font-family:Arial,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
 .write-grid .grid-line{stroke:#6a6a6a;stroke-width:4.2;stroke-dasharray:8,4;fill:none}
 #write-target{position:absolute;inset:0;width:100%;height:100%;z-index:2;background:transparent;touch-action:none}
 #write-target svg{width:100%;height:100%}
@@ -1409,6 +1415,89 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 @media(max-width:768px){.desktop-only,body.lang-mode-en .lang-swap>.desktop-only,body.lang-mode-ar .lang-swap>.desktop-only{display:none!important}}
 @media(min-width:769px){.mobile-only,body.lang-mode-en .lang-swap>.mobile-only,body.lang-mode-ar .lang-swap>.mobile-only{display:none!important}.step-title-zh.desktop-only,.step-title-en.desktop-only{display:inline!important}.desktop-example-box.desktop-only,.desktop-typing.desktop-only{display:flex!important}}
 @media print{.lang-switcher{display:none !important}}
+/* ════════════════════════════════════════════════
+   ★ 部件联动-244：电脑端练字页也改成「一页一步」（与手机端同一套七步）
+   大卡片居中 + 内容整体放大；只作用于 .practice-layout.wizard，手机端规则不动
+   ════════════════════════════════════════════════ */
+@media(min-width:769px){
+  .practice-layout.wizard{display:block!important;width:min(1040px,78vw);margin:0 auto;
+    height:calc(100vh - var(--dwiz-top,200px) - var(--wiz-h,78px) - 18px)!important;min-height:280px;overflow:hidden}
+  .practice-layout.wizard > .char-panel,
+  .practice-layout.wizard > .structure-panel,
+  .practice-layout.wizard > .word-panel,
+  .practice-layout.wizard > .quiz-panel{display:none!important;box-sizing:border-box;width:100%;height:100%;overflow:hidden;margin:0}
+  .practice-layout.wizard[data-step="1"] > .char-panel,
+  .practice-layout.wizard[data-step="3"] > #struct-quiz-box,
+  .practice-layout.wizard[data-step="4"] > .structure-panel,
+  .practice-layout.wizard[data-step="5"] > #stroke-count-box,
+  .practice-layout.wizard[data-step="2"] > .word-panel,
+  .practice-layout.wizard[data-step="6"] > .word-panel,
+  .practice-layout.wizard[data-step="7"] > .word-panel{display:flex!important}
+  /* ① 拼音页：例词已并入②，这里不再显示例词框 */
+  .practice-layout.wizard #desktop-example-box{display:none!important}
+  /* 右栏三框：每页只显示当前那一个，并占满卡片 */
+  .practice-layout.wizard .word-panel{flex-direction:column}
+  .practice-layout.wizard .word-panel>.word-box,
+  .practice-layout.wizard .word-panel>.first-stroke-box,
+  .practice-layout.wizard .word-panel>.write-box{display:none!important}
+  .practice-layout.wizard[data-step="2"] .word-panel>.word-box,
+  .practice-layout.wizard[data-step="6"] .word-panel>.first-stroke-box,
+  .practice-layout.wizard[data-step="7"] .word-panel>.write-box{display:flex!important;flex:1 1 auto;height:100%}
+  /* 步骤标题 / 锁定提示：用七步编号那套 */
+  .practice-layout.wizard .desktop-step-label{display:none!important}
+  .practice-layout.wizard span.mobile-step-label{display:inline!important}
+  .practice-layout.wizard p.mobile-step-label{display:block!important}
+  .practice-layout.wizard .first-stroke-prompt.mobile-only{display:block!important}
+  /* ② 例词电打：白框 = 例词 + 拼音 + 红色翻译；灰框只留横线；用底部「下一步」检查 */
+  .practice-layout.wizard .desktop-typing-top{display:none!important}
+  .practice-layout.wizard #desktop-typing > span.mobile-only{display:inline!important}
+  .practice-layout.wizard .typing-ex-card.mobile-only{display:flex!important;flex-direction:column;align-items:center;gap:calc(4px*var(--ui-scale));background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:12px;padding:calc(8px*var(--ui-scale)) calc(26px*var(--ui-scale)) calc(10px*var(--ui-scale));flex-shrink:0}
+  .practice-layout.wizard .typing-ex-card .typing-answer-hint{display:flex;background:transparent;border:0;padding:0;margin:0;font-size:calc(2.5rem*var(--ui-scale))}
+  .practice-layout.wizard .typing-ex-py{font-size:calc(1.6rem*var(--ui-scale));color:#243a30;line-height:1.15}
+  .practice-layout.wizard .typing-ex-en{font-size:calc(1.3rem*var(--ui-scale));color:#8b2c2c;font-family:Georgia,serif;font-style:italic;line-height:1.15}
+  .practice-layout.wizard #skip-btn{position:static!important;margin-top:auto!important}   /* ① Skip 不再悬浮盖住拼音选项 */
+  /* 内容放不下时往下溢出（不往上盖住标题），这样自动缩放才量得到 */
+  .practice-layout.wizard .quiz-content,
+  .practice-layout.wizard .first-stroke-content,
+  .practice-layout.wizard .desktop-typing.typing-ready{justify-content:safe center!important}
+  /* 标题条不跟着放大（只放大题目内容） */
+  .practice-layout.wizard .step-title{font-size:1.15rem!important;margin-bottom:12px!important}
+  .practice-layout.wizard .typing-prompt .typing-pinyin,
+  .practice-layout.wizard .typing-prompt .typing-translation,
+  .practice-layout.wizard .typing-check{display:none!important}
+  .practice-layout.wizard .typing-prompt{min-height:calc(110px*var(--ui-scale));width:min(100%,calc(560px*var(--ui-scale)))}
+  .practice-layout.wizard .desktop-typing.typing-ready{justify-content:center}
+  /* 新题页：在大卡片里选项排得更开 */
+  .practice-layout.wizard .quiz-options,
+  .practice-layout.wizard .first-stroke-options{width:min(100%,calc(560px*var(--ui-scale)));gap:calc(14px*var(--ui-scale))}
+  .practice-layout.wizard .first-stroke-option{min-height:calc(112px*var(--ui-scale))}
+  .practice-layout.wizard .first-stroke-option svg{height:calc(88px*var(--ui-scale))}
+  .practice-layout.wizard .first-stroke-char{width:calc(92px*var(--ui-scale));height:calc(92px*var(--ui-scale));font-size:calc(3.4rem*var(--ui-scale))}
+  .practice-layout.wizard .first-stroke-content{justify-content:center;gap:calc(16px*var(--ui-scale))}
+  /* ⑦ 书写：左边彩虹笔顺参考图，右边米字格书写（同样大小） */
+  .practice-layout.wizard[data-step="7"] .word-panel>.write-box{display:grid!important;grid-template-columns:auto auto;grid-template-rows:auto 1fr auto;column-gap:calc(40px*var(--ui-scale));justify-content:center;align-items:center}
+  .practice-layout.wizard[data-step="7"] .write-box>.step-title,
+  .practice-layout.wizard[data-step="7"] .write-box>#write-locked{grid-column:1/-1}
+  .practice-layout.wizard[data-step="7"] .write-ref.on{display:block;grid-column:1;grid-row:2;width:calc(240px*var(--ui-scale)*var(--write-boost,1));height:calc(240px*var(--ui-scale)*var(--write-boost,1));background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.12)}
+  .practice-layout.wizard[data-step="7"] .write-box>#write-stage{grid-column:2;grid-row:2;margin:0!important}
+  .practice-layout.wizard[data-step="7"] .write-box>#write-reset-btn{grid-column:2;grid-row:3;justify-self:center}
+  /* 按钮只对颜色 / 位移做动画，不对大小做动画（否则自动缩放时按钮会「缩→放→缩」地晃） */
+  .practice-layout.wizard .pinyin-btn,
+  .practice-layout.wizard .play-circle-btn,
+  .practice-layout.wizard .stroke-ctrl-btn,
+  .practice-layout.wizard .first-stroke-option{transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s!important}
+  /* 练习时整页不滚动（否则输入框获得焦点、换字回顶时页面会上下滑一下） */
+  .main-content:has(#practice-screen:not([style*="none"]) .practice-layout.wizard){min-height:0!important;padding-bottom:0!important}
+  html:has(#practice-screen:not([style*="none"]) .practice-layout.wizard),
+  body:has(#practice-screen:not([style*="none"]) .practice-layout.wizard){overflow:hidden}
+  /* 底部步骤条（电脑端同样固定在底部，居中限宽） */
+  #wizard-nav{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;align-items:center;gap:6px;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(1040px,78vw);box-sizing:border-box;z-index:1200;padding:10px 14px;background:rgba(20,40,30,0.94);border-radius:14px 14px 0 0;border:1px solid rgba(255,255,255,0.16);border-bottom:0}
+  #wizard-nav .wizard-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0}
+  #wizard-nav .wdot{min-width:0;width:100%;padding:6px 0}
+  #wizard-nav .wdot b{font-size:1.35rem}
+  #wizard-nav .wdot i{font-size:.78rem}
+  #wizard-nav .wiz-btn{justify-content:center;font-size:1rem;padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -1481,7 +1570,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         <div class="struct-card-name">独体字</div>
         <div class="lang-swap-block"><div class="struct-card-en lang-en">Single-component</div><div class="struct-card-en lang-ar" dir="rtl">مفرد</div></div>
         <div class="struct-card-ex">口、大</div></div></div></div>
-      <div class="sg" style="flex:2;background:#685b63"><div class="sg-label">2 左右<span class="lang-swap-block"><span class="lang-en">Left-right</span><span class="lang-ar" dir="rtl">يسار-يمين</span></span></div><div class="sg-row"><div class="struct-card">
+      <div class="sg sg-solo" style="flex:1;background:#685b63"><div class="sg-label">2 左右<span class="lang-swap-block"><span class="lang-en">Left-right</span><span class="lang-ar" dir="rtl">يسار-يمين</span></span></div><div class="sg-row"><div class="struct-card">
         <div class="struct-card-num">①</div>
         <svg class="struct-card-svg" viewBox="0 0 48 48">
           <rect x="6" y="6" width="16" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
@@ -1489,17 +1578,8 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         </svg>
         <div class="struct-card-name">左右结构</div>
         <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-right</div><div class="struct-card-en lang-ar" dir="rtl">يسار-يمين</div></div>
-        <div class="struct-card-ex">你、好</div></div><div class="struct-card">
-        <div class="struct-card-num">②</div>
-        <svg class="struct-card-svg" viewBox="0 0 48 48">
-          <rect x="4" y="6" width="10" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
-          <rect x="19" y="6" width="10" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)" stroke-dasharray="3,2"/>
-          <rect x="34" y="6" width="10" height="36" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
-        </svg>
-        <div class="struct-card-name">左中右结构</div>
-        <div class="lang-swap-block"><div class="struct-card-en lang-en">Left-middle-right</div><div class="struct-card-en lang-ar" dir="rtl">يسار-وسط-يمين</div></div>
-        <div class="struct-card-ex">班、街</div></div></div></div>
-      <div class="sg" style="flex:2;background:rgba(20,40,30,0.55)"><div class="sg-label">3 上下<span class="lang-swap-block"><span class="lang-en">Up-down</span><span class="lang-ar" dir="rtl">أعلى-أسفل</span></span></div><div class="sg-row"><div class="struct-card">
+        <div class="struct-card-ex">你、好</div></div></div></div>
+      <div class="sg sg-solo" style="flex:1;background:rgba(20,40,30,0.55)"><div class="sg-label">3 上下<span class="lang-swap-block"><span class="lang-en">Up-down</span><span class="lang-ar" dir="rtl">أعلى-أسفل</span></span></div><div class="sg-row"><div class="struct-card">
         <div class="struct-card-num">①</div>
         <svg class="struct-card-svg" viewBox="0 0 48 48">
           <rect x="6" y="6" width="36" height="16" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
@@ -1507,16 +1587,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         </svg>
         <div class="struct-card-name">上下结构</div>
         <div class="lang-swap-block"><div class="struct-card-en lang-en">Up-down</div><div class="struct-card-en lang-ar" dir="rtl">أعلى-أسفل</div></div>
-        <div class="struct-card-ex">爸、家</div></div><div class="struct-card">
-        <div class="struct-card-num">②</div>
-        <svg class="struct-card-svg" viewBox="0 0 48 48">
-          <rect x="6" y="4" width="36" height="10" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
-          <rect x="6" y="19" width="36" height="10" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.2)" stroke-dasharray="3,2"/>
-          <rect x="6" y="34" width="36" height="10" rx="2" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" fill="rgba(255,255,255,0.12)"/>
-        </svg>
-        <div class="struct-card-name">上中下结构</div>
-        <div class="lang-swap-block"><div class="struct-card-en lang-en">Upper-middle-lower</div><div class="struct-card-en lang-ar" dir="rtl">أعلى-وسط-أسفل</div></div>
-        <div class="struct-card-ex">草、意</div></div></div></div>
+        <div class="struct-card-ex">爸、家</div></div></div></div>
       <div class="sg" style="flex:6;background:#827560"><div class="sg-label">4 半包围<span class="lang-swap-block"><span class="lang-en">Semi-enclosed</span><span class="lang-ar" dir="rtl">شبه محاط</span></span></div><div class="sg-row"><div class="struct-card struct-card-guide">
         <!-- 部件-203:墨舟指定只给这张卡加「呼吸光晕+点我贴纸+箭头」引导(点卡片弹拼字演示,学生不知道能点) -->
         <span class="struct-guide" aria-hidden="true"><span class="struct-guide-sticker">点我<span class="lang-swap"><span class="lang-en">Click me</span><span class="lang-ar" dir="rtl">اضغطني</span></span></span><svg class="struct-guide-arrow" viewBox="0 0 24 24"><path d="M19 3 C16 9 12 13 7 16" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M11 16.6 L6.2 16.9 L8.4 12.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1764,6 +1835,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
               <div style="font-size:3.3rem;margin-bottom:15px">🔒</div>
               <p class="desktop-step-label" style="font-size:1.32rem;text-align:center;line-height:1.5">先选出第一笔画<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ⑤ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ⑤ أولاً</span></span></p><p class="mobile-step-label" style="font-size:1.32rem;text-align:center;line-height:1.5">先选出第几笔<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ⑥ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ⑥ أولاً</span></span></p>
             </div>
+            <div class="write-ref" id="write-ref" aria-hidden="true"></div>
             <div class="write-stage" id="write-stage" style="display:none" oncontextmenu="return false">
               <svg class="write-grid" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
                 <line x1="0" y1="512" x2="1024" y2="512" class="grid-line"/>
@@ -1863,7 +1935,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-243 ✦ 手机端改七步：例词并入电打，新增选结构、数笔画、第几笔','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-244 ✦ 电脑端也改成一页一步（七步），结构题只用左右/上下，书写页加笔顺参考图','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -1970,7 +2042,7 @@ const CHAR_DB = {
   '家':{py:'jiā',en:'home / family',structure:'tb',components:['宀','豕'],compNames:['宝盖','豕'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9]],words:[{w:'家庭',py:'jiātíng',en:'family',lv:2}]},
   '客':{py:'kè',en:'guest',structure:'tb',components:['宀','各'],compNames:['宝盖','各'],splitRanges:[[0,1,2],[3,4,5,6,7,8]],words:[{w:'客人',py:'kèrén',en:'guest',lv:2}]},
   '字':{py:'zì',en:'character',structure:'tb',components:['宀','子'],compNames:['宝盖','子'],splitRanges:[[0,1,2],[3,4,5]],words:[{w:'汉字',py:'Hànzì',en:'Chinese character',lv:1}]},
-  '学':{py:'xué',en:'to study',structure:'tmb',components:['⺌','冖','子'],compNames:['小字头','秃宝盖','子'],splitRanges:[[0,1,2],[3,4],[5,6,7]],words:[{w:'学习',py:'xuéxí',en:'study; learn',lv:1}]},
+  '学':{py:'xué',en:'to study',structure:'tb',components:['学_t','子'],compNames:['学字头','子'],splitRanges:[[0,1,2,3,4],[5,6,7]],words:[{w:'学习',py:'xuéxí',en:'study; learn',lv:1}]},
   '早':{py:'zǎo',en:'early / morning',structure:'tb',components:['日','十'],compNames:['日','十'],splitRanges:[[0,1,2,3],[4,5]],words:[{w:'早上',py:'zǎoshang',en:'morning',lv:1}]},
   '星':{py:'xīng',en:'star',structure:'tb',components:['日','生'],compNames:['日','生'],splitRanges:[[0,1,2,3],[4,5,6,7,8]],words:[{w:'星期',py:'xīngqī',en:'week',lv:1}]},
   '是':{py:'shì',en:'to be',structure:'tb',components:['日','疋'],compNames:['日','疋'],splitRanges:[[0,1,2,3],[4,5,6,7,8]],words:[{w:'是的',py:'shì de',en:'yes; that\'s right',lv:1}]},
@@ -1992,7 +2064,7 @@ const CHAR_DB = {
   '会':{py:'huì',en:'can / meeting',structure:'tb',components:['人','云'],compNames:['人','云'],splitRanges:[[0,1],[2,3,4,5]],words:[{w:'开会',py:'kāi huì',en:'hold a meeting',lv:1}]},
   '雪':{py:'xuě',en:'snow',structure:'tb',components:['雨','彐'],compNames:['雨字头','彐(下部)'],compNames:['雨字头','彐(下部)'],splitRanges:[[0,1,2,3,4,5,6,7],[8,9,10]],words:[{w:'下雪',py:'xià xuě',en:'it snows',lv:1}]},
   '喜':{py:'xǐ',en:'happy / like',structure:'tb',components:['壴','口'],compNames:['壴(上部)','口'],splitRanges:[[0,1,2,3,4,5,6,7,8],[9,10,11]],words:[{w:'喜欢',py:'xǐhuan',en:'like; be fond of',lv:1}]},
-  '班':{py:'bān',en:'class / shift',structure:'lcr',components:['王','刀','王'],compNames:['王','刀','王'],splitRanges:[[0,1,2,3],[4,5],[6,7,8,9]],words:[{w:'上班',py:'shàng bān',en:'go to work',lv:1}]},
+  '班':{py:'bān',en:'class / shift',structure:'lr',components:['王','班_r'],compNames:['王','刀王'],splitRanges:[[0,1,2,3],[4,5,6,7,8,9]],words:[{w:'上班',py:'shàng bān',en:'go to work',lv:1}]},
   // ── 全包围 ──
   '国':{py:'guó',en:'country',structure:'full',components:['囗','玉'],compNames:['国框','玉'],splitRanges:[[0,1,7],[2,3,4,5,6]],words:[{w:'中国',py:'Zhōngguó',en:'China',lv:1}]},
   '回':{py:'huí',en:'to return',structure:'full',components:['囗','口'],compNames:['大口','小口'],splitRanges:[[0,1,5],[2,3,4]],words:[{w:'回来',py:'huí lái',en:'come back',lv:1}]},
@@ -2051,10 +2123,10 @@ const CHAR_DB = {
   '写':{py:'xiě',en:'to write',structure:'tb',components:['冖','与'],compNames:['秃宝盖','与'],splitRanges:[[0,1],[2,3,4]],words:[{w:'写字',py:'xiě zì',en:'write',lv:1}]},
   '识':{py:'shí',en:'to know; recognize',structure:'lr',components:['讠','只'],compNames:['言旁','只'],splitRanges:[[0,1],[2,3,4,5,6]],words:[{w:'认识',py:'rèn shi',en:'know',lv:1}]},
   '视':{py:'shì',en:'to see; vision',structure:'lr',components:['礻','见'],compNames:['示旁','见'],splitRanges:[[0,1,2,3],[4,5,6,7]],words:[{w:'电视',py:'diàn shì',en:'TV',lv:1}]},
-  '觉':{py:'jué',en:'to feel; sense',structure:'tmb',components:['⺌','冖','见'],compNames:['小字头','秃宝盖','见'],splitRanges:[[0,1,2],[3,4],[5,6,7,8]],words:[{w:'觉得',py:'jué de',en:'feel',lv:1}]},
+  '觉':{py:'jué',en:'to feel; sense',structure:'tb',components:['觉_t','见'],compNames:['学字头','见'],splitRanges:[[0,1,2,3,4],[5,6,7,8]],words:[{w:'觉得',py:'jué de',en:'feel',lv:1}]},
   '谁':{py:'shéi',en:'who',structure:'lr',components:['讠','隹'],compNames:['言旁','隹'],splitRanges:[[0,1],[2,3,4,5,6,7,8,9]],words:[{w:'是谁',py:'shì shéi',en:'who is it',lv:1}]},
   '得':{py:'de',en:'(structural particle)',structure:'lr',components:['彳','㝵'],compNames:['双人旁','㝵'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9,10]],words:[{w:'觉得',py:'jué de',en:'feel',lv:1}]},
-  '兴':{py:'xìng',en:'interest; mood',structure:'tmb',components:['⺌','一','八'],compNames:['小字头','一','八'],splitRanges:[[0,1,2],[3],[4,5]],words:[{w:'高兴',py:'gāo xìng',en:'happy',lv:1}]},
+  '兴':{py:'xìng',en:'interest; mood',structure:'tb',components:['兴_t','八'],compNames:['上部','八'],splitRanges:[[0,1,2,3],[4,5]],words:[{w:'高兴',py:'gāo xìng',en:'happy',lv:1}]},
   '休':{py:'xiū',en:'rest',structure:'lr',components:['亻','木'],compNames:['人旁','木'],splitRanges:[[0,1],[2,3,4,5]],words:[{w:'休息',py:'xiū xi',en:'rest',lv:1}]},
   '息':{py:'xī',en:'breath; rest',structure:'tb',components:['自','心'],compNames:['自','心'],splitRanges:[[0,1,2,3,4,5],[6,7,8,9]],words:[{w:'休息',py:'xiū xi',en:'rest',lv:1}]},
   '爱':{py:'ài',en:'to love',structure:'tb',components:['爱_p0','爱_p1'],compNames:['爪字头','友'],strokeDemoDistractors:['爱_d0','爱_d1','爱_d2','爱_d3'],words:[{w:'爱好',py:'ài hào',en:'hobby',lv:1}]},
@@ -2064,7 +2136,7 @@ const CHAR_DB = {
   '再':{py:'zài',en:'again',structure:'whole',components:['再'],compNames:['再'],words:[{w:'再见',py:'zài jiàn',en:'goodbye'}]},
   '怎':{py:'zěn',en:'how',structure:'tb',components:['乍','心'],compNames:['乍','心'],splitRanges:[[0,1,2,3,4],[5,6,7,8]],words:[{w:'怎么',py:'zěn me',en:'how',lv:1}]},
   '床':{py:'chuáng',en:'bed',structure:'lu',components:['广','木'],compNames:['广字旁','木'],splitRanges:[[0,1,2],[3,4,5,6]],words:[{w:'起床',py:'qǐ chuáng',en:'get up',lv:1}]},
-  '桌':{py:'zhuō',en:'table',structure:'tmb',components:['卜','日','木'],compNames:['卜','日','木'],splitRanges:[[0,1],[2,3,4,5],[6,7,8,9]],words:[{w:'桌子',py:'zhuō zi',en:'table',lv:1}]},
+  '桌':{py:'zhuō',en:'table',structure:'tb',components:['桌_t','木'],compNames:['上部','木'],splitRanges:[[0,1,2,3,4,5],[6,7,8,9]],words:[{w:'桌子',py:'zhuō zi',en:'table',lv:1}]},
   '椅':{py:'yǐ',en:'chair',structure:'lr',components:['木','奇'],compNames:['木旁','奇'],splitRanges:[[0,1,2,3],[4,5,6,7,8,9,10,11]],words:[{w:'椅子',py:'yǐ zi',en:'chair',lv:1}]},
   '杯':{py:'bēi',en:'cup',structure:'lr',components:['木','不'],compNames:['木旁','不'],splitRanges:[[0,1,2,3],[4,5,6,7]],words:[{w:'杯子',py:'bēi zi',en:'cup',lv:1}]},
   '本':{py:'běn',en:'book; root',structure:'whole',components:['本'],compNames:['本'],words:[{w:'本子',py:'běn zi',en:'notebook',lv:1}]},
@@ -2097,7 +2169,7 @@ const CHAR_DB = {
   '白':{py:'bái',en:'white',structure:'whole',components:['白'],compNames:['白'],words:[{w:'白色',py:'bái sè',en:'white color',lv:1}]},
   '号':{py:'hào',en:'number',structure:'tb',components:['口','丂'],compNames:['口','丂'],splitRanges:[[0,1,2],[3,4]],words:[{w:'号码',py:'hào mǎ',en:'number',lv:1}]},
   '气':{py:'qì',en:'air; gas',structure:'whole',components:['气'],compNames:['气'],words:[{w:'天气',py:'tiān qì',en:'weather'}]},
-  '亮':{py:'liàng',en:'bright',structure:'tmb',components:['亮_p0','亮_p1','亮_p2'],compNames:['亠','口','几(含冖)'],strokeDemoDistractors:['亮_d0','亮_d1','亮_d2'],words:[{w:'月亮',py:'yuè liang',en:'moon',lv:1}]},
+  '亮':{py:'liàng',en:'bright',structure:'tb',components:['亮_t','亮_b'],compNames:['上部','下部'],splitRanges:[[0,1,2,3,4],[5,6,7,8]],words:[{w:'月亮',py:'yuè liang',en:'moon',lv:1}]},
   '漂':{py:'piào',en:'pretty (in 漂亮)',structure:'lr',components:['氵','票'],compNames:['水旁','票'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9,10,11,12,13]],words:[{w:'漂亮',py:'piào liang',en:'pretty',lv:1}]},
   '贵':{py:'guì',en:'expensive',structure:'tb',components:['贵_p0','贵_p1'],compNames:['贵字头','贝'],strokeDemoDistractors:['贵_d0','贵_d1','贵_d2','贵_d3'],words:[{w:'贵姓',py:'guì xìng',en:'(your) surname',lv:1}]},
   '便':{py:'pián',en:'cheap (in 便宜)',structure:'lr',components:['亻','更'],compNames:['人旁','更'],splitRanges:[[0,1],[2,3,4,5,6,7,8]],words:[{w:'便宜',py:'pián yi',en:'cheap',lv:1}]},
@@ -2355,7 +2427,7 @@ const CHAR_DB = {
   '脚':{py:'jiǎo',en:'foot',structure:'lr',components:['⺼','却'],compNames:['月字旁','却'],splitRanges:[[0,1,2,3],[4,5,6,7,8,9,10]],words:[{w:'脚',py:'jiǎo',en:'foot',lv:3}]},
   '较':{py:'jiào',en:'to compare; relatively',structure:'lr',components:['车','交'],compNames:['车','交'],splitRanges:[[0,1,2,3],[4,5,6,7,8,9]],words:[{w:'比较',py:'bǐjiào',en:'to compare',lv:3}]},
   '接':{py:'jiē',en:'to receive; to connect',structure:'lr',components:['扌','妾'],compNames:['提手旁','妾'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9,10]],words:[{w:'接',py:'jiē',en:'to pick up',lv:3}]},
-  '街':{py:'jiē',en:'street',structure:'lcr',components:['街_0','街_1','街_2'],compNames:['双人旁','圭','右部'],splitRanges:[[0,1,2],[3,4,5,6,7,8],[9,10,11]],words:[{w:'街',py:'jiē',en:'street',lv:3}]},
+  '街':{py:'jiē',en:'street',structure:'lr',components:['彳','街_r'],compNames:['双人旁','右部'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9,10,11]],words:[{w:'街',py:'jiē',en:'street',lv:3}]},
   '节':{py:'jié',en:'festival; section',structure:'tb',components:['节_0','节_1'],compNames:['草字头','卩'],splitRanges:[[0,1,2],[3,4]],words:[{w:'过节',py:'guòjié',en:'to celebrate a festival',lv:3},{w:'季节',py:'jìjié',en:'season',lv:3}]},
   '结':{py:'jié',en:'to tie; knot',structure:'lr',components:['纟','吉'],compNames:['绞丝旁','吉'],splitRanges:[[0,1,2],[3,4,5,6,7,8]],words:[{w:'结婚',py:'jiéhūn',en:'to get married',lv:3},{w:'结束',py:'jiéshù',en:'to end',lv:3}]},
   '解':{py:'jiě',en:'to untie; to explain',structure:'lr',components:['角','解_1'],compNames:['角','右部'],splitRanges:[[0,1,2,3,4,5,6],[7,8,9,10,11,12]],words:[{w:'解决',py:'jiějué',en:'to solve',lv:3},{w:'了解',py:'liǎojiě',en:'to understand',lv:3}]},
@@ -2430,7 +2502,7 @@ const CHAR_DB = {
   '裙':{py:'qún',en:'skirt',structure:'lr',components:['衤','君'],compNames:['衣字旁','君'],splitRanges:[[0,1,2,3,4],[5,6,7,8,9,10,11]],words:[{w:'裙子',py:'qúnzi',en:'skirt',lv:3}]},
   '容':{py:'róng',en:'to contain; appearance',structure:'tb',components:['宀','谷'],compNames:['宝盖头','谷'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9]],words:[{w:'容易',py:'róngyì',en:'easy',lv:3}]},
   '如':{py:'rú',en:'like, as',structure:'lr',components:['女','口'],compNames:['女','口'],splitRanges:[[0,1,2],[3,4,5]],words:[{w:'比如',py:'bǐrú',en:'for example',lv:3},{w:'如果',py:'rúguǒ',en:'if',lv:3}]},
-  '赛':{py:'sài',en:'to compete; match',structure:'tmb',components:['赛_0','赛_1','赛_2'],compNames:['宝盖头','中部','贝'],splitRanges:[[0,1,2],[3,4,5,6,7,8,9],[10,11,12,13]],words:[{w:'比赛',py:'bǐsài',en:'competition',lv:3}]},
+  '赛':{py:'sài',en:'to compete; match',structure:'tb',components:['赛_t','贝'],compNames:['上部','贝'],splitRanges:[[0,1,2,3,4,5,6,7,8,9],[10,11,12,13]],words:[{w:'比赛',py:'bǐsài',en:'competition',lv:3}]},
   '伞':{py:'sǎn',en:'umbrella, parasol, parachute',structure:'whole',components:['伞'],words:[{w:'伞',py:'sǎn',en:'umbrella',lv:3}]},
   '扫':{py:'sǎo',en:'to sweep',structure:'lr',components:['扌','彐'],compNames:['提手旁','彐'],splitRanges:[[0,1,2],[3,4,5]],words:[{w:'扫',py:'sǎo',en:'to sweep',lv:3},{w:'打扫',py:'dǎsǎo',en:'to clean',lv:3}]},
   '沙':{py:'shā',en:'sand',structure:'lr',components:['氵','少'],compNames:['三点水','少'],splitRanges:[[0,1,2],[3,4,5,6]],words:[{w:'沙发',py:'shāfā',en:'sofa',lv:3}]},
@@ -2444,7 +2516,7 @@ const CHAR_DB = {
   '世':{py:'shì',en:'generation, era, age',structure:'whole',components:['世'],words:[{w:'世界',py:'shìjiè',en:'world',lv:3}]},
   '适':{py:'shì',en:'suitable',structure:'ld',components:['辶','舌'],compNames:['走之','舌'],splitRanges:[[6,7,8],[0,1,2,3,4,5]],words:[{w:'合适',py:'héshì',en:'suitable',lv:3}]},
   '收':{py:'shōu',en:'to receive; to collect',structure:'lr',components:['丩','攵'],compNames:['丩','攵'],splitRanges:[[0,1],[2,3,4,5]],words:[{w:'收',py:'shōu',en:'to receive',lv:3},{w:'收到',py:'shōudào',en:'to receive',lv:3}]},
-  '受':{py:'shòu',en:'to receive; to bear',structure:'tmb',components:['爫','冖','又'],compNames:['爫','秃宝盖','又'],splitRanges:[[0,1,2,3],[4,5],[6,7]],words:[{w:'受',py:'shòu',en:'to receive',lv:3},{w:'受到',py:'shòudào',en:'to receive (an influence, etc.)',lv:3}]},
+  '受':{py:'shòu',en:'to receive; to bear',structure:'tb',components:['受_t','又'],compNames:['上部','又'],splitRanges:[[0,1,2,3,4,5],[6,7]],words:[{w:'受',py:'shòu',en:'to receive',lv:3},{w:'受到',py:'shòudào',en:'to receive (an influence, etc.)',lv:3}]},
   '瘦':{py:'shòu',en:'thin (of a person)',structure:'lu',components:['疒','叟'],compNames:['病字旁','叟'],splitRanges:[[0,1,2,3,4],[5,6,7,8,9,10,11,12,13]],words:[{w:'瘦',py:'shòu',en:'thin',lv:3}]},
   '叔':{py:'shū',en:'uncle',structure:'lr',components:['叔_0','又'],compNames:['左部','又'],splitRanges:[[0,1,2,3,4,5],[6,7]],words:[{w:'叔叔',py:'shūshu',en:'uncle',lv:3}]},
   '束':{py:'shù',en:'to bind, to control, to restrain',structure:'whole',components:['束'],words:[{w:'结束',py:'jiéshù',en:'to end',lv:3}]},
@@ -2619,9 +2691,12 @@ function updateStructHeight(){
 let _fitRAF=null;
 let _fitFrozen=false;   // ★ v38 ①：选对拼音后置 true，锁定当前步缩放，禁止 fit 重算（拼音框/释义框不再回弹）
 const _fitCache={};   // ★ 适配结果缓存：键=视口宽 + fit-vh + 顶栏高 + 步骤。布局没变(只是换了字)时直接套用，免去"复位→重算"造成的方框闪缩
+const _dwizLock={};
+let _dwizSettle=null, _dwizRecheckT=null;
+function _isDwiz(){ const l=document.querySelector('#practice-screen .practice-layout'); return !!(l && l.classList.contains('wizard') && !(window.matchMedia && window.matchMedia('(max-width:768px)').matches)); }   // ★ 部件联动-244：电脑端①②页倍数锁（按窗口尺寸记）
 function fitPracticeUI(){
   // ★ v38 ①：锁定期间（选对拼音 → 翻到 step2 前，只显示 step①）直接跳过，缩放系数保持不变 → 框体原地不动
-  if(_fitFrozen && (typeof _wiz!=='undefined') && _wiz && _wiz.step===1) return;
+  if(_fitFrozen && (typeof _wiz!=='undefined') && _wiz && _wiz.step===1 && !_isDwiz()) return;   // ★ 244：电脑端一页一步不冻结（换字回到①时要立刻套用锁定倍数）
   const screen=document.getElementById('practice-screen');
   if(!screen || screen.style.display==='none') return;
   const layout=screen.querySelector('.practice-layout');
@@ -2637,8 +2712,8 @@ function fitPracticeUI(){
   // ★ 缓存键不带易抖动的 --fit-vh（手机滚动/地址栏会让它±几十px跳动，否则换字时键对不上→未命中→复位重测→收缩闪动）。
   //   高度按 60px 分桶：纯抖动不破键(复用缓存、不闪)；真发生横竖屏/大改变时(宽度或桶变)才重算。
   const _vhBucket=Math.round((parseInt(_gcs.getPropertyValue('--fit-vh'))||window.innerHeight||0)/60);
-  const _sig=window.innerWidth+'|'+_vhBucket+'|'+_gcs.getPropertyValue('--struct-h')+'|'+_step;
-  const _safe=(_step===1||_step===2);   // 仅拼音与书写两步布局与字无关，可安全复用缓存
+  const _sig=window.innerWidth+'|'+_vhBucket+'|'+_gcs.getPropertyValue('--struct-h')+'|'+_gcs.getPropertyValue('--dwiz-top')+'|'+_step;   // ★ 244：电脑端卡片高度随 --dwiz-top 变，也进缓存键
+  const _safe=(_step===1||_step===2) && !(!(window.matchMedia && window.matchMedia('(max-width:768px)').matches) && layout.classList.contains('wizard'));   // ★ 244：电脑端大卡片每次现量，不用缓存   // 仅拼音与书写两步布局与字无关，可安全复用缓存
   if(_safe && _fitCache[_sig]){
     const c=_fitCache[_sig];
     root.style.setProperty('--ui-scale', c.s);
@@ -2660,18 +2735,37 @@ function fitPracticeUI(){
     }
     return;   // 直接套用，无复位、无逐步逼近 → 无闪动
   }
-  let scale=1;
-  root.style.setProperty('--ui-scale','1');                 // 先复位到原始尺寸再测量
+  // ★ 部件联动-244：电脑端一页一步的大卡片——从 1.6 倍起往下试，内容尽量放大填满卡片（手机端仍从 1 起）
+  const _dwiz=!(window.matchMedia && window.matchMedia('(max-width:768px)').matches) && layout.classList.contains('wizard');
+  // ★ 244：电脑端①②页已记住倍数 → 直接套用，不再从大往小试（试的过程会让按钮一闪一闪）
+  if(_dwiz && (_step===1||_step===2)){ const _k0=window.innerWidth+'x'+window.innerHeight+'|'+_gcs.getPropertyValue('--dwiz-top').trim()+'|'+_step; if(_dwizLock[_k0]!==undefined && _dwizSettle!==_k0){ root.style.setProperty('--ui-scale',String(_dwizLock[_k0])); return; } }
+  let scale=_dwiz?1.6:1;
+  root.style.setProperty('--ui-scale',String(scale));                 // 先复位到原始尺寸再测量
   // ★ 只在「当前这一步会用到该放大系数」时才复位；离开第①/③步后保留上次的值，
   //    避免「下一个字」跳回第①步时，方框先以系数=1 渲染一帧再涨回（=你看到的拼音框缩放过程）。
   if(_step===1) root.style.setProperty('--char-boost','1');   // 第①步要重测米字格，才复位
   if(_step===2) root.style.setProperty('--write-boost','1');  // 第④步要重测书写格，才复位
   const overflowing=()=>panels.some(p=>p.offsetParent!==null && p.scrollHeight - p.clientHeight > 2);  // ★ 只测当前可见面板
   let guard=0;
-  while(overflowing() && scale>0.45 && guard<40){           // 读 scrollHeight 触发重排，逐步缩小（地板 0.45，解除人为封顶）
+  while(overflowing() && scale>0.45 && guard<80){           // 读 scrollHeight 触发重排，逐步缩小（地板 0.45，解除人为封顶）
     scale=Math.round((scale-0.02)*1000)/1000;
     root.style.setProperty('--ui-scale', String(scale));
     guard++;
+  }
+  // ★ 部件联动-244：电脑端每一步在同一窗口下倍数锁定在量到过的最小值 → 换字时同一页大小不变，不再忽大忽小
+  if(_dwiz){
+    // 规则：每一页（同一窗口大小）只在「第一次出现、内容稳定后」量一次倍数并记住，之后换字一律沿用 → 不再忽大忽小。
+    //       ①拼音、②电打两页版面跟字无关，记住后不再改；其余页若稳定后确实放不下，才往小调一次。
+    // 电脑端记忆键只看「窗口宽高 + 卡片位置 + 第几步」，不看顶栏高度等会临时抖动的量（否则换字瞬间换了键，就会先缩→放→再缩）
+    const _k=window.innerWidth+'x'+window.innerHeight+'|'+_gcs.getPropertyValue('--dwiz-top').trim()+'|'+_step, _settle=(_dwizSettle===_k);
+    if(_settle) _dwizSettle=null;
+    const _later=()=>{ clearTimeout(_dwizRecheckT); _dwizRecheckT=setTimeout(function(){ _dwizSettle=_k; fitPracticeUI(); },400); };
+    if(_dwizLock[_k]===undefined){
+      if(_settle) _dwizLock[_k]=scale; else _later();
+    }else{
+      if(scale<_dwizLock[_k] && _step!==1 && _step!==2){ if(_settle) _dwizLock[_k]=scale; else _later(); }
+      scale=_dwizLock[_k]; root.style.setProperty('--ui-scale', String(scale));
+    }
   }
   // ══ ★ 手机端：用第①页的剩余空间「单独放大米字格」（其他元素一律不动）══
   try{
@@ -2797,6 +2891,8 @@ function toggleStructBar(){
   // ★ v87:按钮文字固定为"13种结构 / 13 Structures",不再切换 — 展开/折叠状态通过 body.open class 即可
   // (保留 btn 引用以便未来需要时用,但不动 textContent)
   setTimeout(updateStructHeight, 420);
+  // ★ 部件联动-244：电脑端一页一步——结构条展开/收起后，重算练习大卡片高度，免得被底部步骤条挡住
+  [450,900].forEach(function(ms){ setTimeout(function(){ try{ var ps=document.getElementById('practice-screen'); if(ps && ps.style.display!=='none') wizSync(); }catch(e){} }, ms); });   // 展开动画结束前后各算一次
 }
 
 // ════ 部件联动-102:点击结构 tile → 弹窗播放例字「部件拼合成字」动画 ════
@@ -3020,8 +3116,13 @@ window.addEventListener('load', function(){
 //   步骤：① 拼音 → ② 例词电打 → ③ 选结构 → ④ 部件 → ⑤ 数笔画 → ⑥ 第几笔 → ⑦ 书写（部件联动-243 起手机端七步：例词并进电打；电脑端仍六步）
 // ══════════════════════════════════════════════════════════
 const _wiz={step:1, max:1};
-function wizMobile(){ return !!(window.matchMedia && window.matchMedia('(max-width:768px)').matches); }
-function _wizTop(){ if(wizMobile()){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } } }
+// ★ 部件联动-244：电脑端也改成一页一步 → 两端都走向导（原只在 ≤768px 生效）
+function wizMobile(){ return true; }
+function _wizTop(){
+  // ★ 部件联动-244：电脑端不做平滑滚动（换步/换字时页面会「滑一下」）；只在真手机上平滑回顶
+  if(window.matchMedia && window.matchMedia('(max-width:768px)').matches){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } }
+  else if(window.scrollY>0){ window.scrollTo(0,0); }
+}
 
 function wizBuildNav(){
   if(document.getElementById('wizard-nav')) return;
@@ -3044,6 +3145,10 @@ function wizSync(){
   if(layout){
     if(wizMobile()){ layout.classList.add('wizard'); layout.setAttribute('data-step', String(_wiz.step)); }
     else { layout.classList.remove('wizard'); layout.removeAttribute('data-step'); }
+    // ★ 部件联动-244：电脑端大卡片的高度 = 屏幕高 − 卡片上方顶栏 − 底部步骤条
+    if(!(window.matchMedia && window.matchMedia('(max-width:768px)').matches) && layout.offsetParent!==null){
+      document.documentElement.style.setProperty('--dwiz-top', Math.round(layout.getBoundingClientRect().top + window.scrollY)+'px');
+    }
   }
   const prev=document.getElementById('wiz-prev');
   const next=document.getElementById('wiz-next');
@@ -4792,6 +4897,7 @@ function lockWriting(){
   if(wl) wl.style.display='flex';
   if(ws) ws.style.display='none';
   if(rb) rb.style.display='none';
+  const wr=document.getElementById('write-ref'); if(wr){ wr.classList.remove('on'); wr.innerHTML=''; }   // ★ 244
   // 取消可能残留的旧测验实例并隐藏打勾
   if(_writeWriter){ try{ _writeWriter.cancelQuiz && _writeWriter.cancelQuiz(); }catch(e){} _writeWriter=null; }
   const _wt=document.getElementById('write-target'); if(_wt) _wt.innerHTML='';
@@ -4804,7 +4910,40 @@ function unlockWriting(){
   if(wl) wl.style.display='none';
   if(ws) ws.style.display='block';
   if(rb) rb.style.display='inline-block';
+  renderWriteRef(state.currentChar);   // ★ 244：电脑端书写页左侧的笔顺参考图
   startWritingQuiz();
+}
+// ★ 部件联动-244：书写参考图 = 彩虹笔画 + 笔顺编号（同①拼音页米字格的画法），只在电脑端一页一步时显示
+async function renderWriteRef(char){
+  const box=document.getElementById('write-ref');
+  if(!box||!char) return;
+  box.innerHTML=''; box.classList.remove('on');
+  if(window.matchMedia && window.matchMedia('(max-width:768px)').matches) return;   // 手机端不显示
+  const data=await loadStrokeData(char);
+  if(char!==state.currentChar||!data||!data.strokes) return;
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 1024 1024');
+  const g0=document.createElementNS(NS,'g');
+  [[0,512,1024,512],[512,0,512,1024],[0,0,1024,1024],[1024,0,0,1024]].forEach(([a,b,c,d])=>{
+    const l=document.createElementNS(NS,'line'); l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',c);l.setAttribute('y2',d); l.setAttribute('class','grid-line'); g0.appendChild(l);
+  });
+  const rc=document.createElementNS(NS,'rect'); rc.setAttribute('x',0);rc.setAttribute('y',0);rc.setAttribute('width',1024);rc.setAttribute('height',1024);rc.setAttribute('class','grid-line'); g0.appendChild(rc);
+  svg.appendChild(g0);
+  const g1=document.createElementNS(NS,'g'); g1.setAttribute('transform','translate(0,900) scale(1,-1)');
+  data.strokes.forEach((d,i)=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill',RAINBOW_COLORS[i%RAINBOW_COLORS.length]); g1.appendChild(p); });
+  svg.appendChild(g1);
+  if(data.medians){
+    const g2=document.createElementNS(NS,'g'); g2.setAttribute('transform','translate(0,900) scale(1,-1)');
+    data.medians.forEach((m,i)=>{
+      if(!m||!m.length) return;
+      const [cx,cy]=m[Math.floor(m.length/2)], color=RAINBOW_COLORS[i%RAINBOW_COLORS.length];
+      const c=document.createElementNS(NS,'circle'); c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',30);c.setAttribute('fill',color);c.setAttribute('class','stroke-num-circle'); g2.appendChild(c);
+      const t=document.createElementNS(NS,'text'); t.setAttribute('x',cx);t.setAttribute('y',cy);t.setAttribute('font-size','40');t.setAttribute('class','stroke-num-text');t.setAttribute('transform',`scale(1,-1) translate(0,${-cy*2})`); t.textContent=String(i+1); g2.appendChild(t);
+    });
+    svg.appendChild(g2);
+  }
+  box.appendChild(svg); box.classList.add('on');
+  requestAnimationFrame(fitPracticeUI);
 }
 
 // ══ 两端统一六步：②例词 + ④电打汉字 + ⑤第一笔画 + ⑥书写练习 ══
@@ -4898,7 +5037,7 @@ async function unlockFirstStroke(){
   const nth=mob?(1+Math.floor(Math.random()*data.strokes.length)):1;
   const ai=nth-1;
   const pr=document.getElementById('first-stroke-prompt');
-  if(pr) pr.innerHTML=`<span class="lang-swap-block" style="font-family:Georgia;font-style:italic"><span class="lang-en">Which one is stroke ${nth}?</span><span class="lang-ar" dir="rtl">أيّ شطبة هي رقم ${nth}؟</span></span>`;
+  if(pr) pr.innerHTML=`<span class="lang-swap-block" style="font-family:Georgia;font-style:italic"><span class="lang-en">Which one is stroke <b class="fs-n">${nth}</b>?</span><span class="lang-ar" dir="rtl">أيّ شطبة هي رقم <b class="fs-n">${nth}</b>؟</span></span>`;
   const answer=_strokeCandidate(data,ai,'answer');
   const candidates=[answer];
   const seen=new Set([answer.path.replace(/\s+/g,'')]);
@@ -5029,6 +5168,9 @@ function _quizStructSVG(k){
 function quizStructKey(data){
   const s=data&&data.structure;
   if(s==='ov') return 'whole';
+  // ★ 墨舟 12-01：不教上中下 / 左中右 → 按上下 / 左右出题（拖拽部件仍按原来的三块拼）
+  if(s==='tmb') return 'tb';
+  if(s==='lcr') return 'lr';
   return (s&&QUIZ_STRUCT_NAMES[s])?s:null;
 }
 function prepareStructQuiz(char,data){
@@ -5042,8 +5184,8 @@ function prepareStructQuiz(char,data){
   if(locked) locked.style.display='none';
   content.style.display='flex'; delete content.dataset.done;
   if(charEl){ charEl.textContent=char; renderGlyphInto(charEl,char); }
-  // 干扰项：2 个常见结构 + 1 个包围结构，都不能是正确答案
-  const common=_quizShuffle(['whole','lr','tb','lcr','tmb'].filter(k=>k!==ans));
+  // 干扰项：2 个常见结构（左右 / 上下 / 独体）+ 1 个包围结构，都不能是正确答案；上中下、左中右不当干扰项（墨舟 12-01）
+  const common=_quizShuffle(['whole','lr','tb'].filter(k=>k!==ans));
   const enc=_quizShuffle(['lu','ld','ur','lur','lrd','tlb','full'].filter(k=>k!==ans));
   const keys=_quizShuffle([ans,common[0],common[1],enc[0]]);
   options.innerHTML='';
@@ -6747,7 +6889,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-243';
+  const VERSION = '部件联动-244';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

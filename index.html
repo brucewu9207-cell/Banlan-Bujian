@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-241 (2026-08-30) — 手机端HSK通知框高度缩至七成 -->
+<!-- 斑斓部件 · 部件联动-243 (2026-12-01) — 手机端改七步：例词并入电打，新增选结构、数笔画、第几笔 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-241">
+<meta name="version" content="部件联动-243">
 <title>斑斓练字 · HSK 3.0</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -222,6 +222,36 @@ body::before{content:'';position:fixed;inset:0;background:
 /* 中栏上下两个独立方框 */
 .write-box{padding:calc(18px*var(--ui-scale)) 22px;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
 .word-box{padding:calc(18px*var(--ui-scale)) 22px;display:flex;flex-direction:column;flex:1;min-height:0}
+.first-stroke-box{padding:calc(18px*var(--ui-scale)) 22px;display:flex;flex-direction:column;align-items:center;flex:1;min-height:0}
+.first-stroke-content{display:none;flex:1;width:100%;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:calc(9px*var(--ui-scale))}
+.first-stroke-char{display:flex;align-items:center;justify-content:center;width:calc(58px*var(--ui-scale));height:calc(58px*var(--ui-scale));padding:4px;background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:9px;color:#243a30;font-size:calc(2.5rem*var(--ui-scale));line-height:1;flex-shrink:0}
+.first-stroke-char svg{width:100%;height:100%}
+.first-stroke-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(8px*var(--ui-scale));width:min(100%,calc(260px*var(--ui-scale)));min-height:0}
+.first-stroke-option{position:relative;display:flex;align-items:center;justify-content:center;min-height:calc(64px*var(--ui-scale));padding:calc(6px*var(--ui-scale));border:1.5px solid rgba(255,255,255,.35);border-radius:10px;background:#97a99f;color:#243a30;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.first-stroke-option:hover{transform:translateY(-2px);border-color:#fff}
+.first-stroke-option svg{width:100%;height:calc(48px*var(--ui-scale));overflow:visible;pointer-events:none}
+.first-stroke-option.correct{background:rgba(42,157,143,.86);border-color:#d9fff8;color:#fff}
+.first-stroke-option.wrong{background:rgba(166,69,58,.88);border-color:#ffe0db;color:#fff;animation:shake .3s}
+.first-stroke-mark{position:absolute;right:6px;top:3px;font:700 1.15rem/1 Arial,sans-serif;color:#fff}
+/* ★ 部件联动-243：手机端新题型（③选结构 / ⑥数笔画 / ⑦第几笔提示）——电脑端暂不显示 */
+.quiz-panel{display:none;flex-direction:column;align-items:center;padding:calc(18px*var(--ui-scale)) 22px;box-sizing:border-box}
+.quiz-locked{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.quiz-content{display:none;flex:1;width:100%;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:calc(14px*var(--ui-scale))}
+.quiz-char{display:flex;align-items:center;justify-content:center;width:calc(92px*var(--ui-scale));height:calc(92px*var(--ui-scale));padding:4px;background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:9px;color:#243a30;font-size:calc(3.4rem*var(--ui-scale));font-family:'Kaiti SC','STKaiti','KaiTi','楷体',serif;box-sizing:border-box}
+.quiz-char svg{width:100%;height:100%}
+.quiz-prompt,.first-stroke-prompt{color:#fff;text-align:center;font-size:calc(1.15rem*var(--ui-scale));line-height:1.4}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(12px*var(--ui-scale));width:min(100%,calc(430px*var(--ui-scale)))}
+.quiz-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:calc(96px*var(--ui-scale));padding:calc(8px*var(--ui-scale));border:1.5px solid rgba(255,255,255,.35);border-radius:10px;background:#97a99f;color:#243a30;font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.quiz-option svg{width:calc(44px*var(--ui-scale));height:calc(44px*var(--ui-scale));pointer-events:none}
+.quiz-option .qo-tr>*{text-align:center!important}   /* 英/阿两行换行时也居中（盖过 lang-swap 默认左对齐） */
+.quiz-option .qo-zh{font-size:calc(1.05rem*var(--ui-scale));font-weight:700}
+.quiz-option .qo-tr{text-align:center;font-size:calc(.98rem*var(--ui-scale));font-family:Georgia,serif;font-style:italic;line-height:1.2}
+.quiz-option.qo-num{min-height:calc(80px*var(--ui-scale));font-size:calc(2.2rem*var(--ui-scale));font-weight:700;font-family:Georgia,serif}
+.quiz-option.correct{background:rgba(42,157,143,.86);border-color:#d9fff8;color:#fff}
+.quiz-option.wrong{background:rgba(166,69,58,.88);border-color:#ffe0db;color:#fff;animation:shake .3s}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{min-height:1.2em;color:#fff;text-align:center;font-size:calc(.92rem*var(--ui-scale))}
+.first-stroke-feedback{min-height:1.2em;color:#fff;text-align:center;font-size:calc(.92rem*var(--ui-scale))}
 /* 书写练习字台：白底 + 米字格 + HanziWriter + 打勾层 */
 .write-stage{position:relative;width:calc(240px*var(--ui-scale)*var(--write-boost,1));height:calc(240px*var(--ui-scale)*var(--write-boost,1));background:#ffffff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,0.12)}
 .write-grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -910,17 +940,16 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
 
 @media(max-width:768px){
   #wizard-nav{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    display:grid;grid-template-columns:70px minmax(0,1fr) 70px;align-items:center;gap:3px;
     position:fixed;left:0;right:0;bottom:0;z-index:1200;
     padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
     background:rgba(20,40,30,0.94);backdrop-filter:blur(8px);
     border-top:1px solid rgba(255,255,255,0.16);
   }
-  #wizard-nav{gap:3px}
   #wizard-nav .wiz-btn{padding:6px 8px;font-size:.85rem}
-  #wizard-nav #wiz-prev,#wizard-nav #wiz-next{flex:0 0 70px;width:70px;box-sizing:border-box;justify-content:center}   /* 手机端底部左右按钮固定等宽 */
-  #wizard-nav .wizard-dots{gap:1px}
-  #wizard-nav .wdot{min-width:36px;padding:4px 2px}
+  #wizard-nav #wiz-prev,#wizard-nav #wiz-next{width:70px;box-sizing:border-box;justify-content:center}   /* 手机端底部左右按钮固定等宽 */
+  #wizard-nav .wizard-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;min-width:0;overflow:hidden}
+  #wizard-nav .wdot{min-width:0;width:100%;padding:4px 0}
   /* 向导模式：一次只显示「一步」 */
   /* ★ 一屏适配：向导页高度 = 视口 − 顶栏 − 底部导航，配合 --ui-scale 自动缩放，免滑动 */
   .practice-layout.wizard{
@@ -952,50 +981,66 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
   .practice-layout.wizard > .char-panel,
   .practice-layout.wizard > .structure-panel,
   .practice-layout.wizard > .word-panel{display:none}
-  .practice-layout.wizard[data-step="1"] > .char-panel,
-  .practice-layout.wizard[data-step="2"] > .char-panel{display:flex}
-  .practice-layout.wizard[data-step="3"] > .structure-panel{display:flex}
-  .practice-layout.wizard[data-step="4"] > .word-panel,
-  .practice-layout.wizard[data-step="5"] > .word-panel{display:flex}
+  .practice-layout.wizard[data-step="1"] > .char-panel{display:flex}
+  .practice-layout.wizard[data-step="4"] > .structure-panel{display:flex}
+  .practice-layout.wizard[data-step="2"] > .word-panel,
+  .practice-layout.wizard[data-step="6"] > .word-panel,
+  .practice-layout.wizard[data-step="7"] > .word-panel{display:flex}
+  /* ★ 部件联动-243：手机端新步骤 ③选结构 / ⑥数笔画 各占一页 */
+  .practice-layout.wizard > .quiz-panel{display:none;overflow:hidden;height:100%;min-height:0}
+  .practice-layout.wizard[data-step="3"] > #struct-quiz-box,
+  .practice-layout.wizard[data-step="5"] > #stroke-count-box{display:flex}
   /* 手机端②：复用电脑端例词模块，但独立成一页 */
-  .practice-layout.wizard[data-step="2"] .char-panel> :not(#desktop-example-box){display:none!important}
-  .practice-layout.wizard[data-step="2"] #desktop-example-box{display:flex!important;flex:1;width:100%;align-self:stretch;flex-direction:column;align-items:stretch;margin-top:0;min-height:0}
-  .practice-layout.wizard[data-step="2"] #desktop-example-hint{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding-top:0}
-  .practice-layout.wizard[data-step="2"] #desktop-example-hint>div{width:100%}
-  .practice-layout.wizard[data-step="2"] #desktop-example-hint .ex-word-inner{display:flex!important;box-sizing:border-box;flex-direction:column!important;width:100%;min-height:calc(165px*var(--ui-scale));gap:calc(7px*var(--ui-scale))!important}
-  .practice-layout.wizard[data-step="2"] #desktop-example-hint .ex-word-inner>span:nth-child(1){font-size:calc(3.15rem*var(--ui-scale))!important}
-  .practice-layout.wizard[data-step="2"] #desktop-example-hint .ex-word-inner>span:nth-child(2){font-size:calc(2.025rem*var(--ui-scale))!important}
-  .practice-layout.wizard[data-step="2"] #desktop-example-hint .ex-word-inner>span:nth-child(3){font-size:calc(1.575rem*var(--ui-scale))!important}
-  /* 手机端同步电脑端新流程：④整词输入、⑤书写 */
-  .practice-layout.wizard[data-step="5"] .word-box{display:none}
-  .practice-layout.wizard[data-step="5"] .write-box{flex:1;min-height:0;justify-content:flex-start}
-  .practice-layout.wizard[data-step="5"] .write-stage{margin-top:auto}
-  .practice-layout.wizard[data-step="5"] .write-reset-btn{margin-bottom:auto}
-  .practice-layout.wizard[data-step="5"] #write-locked{margin:auto 0}
-  .practice-layout.wizard[data-step="4"] .write-box{display:none}
-  .practice-layout.wizard[data-step="4"] .word-box{display:flex}
-  .practice-layout.wizard[data-step="4"] #word-hint,
-  .practice-layout.wizard[data-step="4"] #word-locked{display:none!important}
-  .practice-layout.wizard[data-step="4"] #desktop-typing{display:flex!important;flex:1;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:calc(10px*var(--ui-scale));min-height:0}
-  .practice-layout.wizard[data-step="4"] .typing-prompt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(7px*var(--ui-scale));width:100%;min-height:calc(165px*var(--ui-scale));background:#97a99f;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:calc(14px*var(--ui-scale)) calc(24px*var(--ui-scale));color:#243a30}
-  .practice-layout.wizard[data-step="4"] .typing-answer-hint{display:flex;align-items:flex-end;justify-content:center;gap:calc(3px*var(--ui-scale));font-size:calc(2.5rem*var(--ui-scale));color:#243a30;line-height:1;background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:10px;padding:calc(6px*var(--ui-scale)) calc(14px*var(--ui-scale));margin-bottom:calc(2px*var(--ui-scale));flex-shrink:0}
-  .practice-layout.wizard[data-step="4"] .typing-answer-glyph{display:inline-flex;width:1em;height:1em}
-  .practice-layout.wizard[data-step="4"] .typing-word-row{display:flex;align-items:flex-end;justify-content:center;line-height:1.1}
-  .practice-layout.wizard[data-step="4"] .typing-input-wrap{position:relative;width:calc(var(--typing-len,2)*3.5rem*var(--ui-scale));max-width:100%;height:calc(3.8rem*var(--ui-scale))}
-  .practice-layout.wizard[data-step="4"] .typing-slots{position:absolute;inset:0;display:flex;gap:calc(.35rem*var(--ui-scale));pointer-events:none}
-  .practice-layout.wizard[data-step="4"] .typing-slot{flex:1;border-bottom:3px solid #243a30}
-  .practice-layout.wizard[data-step="4"] .typing-input{position:absolute;inset:0;width:100%;height:100%;padding:0 0 0 calc(.25rem*var(--ui-scale));border:0;background:transparent;color:#243a30;text-align:left;font-family:'Kaiti SC','STKaiti','KaiTi','楷体',serif;font-size:calc(3.15rem*var(--ui-scale));letter-spacing:calc(.35rem*var(--ui-scale));line-height:1;outline:none}
-  .practice-layout.wizard[data-step="4"] .typing-input{color:transparent;caret-color:var(--vermillion)}
-  .practice-layout.wizard[data-step="4"] .typing-live-word{position:absolute;inset:0;display:flex;align-items:flex-end;gap:calc(.35rem*var(--ui-scale));pointer-events:none;font-size:calc(3.15rem*var(--ui-scale));color:#243a30;line-height:1}
-  .practice-layout.wizard[data-step="4"] .typing-live-glyph{display:flex;flex:1;align-items:flex-end;justify-content:center;min-width:0;height:1em}
-  .practice-layout.wizard[data-step="4"] .typing-input-wrap:focus-within .typing-slot{border-bottom-color:var(--vermillion)}
-  .practice-layout.wizard[data-step="4"] .typing-success-word{display:flex;align-items:flex-end;justify-content:center;gap:calc(3px*var(--ui-scale));font-size:calc(3.15rem*var(--ui-scale));color:var(--jade)}
-  .practice-layout.wizard[data-step="4"] .typing-success-glyph{display:inline-flex;width:1em;height:1em}
-  .practice-layout.wizard[data-step="4"] .typing-pinyin{font-size:calc(2.025rem*var(--ui-scale))}
-  .practice-layout.wizard[data-step="4"] .typing-translation{font-size:calc(1.575rem*var(--ui-scale));font-family:Georgia,serif;font-style:italic}
-  .practice-layout.wizard[data-step="4"] .typing-check{width:auto;margin-top:22px;padding:8px 19px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#97a99f;color:#243a30;font-family:inherit;font-size:1.02rem;cursor:pointer;transition:all .2s;letter-spacing:.02em;flex-shrink:0}   /* 与⑤“重写”按钮完全一致 */
-  .practice-layout.wizard[data-step="4"] .typing-check{display:none!important}   /* 手机端④：使用底部“下一步”完成检查 */
-  .practice-layout.wizard[data-step="4"] .typing-feedback{min-height:1.4em;font-size:calc(1rem*var(--ui-scale));color:#fff}
+  /* ★ 部件联动-243：手机端例词 / 电打的翻译用 HSK 方框边框同款红 */
+  .practice-layout.wizard .typing-translation{color:#8b2c2c!important}
+  /* 手机端同步电脑端新流程：④整词输入、⑤第一笔画、⑥书写 */
+  .practice-layout.wizard[data-step="7"] .word-box,
+  .practice-layout.wizard[data-step="7"] .first-stroke-box{display:none}
+  .practice-layout.wizard[data-step="7"] .write-box{flex:1;min-height:0;justify-content:flex-start}
+  .practice-layout.wizard[data-step="7"] .write-stage{margin-top:auto}
+  .practice-layout.wizard[data-step="7"] .write-reset-btn{margin-bottom:auto}
+  .practice-layout.wizard[data-step="7"] #write-locked{margin:auto 0}
+  .practice-layout.wizard[data-step="6"] .word-box,
+  .practice-layout.wizard[data-step="6"] .write-box{display:none}
+  .practice-layout.wizard[data-step="6"] .first-stroke-box{display:flex;flex:1;min-height:0}
+  .practice-layout.wizard[data-step="6"] .first-stroke-content{justify-content:center;gap:calc(16px*var(--ui-scale))}
+  .practice-layout.wizard[data-step="6"] .first-stroke-char{width:calc(92px*var(--ui-scale));height:calc(92px*var(--ui-scale));font-size:calc(3.4rem*var(--ui-scale))}
+  .practice-layout.wizard[data-step="6"] .first-stroke-options{width:min(100%,calc(430px*var(--ui-scale)));gap:calc(12px*var(--ui-scale))}
+  .practice-layout.wizard[data-step="6"] .first-stroke-option{min-height:calc(112px*var(--ui-scale))}
+  .practice-layout.wizard[data-step="6"] .first-stroke-option svg{height:calc(88px*var(--ui-scale))}
+  .practice-layout.wizard[data-step="2"] .write-box,
+  .practice-layout.wizard[data-step="2"] .first-stroke-box{display:none}
+  .practice-layout.wizard[data-step="2"] .word-box{display:flex}
+  .practice-layout.wizard[data-step="2"] #word-hint,
+  .practice-layout.wizard[data-step="2"] #word-locked{display:none!important}
+  .practice-layout.wizard[data-step="2"] #desktop-typing{display:flex!important;flex:1;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:calc(10px*var(--ui-scale));min-height:0}
+  .practice-layout.wizard[data-step="2"] .typing-prompt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(7px*var(--ui-scale));width:100%;min-height:calc(165px*var(--ui-scale));background:#97a99f;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;padding:calc(14px*var(--ui-scale)) calc(24px*var(--ui-scale));color:#243a30}
+  .practice-layout.wizard[data-step="2"] .typing-answer-hint{display:flex;align-items:flex-end;justify-content:center;gap:calc(3px*var(--ui-scale));font-size:calc(2.5rem*var(--ui-scale));color:#243a30;line-height:1;background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:10px;padding:calc(6px*var(--ui-scale)) calc(14px*var(--ui-scale));margin-bottom:calc(2px*var(--ui-scale));flex-shrink:0}
+  .practice-layout.wizard[data-step="2"] .typing-answer-glyph{display:inline-flex;width:1em;height:1em}
+  .practice-layout.wizard[data-step="2"] .typing-word-row{display:flex;align-items:flex-end;justify-content:center;line-height:1.1}
+  .practice-layout.wizard[data-step="2"] .typing-input-wrap{position:relative;width:calc(var(--typing-len,2)*3.5rem*var(--ui-scale));max-width:100%;height:calc(3.8rem*var(--ui-scale))}
+  .practice-layout.wizard[data-step="2"] .typing-slots{position:absolute;inset:0;display:flex;gap:calc(.35rem*var(--ui-scale));pointer-events:none}
+  .practice-layout.wizard[data-step="2"] .typing-slot{flex:1;border-bottom:3px solid #243a30}
+  .practice-layout.wizard[data-step="2"] .typing-input{position:absolute;inset:0;width:100%;height:100%;padding:0 0 0 calc(.25rem*var(--ui-scale));border:0;background:transparent;color:#243a30;text-align:left;font-family:'Kaiti SC','STKaiti','KaiTi','楷体',serif;font-size:calc(3.15rem*var(--ui-scale));letter-spacing:calc(.35rem*var(--ui-scale));line-height:1;outline:none}
+  .practice-layout.wizard[data-step="2"] .typing-input{color:transparent;caret-color:var(--vermillion)}
+  .practice-layout.wizard[data-step="2"] .typing-live-word{position:absolute;inset:0;display:flex;align-items:flex-end;gap:calc(.35rem*var(--ui-scale));pointer-events:none;font-size:calc(3.15rem*var(--ui-scale));color:#243a30;line-height:1}
+  .practice-layout.wizard[data-step="2"] .typing-live-glyph{display:flex;flex:1;align-items:flex-end;justify-content:center;min-width:0;height:1em}
+  .practice-layout.wizard[data-step="2"] .typing-input-wrap:focus-within .typing-slot{border-bottom-color:var(--vermillion)}
+  .practice-layout.wizard[data-step="2"] .typing-success-word{display:flex;align-items:flex-end;justify-content:center;gap:calc(3px*var(--ui-scale));font-size:calc(3.15rem*var(--ui-scale));color:var(--jade)}
+  .practice-layout.wizard[data-step="2"] .typing-success-glyph{display:inline-flex;width:1em;height:1em}
+  .practice-layout.wizard[data-step="2"] .typing-pinyin{font-size:calc(2.025rem*var(--ui-scale))}
+  .practice-layout.wizard[data-step="2"] .typing-translation{font-size:calc(1.575rem*var(--ui-scale));font-family:Georgia,serif;font-style:italic}
+  /* ★ 部件联动-243：手机端②例词电打——白框 = 例词 + 拼音 + 红色翻译；灰框只留输入横线 */
+  .practice-layout.wizard[data-step="2"] .typing-ex-card{display:flex;flex-direction:column;align-items:center;gap:calc(4px*var(--ui-scale));background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:10px;padding:calc(8px*var(--ui-scale)) calc(22px*var(--ui-scale)) calc(10px*var(--ui-scale));flex-shrink:0}
+  .practice-layout.wizard[data-step="2"] .typing-ex-card .typing-answer-hint{background:transparent;border:0;padding:0;margin:0}
+  .practice-layout.wizard[data-step="2"] .typing-ex-py{font-size:calc(1.6rem*var(--ui-scale));color:#243a30;line-height:1.15}
+  .practice-layout.wizard[data-step="2"] .typing-ex-en{font-size:calc(1.3rem*var(--ui-scale));color:#8b2c2c;font-family:Georgia,serif;font-style:italic;line-height:1.15}
+  .practice-layout.wizard[data-step="2"] .typing-prompt .typing-pinyin,
+  .practice-layout.wizard[data-step="2"] .typing-prompt .typing-translation{display:none}
+  .practice-layout.wizard[data-step="2"] .typing-prompt{min-height:calc(110px*var(--ui-scale))}
+  .practice-layout.wizard[data-step="2"] .typing-check{width:auto;margin-top:22px;padding:8px 19px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#97a99f;color:#243a30;font-family:inherit;font-size:1.02rem;cursor:pointer;transition:all .2s;letter-spacing:.02em;flex-shrink:0}   /* 与⑤“重写”按钮完全一致 */
+  .practice-layout.wizard[data-step="2"] .typing-check{display:none!important}   /* 手机端④：使用底部“下一步”完成检查 */
+  .practice-layout.wizard[data-step="2"] .typing-feedback{min-height:1.4em;font-size:calc(1rem*var(--ui-scale));color:#fff}
   .practice-layout.wizard #next-btn-wrap{display:none !important}  /* 「下一个字」交给底部导航统一处理 */
 }
 
@@ -1019,10 +1064,11 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
     justify-content:center;
   }
 
-  /* 电脑端五步：②例词移到①下方，原④位置改为⑤电打汉字 */
+  /* 电脑端六步：右栏依次为④电打、⑤第一笔画、⑥书写 */
   .word-panel>.word-box{order:1}
-  .word-panel>.write-box{order:2}
-  .word-panel>.word-box,.word-panel>.write-box{flex:1 1 0;min-height:0;box-sizing:border-box}
+  .word-panel>.first-stroke-box{order:2}
+  .word-panel>.write-box{order:3}
+  .word-panel>.word-box,.word-panel>.first-stroke-box,.word-panel>.write-box{flex:1 1 0;min-height:0;box-sizing:border-box}
   .char-panel>.spacer{display:none}
   .desktop-example-box{display:flex;flex-direction:column;margin-top:8px;padding-top:0;flex-shrink:0}
   .desktop-example-body{min-height:94px;display:flex;align-items:center;justify-content:center;padding-top:14px}
@@ -1708,15 +1754,15 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
             <span class="lang-swap"><span class="lang-en">Skip</span><span class="lang-ar">تخطٍّ</span></span> · 我已认识 →
           </button>
         </div>
-        <!-- 中栏：上下两个独立方框 -->
+        <!-- 中栏：④电打、⑤第一笔画、⑥书写 -->
         <div class="word-panel" id="word-panel">
-          <!-- 上方框：书写练习 -->
+          <!-- ⑥ 书写练习 -->
           <div class="card write-box">
-            <div class="step-title" style="margin-bottom:6px"><span class="desktop-step-label"><span class="step-title-zh">⑤ 书写练习</span><span class="lang-swap"><span class="step-title-en lang-en">Writing Practice</span><span class="step-title-en lang-ar" dir="rtl">تدريب الكتابة</span></span></span><span class="mobile-step-label"><span class="step-title-zh">⑤ 书写练习</span><span class="lang-swap"><span class="step-title-en lang-en">Writing Practice</span><span class="step-title-en lang-ar" dir="rtl">تدريب الكتابة</span></span></span></div>
-            <!-- 锁定遮罩：拖拽成功前显示 -->
+            <div class="step-title" style="margin-bottom:6px"><span class="desktop-step-label"><span class="step-title-zh">⑥ 书写练习</span><span class="lang-swap"><span class="step-title-en lang-en">Writing Practice</span><span class="step-title-en lang-ar" dir="rtl">تدريب الكتابة</span></span></span><span class="mobile-step-label"><span class="step-title-zh">⑦ 书写练习</span><span class="lang-swap"><span class="step-title-en lang-en">Writing Practice</span><span class="step-title-en lang-ar" dir="rtl">تدريب الكتابة</span></span></span></div>
+            <!-- 锁定遮罩：第一笔画选对前显示 -->
             <div id="write-locked" style="display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;min-height:240px">
               <div style="font-size:3.3rem;margin-bottom:15px">🔒</div>
-              <p class="desktop-step-label" style="font-size:1.32rem;text-align:center;line-height:1.5">先完成电打汉字<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ④ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ④ أولاً</span></span></p><p class="mobile-step-label" style="font-size:1.32rem;text-align:center;line-height:1.5">先完成电打汉字<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ④ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ④ أولاً</span></span></p>
+              <p class="desktop-step-label" style="font-size:1.32rem;text-align:center;line-height:1.5">先选出第一笔画<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ⑤ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ⑤ أولاً</span></span></p><p class="mobile-step-label" style="font-size:1.32rem;text-align:center;line-height:1.5">先选出第几笔<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ⑥ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ⑥ أولاً</span></span></p>
             </div>
             <div class="write-stage" id="write-stage" style="display:none" oncontextmenu="return false">
               <svg class="write-grid" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
@@ -1731,26 +1777,62 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
             </div>
             <button class="write-reset-btn" id="write-reset-btn" onclick="startWritingQuiz()" dir="ltr" style="display:none">↺ 重写 / <span class="lang-swap"><span class="lang-en">Redo</span><span class="lang-ar"><bdi>إعادة</bdi></span></span></button>
           </div>
-          <!-- 下方框：例词（选对拼音后出现） -->
+          <!-- ④ 电打汉字 -->
           <div class="card word-box">
-            <div class="step-title" style="margin-bottom:6px"><span class="desktop-step-label"><span class="step-title-zh">④ 电打汉字</span><span class="lang-swap"><span class="step-title-en lang-en">Type Hanzi</span><span class="step-title-en lang-ar" dir="rtl">اكتب الحرف الصيني</span></span></span><span class="mobile-step-label"><span class="step-title-zh">④ 电打汉字</span><span class="lang-swap"><span class="step-title-en lang-en">Type Hanzi</span><span class="step-title-en lang-ar" dir="rtl">اكتب الحرف الصيني</span></span></span></div>
+            <div class="step-title" style="margin-bottom:6px"><span class="desktop-step-label"><span class="step-title-zh">④ 电打汉字</span><span class="lang-swap"><span class="step-title-en lang-en">Type Hanzi</span><span class="step-title-en lang-ar" dir="rtl">اكتب الحرف الصيني</span></span></span><span class="mobile-step-label"><span class="step-title-zh">② 例词电打</span><span class="lang-swap"><span class="step-title-en lang-en">Type Hanzi</span><span class="step-title-en lang-ar" dir="rtl">اكتب الحرف الصيني</span></span></span></div>
             <div class="word-hint show mobile-only" id="word-hint" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;border:none;background:transparent;padding:0;margin:0"></div>
             <div id="word-locked" class="mobile-only" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
               <div style="font-size:3.3rem;margin-bottom:15px">🔒</div>
               <p style="font-size:1.32rem;text-align:center;line-height:1.5">先完成拖拽部件<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ③ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ③ أولاً</span></span></p>
             </div>
-            <div class="desktop-typing desktop-only" id="desktop-typing"><div class="desktop-typing-lock">🔒<br>先完成拖拽部件<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.86em"><span class="lang-en">Complete Step ③ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ③ أولاً</span></span></div></div>
+            <div class="desktop-typing desktop-only" id="desktop-typing"><div class="desktop-typing-lock">🔒<br><span class="desktop-step-label">先完成拖拽部件</span><span class="mobile-step-label">先选对拼音</span><br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.86em"><span class="lang-en">Complete Step <span class="desktop-step-label">③</span><span class="mobile-step-label">①</span> first</span><span class="lang-ar" dir="rtl">أكمل الخطوة <span class="desktop-step-label">③</span><span class="mobile-step-label">①</span> أولاً</span></span></div></div>
             <div id="next-btn-wrap" style="display:none;padding:8px 0 2px;flex-shrink:0">
               <button class="next-btn" style="width:100%" onclick="nextCharacter()">下一个字<span class="lang-swap"><span class="lang-en"> · Next →</span><span class="lang-ar"> · التالي →</span></span></button>
             </div>
           </div>
+          <!-- ⑤ 第一笔画：从四个真实笔形中选择 -->
+          <div class="card first-stroke-box" id="first-stroke-box">
+            <div class="step-title" style="margin-bottom:6px"><span class="desktop-step-label"><span class="step-title-zh">⑤ 第一笔画</span><span class="lang-swap"><span class="step-title-en lang-en">First Stroke</span><span class="step-title-en lang-ar" dir="rtl">الشطبة الأولى</span></span></span><span class="mobile-step-label"><span class="step-title-zh">⑥ 第几笔</span><span class="lang-swap"><span class="step-title-en lang-en">Which Stroke</span><span class="step-title-en lang-ar" dir="rtl">أيّ شطبة</span></span></span></div>
+            <div id="first-stroke-locked" style="display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
+              <div style="font-size:3rem;margin-bottom:10px">🔒</div>
+              <p class="desktop-step-label" style="font-size:1.12rem;line-height:1.45">先完成电打汉字<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete Step ④ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ④ أولاً</span></span></p><p class="mobile-step-label" style="font-size:1.12rem;line-height:1.45">先数笔画<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete Step ⑤ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ⑤ أولاً</span></span></p>
+            </div>
+            <div class="first-stroke-content" id="first-stroke-content">
+              <div class="first-stroke-char" id="first-stroke-char" aria-label="当前汉字"></div>
+              <div class="first-stroke-prompt mobile-only" id="first-stroke-prompt"></div>
+              <div class="first-stroke-options" id="first-stroke-options" aria-label="第一笔画选项"></div>
+              <div class="first-stroke-feedback" id="first-stroke-feedback" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <!-- ★ 部件联动-243：③ 选结构（手机端新步骤；电脑端暂不显示） -->
+        <div class="card quiz-panel mobile-only" id="struct-quiz-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh">③ 选结构</span><span class="lang-swap"><span class="step-title-en lang-en">Structure</span><span class="step-title-en lang-ar" dir="rtl">البنية</span></span></div>
+          <div class="quiz-locked" id="struct-quiz-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成例词电打<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete Step ② first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ② أولاً</span></span></p></div>
+          <div class="quiz-content" id="struct-quiz-content">
+            <div class="quiz-char" id="struct-quiz-char" aria-label="当前汉字"></div>
+            <div class="quiz-prompt"><span class="lang-swap-block" style="font-family:Georgia;font-style:italic"><span class="lang-en">What is its structure?</span><span class="lang-ar" dir="rtl">ما بنية هذا الحرف؟</span></span></div>
+            <div class="quiz-options" id="struct-quiz-options" aria-label="结构选项"></div>
+            <div class="quiz-feedback" id="struct-quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+        <!-- ★ 部件联动-243：⑥ 数笔画（手机端新步骤；电脑端暂不显示） -->
+        <div class="card quiz-panel mobile-only" id="stroke-count-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh">⑤ 数笔画</span><span class="lang-swap"><span class="step-title-en lang-en">Count Strokes</span><span class="step-title-en lang-ar" dir="rtl">عدّ الشطبات</span></span></div>
+          <div class="quiz-locked" id="stroke-count-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成拖拽部件<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete Step ④ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ④ أولاً</span></span></p></div>
+          <div class="quiz-content" id="stroke-count-content">
+            <div class="quiz-char" id="stroke-count-char" aria-label="当前汉字"></div>
+            <div class="quiz-prompt"><span class="lang-swap-block" style="font-family:Georgia;font-style:italic"><span class="lang-en">How many strokes?</span><span class="lang-ar" dir="rtl">كم شطبة في هذا الحرف؟</span></span></div>
+            <div class="quiz-options" id="stroke-count-options" aria-label="笔画数选项"></div>
+            <div class="quiz-feedback" id="stroke-count-feedback" aria-live="polite"></div>
+          </div>
         </div>
         <!-- 右栏：Step 2 -->
         <div class="card structure-panel" id="structure-panel">
-          <h3 style="margin-bottom:8px;letter-spacing:0.06em;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:8px"><span class="drag-hint-char" id="drag-hint-char" aria-hidden="true"></span><span class="step-title" style="margin-bottom:0"><span class="step-title-zh">③ 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span></h3>
+          <h3 style="margin-bottom:8px;letter-spacing:0.06em;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:8px"><span class="drag-hint-char" id="drag-hint-char" aria-hidden="true"></span><span class="step-title" style="margin-bottom:0"><span class="desktop-step-label"><span class="step-title-zh">③ 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span><span class="mobile-step-label"><span class="step-title-zh">④ 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span></span></h3>
           <div id="locked-overlay" style="text-align:center;padding:56px 20px;color:#fff;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center">
             <div style="font-size:3.3rem;margin-bottom:15px">🔒</div>
-            <p style="font-size:1.32rem;text-align:center">先查看例词<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ② first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ② أولاً</span></span></p>
+            <p class="desktop-step-label" style="font-size:1.32rem;text-align:center">先查看例词<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ② first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ② أولاً</span></span></p><p class="mobile-step-label" style="font-size:1.32rem;text-align:center">先选出结构<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:1.17rem"><span class="lang-en">Complete Step ③ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ③ أولاً</span></span></p>
           </div>
           <div id="drag-content" style="display:none;flex:1;flex-direction:column;height:100%;min-height:0">
             <div class="drag-split-box">
@@ -1781,7 +1863,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-241 ✦ 手机端HSK通知框高度缩至七成','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-243 ✦ 手机端改七步：例词并入电打，新增选结构、数笔画、第几笔','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -2545,7 +2627,7 @@ function fitPracticeUI(){
   const layout=screen.querySelector('.practice-layout');
   if(!layout) return;
   // ★ 手机端也做"挤进一屏"缩放（向导模式一次只显示一步，只测当前可见的那页）
-  const panels=[...layout.querySelectorAll('.char-panel,.structure-panel,.word-panel')];
+  const panels=[...layout.querySelectorAll('.char-panel,.structure-panel,.word-panel,.quiz-panel')];
   if(!panels.length) return;
   const root=document.documentElement;
   // ★ 防闪缩：第①/③步的方框尺寸只取决于视口/步骤/顶栏，与"具体哪个字"无关。
@@ -2556,7 +2638,7 @@ function fitPracticeUI(){
   //   高度按 60px 分桶：纯抖动不破键(复用缓存、不闪)；真发生横竖屏/大改变时(宽度或桶变)才重算。
   const _vhBucket=Math.round((parseInt(_gcs.getPropertyValue('--fit-vh'))||window.innerHeight||0)/60);
   const _sig=window.innerWidth+'|'+_vhBucket+'|'+_gcs.getPropertyValue('--struct-h')+'|'+_step;
-  const _safe=(_step===1||_step===4);   // 仅拼音与书写两步布局与字无关，可安全复用缓存
+  const _safe=(_step===1||_step===2);   // 仅拼音与书写两步布局与字无关，可安全复用缓存
   if(_safe && _fitCache[_sig]){
     const c=_fitCache[_sig];
     root.style.setProperty('--ui-scale', c.s);
@@ -2583,7 +2665,7 @@ function fitPracticeUI(){
   // ★ 只在「当前这一步会用到该放大系数」时才复位；离开第①/③步后保留上次的值，
   //    避免「下一个字」跳回第①步时，方框先以系数=1 渲染一帧再涨回（=你看到的拼音框缩放过程）。
   if(_step===1) root.style.setProperty('--char-boost','1');   // 第①步要重测米字格，才复位
-  if(_step===4) root.style.setProperty('--write-boost','1');  // 第④步要重测书写格，才复位
+  if(_step===2) root.style.setProperty('--write-boost','1');  // 第④步要重测书写格，才复位
   const overflowing=()=>panels.some(p=>p.offsetParent!==null && p.scrollHeight - p.clientHeight > 2);  // ★ 只测当前可见面板
   let guard=0;
   while(overflowing() && scale>0.45 && guard<40){           // 读 scrollHeight 触发重排，逐步缩小（地板 0.45，解除人为封顶）
@@ -2935,7 +3017,7 @@ window.addEventListener('load', function(){
 
 // ══════════════════════════════════════════════════════════
 // ★ 移动端「分步翻页向导」控制器（仅手机/平板生效；桌面三栏不动）
-//   步骤：① 拼音 → ② 例词 → ③ 部件 → ④ 电打汉字 → ⑤ 书写
+//   步骤：① 拼音 → ② 例词电打 → ③ 选结构 → ④ 部件 → ⑤ 数笔画 → ⑥ 第几笔 → ⑦ 书写（部件联动-243 起手机端七步：例词并进电打；电脑端仍六步）
 // ══════════════════════════════════════════════════════════
 const _wiz={step:1, max:1};
 function wizMobile(){ return !!(window.matchMedia && window.matchMedia('(max-width:768px)').matches); }
@@ -2944,8 +3026,8 @@ function _wizTop(){ if(wizMobile()){ try{ window.scrollTo({top:0,behavior:'smoot
 function wizBuildNav(){
   if(document.getElementById('wizard-nav')) return;
   const ps=document.getElementById('practice-screen'); if(!ps) return;
-  const marks=['①','②','③','④','⑤'], zh=['拼音','例词','部件','电打','书写'];
-  const dots=[1,2,3,4,5].map(n=>
+  const marks=['①','②','③','④','⑤','⑥','⑦'], zh=['拼音','电打','结构','部件','笔数','几笔','书写'];
+  const dots=[1,2,3,4,5,6,7].map(n=>
     `<button class="wdot" data-s="${n}" onclick="wizGoto(${n})"><b>${marks[n-1]}</b><i>${zh[n-1]}</i></button>`
   ).join('');
   const nav=document.createElement('div');
@@ -2971,9 +3053,9 @@ function wizSync(){
     var _nz2=next.querySelector('.wiz-zh'); if(_nz2)_nz2.textContent='下一步 ›';
     var _nextEn=next.querySelector('.wiz-tr .lang-en'); if(_nextEn)_nextEn.textContent='Next';
     var _nextAr=next.querySelector('.wiz-tr .lang-ar'); if(_nextAr)_nextAr.textContent='التالي';
-    if(_wiz.step===4){
+    if(_wiz.step===2){
       next.disabled=false;
-      next.onclick=()=>checkTypedHanzi();  // 手机端④：“下一步”先检查整词，正确后自动进入⑤
+      next.onclick=()=>checkTypedHanzi();  // 手机端②例词电打：“下一步”先检查整词，正确后自动进入③选结构
     }else{
       next.disabled=(_wiz.step>=_wiz.max); // 只能前进到已解锁的步
       next.onclick=()=>wizNext();
@@ -3310,6 +3392,8 @@ function checkPinyin(btn,chosen,correct,data,char){
     if(_isMobile){ const _zh=info.querySelector('.info-char-zh'); if(_zh) renderGlyphInto(_zh, char); }
     renderDesktopExample(char);
     wizUnlock(2);   // 手机端：选对拼音后解锁②例词
+    prepareStructQuiz(char,data);   // ★ 部件联动-243：③选结构先备好，手机端电打答对后才放行
+    if(wizMobile()) showExampleWord(char);   // ★ 部件联动-243：手机端选对拼音即可做②例词电打
     // ★ 释义框替代 Skip、占同样大小（单行）；米字格不再缩小（去掉原 char-boost 收缩循环）
     // ★ 联动-13: 手机端 wizard 模式释义被挡修复
     // char-panel overflow:hidden + 高度锁死,新增的拼音按钮 + char-info 超出一屏
@@ -3331,8 +3415,8 @@ function checkPinyin(btn,chosen,correct,data,char){
         state.pinyinDone = true;
         _fitFrozen = false;
         state.sessionIndex++;   // ★ 联动-12: 模拟 mergeCharacter 的 sessionIndex++,让"下一个字"按钮能跳转
-        showExampleWord(char);        // 两端统一：独体字直接进入④电打汉字
-        wizUnlock(4);                 // ②例词已解锁；③部件可跳过，④电打可进入
+        if(!wizMobile()) showExampleWord(char);   // 电脑端：独体字直接进入④电打汉字（手机端选对拼音时已备好）
+        wizUnlockAfterStruct(5);      // 独体字：④部件跳过；手机端答对③选结构后直接到⑤数笔画
       }, 250);   // ★ 联动-145:独体字解锁等待 600→250ms,「下一步」更快
     } else {
       // 合体字: 预渲染 step ② 部件,等笔画都画好(或兜底)再揭开,避免边揭开边加载(部件联动-79)
@@ -3369,7 +3453,7 @@ function unlockDragSection(char,data){
   //          兜底：万一容器为空（异常路径），才补渲染一次，确保绝不空白。
   const _pool=document.getElementById('comp-options');
   if(!_pool || _pool.childElementCount===0){ renderDragZones(char,data); renderCompPool(char,data); }
-  wizUnlock(3);   // 部件内容准备好后解锁③；用户从②例词点「下一步」进入
+  wizUnlockAfterStruct(4);   // 部件内容准备好后解锁④（手机端要先答对③选结构）
 }
 
 // ★ 包围结构类型集合
@@ -4277,14 +4361,14 @@ function mergeCharacter(){
   // ★ v64：电脑端「下一个字」按钮改到「写对汉字」后才点亮（见 startWritingQuiz 的 onComplete），此处不再立即显示
   // ✅ 拖拽成功：轻快提示音（撒花改到写对汉字后）
   playCorrectSound();
-  // 两端统一：③部件完成后解锁④电打汉字。
-  showExampleWord(char);
+  // 电脑端：③部件完成后解锁④电打汉字（手机端电打已在拼音后做完，不再重置）
+  if(!wizMobile()) showExampleWord(char);
   side.style.animation='none';
   void side.offsetWidth;
   side.style.animation='mergeIn .5s cubic-bezier(.34,1.56,.64,1)';
   state.sessionIndex++;
   try{ Game.scoreComp(); }catch(_gmE){}
-  wizUnlock(4);
+  if(wizMobile()){ unlockStrokeCount(); wizUnlock(5); }   // 手机端：部件拼好 → ⑤数笔画
 }
 
 // ══ 笔画渲染（彩虹色静态 + 动画播放） ══
@@ -4723,7 +4807,7 @@ function unlockWriting(){
   startWritingQuiz();
 }
 
-// ══ 两端统一五步：②例词 + ④电打汉字 + ⑤书写练习 ══
+// ══ 两端统一六步：②例词 + ④电打汉字 + ⑤第一笔画 + ⑥书写练习 ══
 function getExampleWord(char){
   const data=CHAR_DB[char];
   if(!data||!data.words||data.words.length===0) return null;
@@ -4746,7 +4830,303 @@ function resetDesktopFiveStep(){
   const ex=document.getElementById('desktop-example-hint');
   if(ex) ex.innerHTML='<div class="desktop-example-locked"><div class="desktop-example-lock-icon">🔒</div>选对拼音后显示例词<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.86em"><span class="lang-en">Choose the correct pinyin first</span><span class="lang-ar" dir="rtl">اختر البينيين الصحيح أولاً</span></span></div>';
   const typing=document.getElementById('desktop-typing');
-  if(typing){ typing.classList.remove('typing-ready'); typing.innerHTML='<div class="desktop-typing-lock">🔒<br>先完成拖拽部件<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.86em"><span class="lang-en">Complete Step ③ first</span><span class="lang-ar" dir="rtl">أكمل الخطوة ③ أولاً</span></span></div>'; }
+  if(typing){ typing.classList.remove('typing-ready'); typing.innerHTML='<div class="desktop-typing-lock">🔒<br><span class="desktop-step-label">先完成拖拽部件</span><span class="mobile-step-label">先选对拼音</span><br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.86em"><span class="lang-en">Complete Step <span class="desktop-step-label">③</span><span class="mobile-step-label">①</span> first</span><span class="lang-ar" dir="rtl">أكمل الخطوة <span class="desktop-step-label">③</span><span class="mobile-step-label">①</span> أولاً</span></span></div>'; }
+  resetFirstStrokeStep();
+  resetQuizSteps();   // ★ 部件联动-243
+}
+
+// ══ ⑤ 第一笔画：从四个真实笔形中选择 ══
+let _firstStrokeSeq=0;
+function resetFirstStrokeStep(){
+  _firstStrokeSeq++;
+  const locked=document.getElementById('first-stroke-locked');
+  const content=document.getElementById('first-stroke-content');
+  const options=document.getElementById('first-stroke-options');
+  const feedback=document.getElementById('first-stroke-feedback');
+  if(locked) locked.style.display='flex';
+  if(content){ content.style.display='none'; delete content.dataset.done; }
+  if(options) options.innerHTML='';
+  if(feedback) feedback.textContent='';
+  const pr=document.getElementById('first-stroke-prompt'); if(pr) pr.innerHTML='';
+}
+function _strokeCandidate(data,index,key){
+  if(!data||!data.strokes||!data.strokes[index]) return null;
+  return {path:data.strokes[index],median:(data.medians&&data.medians[index])||[],key:key||data.strokes[index]};
+}
+function _strokeSvg(candidate){
+  const pts=candidate.median||[];
+  let vb='0 0 1024 1024';
+  if(pts.length){
+    const xs=pts.map(p=>p[0]), ys=pts.map(p=>900-p[1]);
+    let x=Math.min(...xs), y=Math.min(...ys), w=Math.max(...xs)-x, h=Math.max(...ys)-y;
+    const pad=Math.max(55,Math.max(w,h)*.28); x-=pad;y-=pad;w=Math.max(1,w)+pad*2;h=Math.max(1,h)+pad*2;
+    vb=`${x} ${y} ${w} ${h}`;
+  }
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="translate(0,900) scale(1,-1)"><path d="${candidate.path}" fill="currentColor"></path></g></svg>`;
+}
+// ★ 部件联动-243：按统一边长 S 画单个笔画（笔画居中，大小保持在原字里的比例）
+function _strokeSvgScaled(candidate,S){
+  const pts=candidate.median||[];
+  let cx=512, cy=512;
+  if(pts.length){
+    const xs=pts.map(p=>p[0]), ys=pts.map(p=>900-p[1]);
+    cx=(Math.min(...xs)+Math.max(...xs))/2; cy=(Math.min(...ys)+Math.max(...ys))/2;
+  }
+  return `<svg viewBox="${cx-S/2} ${cy-S/2} ${S} ${S}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g transform="translate(0,900) scale(1,-1)"><path d="${candidate.path}" fill="currentColor"></path></g></svg>`;
+}
+async function unlockFirstStroke(){
+  const seq=++_firstStrokeSeq;
+  const char=state.currentChar;
+  const locked=document.getElementById('first-stroke-locked');
+  const content=document.getElementById('first-stroke-content');
+  const charEl=document.getElementById('first-stroke-char');
+  const options=document.getElementById('first-stroke-options');
+  const feedback=document.getElementById('first-stroke-feedback');
+  if(!content||!options||!char) return;
+  if(locked) locked.style.display='none';
+  content.style.display='flex'; delete content.dataset.done;
+  if(feedback) feedback.textContent='';
+  if(charEl){ charEl.textContent=char; renderGlyphInto(charEl,char); }
+  options.innerHTML='<span style="grid-column:1/-1;color:#fff;text-align:center">正在准备笔画…</span>';
+  const data=await loadStrokeData(char);
+  if(seq!==_firstStrokeSeq) return;
+  if(!data||!data.strokes||!data.strokes.length){
+    options.innerHTML='<span style="grid-column:1/-1;color:#fff;text-align:center">笔画加载失败，请重试</span>'; return;
+  }
+  // ★ 部件联动-243：手机端随机考「第 N 笔」，并排除和答案长得像的笔画（同方向、同拐弯数）；电脑端仍考第 1 笔、出题照旧
+  const mob=wizMobile();
+  const nth=mob?(1+Math.floor(Math.random()*data.strokes.length)):1;
+  const ai=nth-1;
+  const pr=document.getElementById('first-stroke-prompt');
+  if(pr) pr.innerHTML=`<span class="lang-swap-block" style="font-family:Georgia;font-style:italic"><span class="lang-en">Which one is stroke ${nth}?</span><span class="lang-ar" dir="rtl">أيّ شطبة هي رقم ${nth}؟</span></span>`;
+  const answer=_strokeCandidate(data,ai,'answer');
+  const candidates=[answer];
+  const seen=new Set([answer.path.replace(/\s+/g,'')]);
+  const okToAdd=c=>!mob||!candidates.some(x=>_strokeLooksSame(x,c));
+  for(let i=0;i<data.strokes.length&&candidates.length<4;i++){
+    if(i===ai) continue;
+    const c=_strokeCandidate(data,i,'same-'+i), k=c&&c.path.replace(/\s+/g,'');
+    if(c&&!seen.has(k)&&okToAdd(c)){seen.add(k);candidates.push(c);}
+  }
+  const reps=mob?['一','十','人','主','小','乙','口','八','心','九','女','了','山','又','力','也','子','火']:['一','十','人','主','小','乙','口','八'];
+  for(const rep of reps){
+    if(candidates.length>=4) break;
+    const rd=await loadStrokeData(rep); if(seq!==_firstStrokeSeq) return;
+    const idxs=mob?((rd&&rd.strokes)?rd.strokes.map((_,j)=>j):[]):[0];
+    for(const j of idxs){
+      if(candidates.length>=4) break;
+      const c=_strokeCandidate(rd,j,'rep-'+rep+j), k=c&&c.path.replace(/\s+/g,'');
+      if(c&&!seen.has(k)&&okToAdd(c)){seen.add(k);candidates.push(c);}
+    }
+  }
+  candidates.sort(()=>Math.random()-.5);
+  // ★ 部件联动-243：手机端四个选项用「同一把尺子」画——按笔画在字里的真实大小显示（点小、长横长），不再各自放大填满方框
+  let _fsS=0;
+  if(mob){
+    candidates.slice(0,4).forEach(c=>{ const p=c.median||[]; if(!p.length) return;
+      const xs=p.map(q=>q[0]), ys=p.map(q=>q[1]);
+      _fsS=Math.max(_fsS, Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys)); });
+    _fsS=Math.max(_fsS*1.3+120, 520);   // 留出笔画粗细；四个都很短时也不放得过大
+  }
+  options.innerHTML='';
+  candidates.slice(0,4).forEach(c=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='first-stroke-option';
+    btn.dataset.correct=c===answer?'1':'0';
+    btn.setAttribute('aria-label','笔画选项');
+    btn.innerHTML=(mob&&_fsS)?_strokeSvgScaled(c,_fsS):_strokeSvg(c);
+    btn.onclick=()=>chooseFirstStroke(btn);
+    options.appendChild(btn);
+  });
+  requestAnimationFrame(fitPracticeUI);
+}
+function chooseFirstStroke(btn){
+  const content=document.getElementById('first-stroke-content');
+  const feedback=document.getElementById('first-stroke-feedback');
+  if(!content||content.dataset.done==='1'||btn.disabled) return;
+  // ★ 部件联动-243：手机端「第几笔」记第一次对错（电脑端第一笔画照旧不记）
+  if(wizMobile() && window._blsCurSn==null) window._blsCurSn=(btn.dataset.correct==='1');
+  if(btn.dataset.correct==='1'){
+    content.dataset.done='1';btn.classList.add('correct');
+    btn.insertAdjacentHTML('beforeend','<span class="first-stroke-mark">✓</span>');
+    content.querySelectorAll('.first-stroke-option').forEach(b=>b.disabled=true);
+    if(feedback) feedback.innerHTML='正确！<span class="lang-swap"><span class="lang-en"> Correct!</span><span class="lang-ar"> صحيح!</span></span>';
+    playCorrectSound();
+    try{Game.scoreFirstStroke();}catch(_gmE){console.warn('[Game] scoreFirstStroke 失败',_gmE);}
+    unlockWriting();
+    if(wizMobile()) setTimeout(()=>wizAdvance(7),650); else wizUnlock(7);
+  }else{
+    btn.classList.add('wrong');btn.disabled=true;
+    btn.insertAdjacentHTML('beforeend','<span class="first-stroke-mark">×</span>');
+    if(feedback) feedback.innerHTML='再试一次<span class="lang-swap"><span class="lang-en"> · Try again</span><span class="lang-ar"> · حاول مرة أخرى</span></span>';
+    playWrongSound();
+  }
+}
+
+// ══ ★ 部件联动-243：新题型 ③选结构 / ⑥数笔画 / ⑦第几笔 ══
+//   · 题目逻辑写一份、两端共用；目前只有手机端出这三题（电脑端仍六步，第二轮再排版）
+//   · 对错口径同拼音/部件：答错可当场再选，但本字该项记「第一次答错」→ 进错题本、任务成绩记为错
+let _quiz={structDone:false,pending:0};
+function resetQuizSteps(){
+  _quiz={structDone:false,pending:0};
+  window._blsCurSt=null; window._blsCurSc=null; window._blsCurSn=null;
+  ['struct-quiz','stroke-count'].forEach(pre=>{
+    const l=document.getElementById(pre+'-locked'),c=document.getElementById(pre+'-content'),o=document.getElementById(pre+'-options'),f=document.getElementById(pre+'-feedback');
+    if(l) l.style.display='flex';
+    if(c){ c.style.display='none'; delete c.dataset.done; }
+    if(o) o.innerHTML='';
+    if(f) f.textContent='';
+  });
+}
+// 部件页 / 电打页要等「③选结构」答对才放行（仅手机端；电脑端照旧直接解锁）
+function wizUnlockAfterStruct(n){
+  if(wizMobile() && !_quiz.structDone){ _quiz.pending=Math.max(_quiz.pending,n); return; }
+  wizUnlock(n);
+}
+function _quizShuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+// 笔形相似：整体方向差 < 35° 且拐弯数相同 → 看上去是同一种笔画（如长横/短横），不能互当干扰项
+function _strokeSig(c){
+  const p=(c&&c.median)||[]; if(p.length<2) return null;
+  const ang=Math.atan2(p[p.length-1][1]-p[0][1], p[p.length-1][0]-p[0][0]);
+  let turns=0, prev=null;
+  for(let i=1;i<p.length;i++){
+    const dx=p[i][0]-p[i-1][0], dy=p[i][1]-p[i-1][1];
+    if(Math.hypot(dx,dy)<40) continue;          // 太短的小段不算方向（防抖）
+    const a=Math.atan2(dy,dx);
+    if(prev!==null){ let d=Math.abs(a-prev); if(d>Math.PI) d=2*Math.PI-d; if(d>Math.PI/3) turns++; }
+    prev=a;
+  }
+  return {ang:ang,turns:turns};
+}
+function _strokeLooksSame(a,b){
+  const s1=_strokeSig(a), s2=_strokeSig(b); if(!s1||!s2) return false;
+  let d=Math.abs(s1.ang-s2.ang); if(d>Math.PI) d=2*Math.PI-d;
+  return s1.turns===s2.turns && d<Math.PI*35/180;
+}
+// 结构名称三语（与「汉字基本结构」参考卡一致）
+const QUIZ_STRUCT_NAMES={
+  whole:['独体字','Single-component','مفرد'],
+  lr:['左右结构','Left-right','يسار-يمين'],
+  lcr:['左中右结构','Left-middle-right','يسار-وسط-يمين'],
+  tb:['上下结构','Up-down','أعلى-أسفل'],
+  tmb:['上中下结构','Upper-middle-lower','أعلى-وسط-أسفل'],
+  ur:['右上包围','Up-right surrounded','محاط أعلى اليمين'],
+  lu:['左上包围','Left-up surrounded','محاط أعلى اليسار'],
+  ld:['左下包围','Left-down surrounded','محاط أسفل اليسار'],
+  lur:['左上右包围','Left-up-right surrounded','محاط يسار-أعلى-يمين'],
+  lrd:['左右下包围','Left-right-down surrounded','محاط يسار-يمين-أسفل'],
+  tlb:['上左下包围','Top-left-bottom surrounded','محاط أعلى-يسار-أسفل'],
+  full:['全包围','Fully-enclosed','محاط كلّياً'],
+};
+// 结构小图：沿用参考卡的画法；原图库缺「左右下包围 / 上左下包围」，这里补画，免得和独体字的方框长得一样
+function _quizStructSVG(k){
+  const s=60,p=5,c='#b5763a',w=2;
+  if(k==='lrd') return `<svg viewBox="0 0 ${s} ${s}" xmlns="http://www.w3.org/2000/svg"><path d="M${p},${p} L${p},${s-p} L${s-p},${s-p} L${s-p},${p}" stroke="${c}" stroke-width="${w}" fill="rgba(181,118,58,0.08)" stroke-dasharray="3,2"/><rect x="${s*.25}" y="${s*.14}" width="${s*.5}" height="${s*.48}" stroke="${c}" stroke-width="${w}" fill="rgba(74,94,138,0.1)" rx="2"/></svg>`;
+  if(k==='tlb') return `<svg viewBox="0 0 ${s} ${s}" xmlns="http://www.w3.org/2000/svg"><path d="M${s-p},${p} L${p},${p} L${p},${s-p} L${s-p},${s-p}" stroke="${c}" stroke-width="${w}" fill="rgba(181,118,58,0.08)" stroke-dasharray="3,2"/><rect x="${s*.38}" y="${s*.25}" width="${s*.48}" height="${s*.5}" stroke="${c}" stroke-width="${w}" fill="rgba(74,94,138,0.1)" rx="2"/></svg>`;
+  return makeStructureSVG(k,s);
+}
+// 字库里标 ov 的只有「书、为」，教学上都算独体字 → 本题按独体字出
+function quizStructKey(data){
+  const s=data&&data.structure;
+  if(s==='ov') return 'whole';
+  return (s&&QUIZ_STRUCT_NAMES[s])?s:null;
+}
+function prepareStructQuiz(char,data){
+  const ans=quizStructKey(data);
+  const content=document.getElementById('struct-quiz-content');
+  const locked=document.getElementById('struct-quiz-locked');
+  const options=document.getElementById('struct-quiz-options');
+  const charEl=document.getElementById('struct-quiz-char');
+  if(!content||!options) return;
+  if(!ans){ _quiz.structDone=true; return; }     // 没有结构数据：本题不出，直接放行
+  if(locked) locked.style.display='none';
+  content.style.display='flex'; delete content.dataset.done;
+  if(charEl){ charEl.textContent=char; renderGlyphInto(charEl,char); }
+  // 干扰项：2 个常见结构 + 1 个包围结构，都不能是正确答案
+  const common=_quizShuffle(['whole','lr','tb','lcr','tmb'].filter(k=>k!==ans));
+  const enc=_quizShuffle(['lu','ld','ur','lur','lrd','tlb','full'].filter(k=>k!==ans));
+  const keys=_quizShuffle([ans,common[0],common[1],enc[0]]);
+  options.innerHTML='';
+  keys.forEach(k=>{
+    const n=QUIZ_STRUCT_NAMES[k];
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='quiz-option';
+    btn.dataset.correct=(k===ans)?'1':'0';
+    btn.innerHTML=_quizStructSVG(k)+`<span class="lang-swap qo-tr"><span class="lang-en">${n[1]}</span><span class="lang-ar" dir="rtl">${n[2]}</span></span>`;
+    btn.onclick=()=>chooseStructQuiz(btn);
+    options.appendChild(btn);
+  });
+  requestAnimationFrame(fitPracticeUI);
+}
+// 通用：点选项 → 判对错（只记第一次）
+function _quizChoose(btn,pre,flag,onRight){
+  const content=document.getElementById(pre+'-content');
+  const feedback=document.getElementById(pre+'-feedback');
+  if(!content||content.dataset.done==='1'||btn.disabled) return;
+  const ok=btn.dataset.correct==='1';
+  if(window[flag]==null) window[flag]=ok;
+  if(ok){
+    content.dataset.done='1'; btn.classList.add('correct');
+    btn.insertAdjacentHTML('beforeend','<span class="first-stroke-mark">✓</span>');
+    content.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
+    if(feedback) feedback.innerHTML='正确！<span class="lang-swap"><span class="lang-en"> Correct!</span><span class="lang-ar"> صحيح!</span></span>';
+    playCorrectSound();
+    try{Game.scoreQuiz(btn.parentElement);}catch(_gmE){console.warn('[Game] scoreQuiz 失败',_gmE);}
+    onRight();
+  }else{
+    btn.classList.add('wrong'); btn.disabled=true;
+    btn.insertAdjacentHTML('beforeend','<span class="first-stroke-mark">×</span>');
+    if(feedback) feedback.innerHTML='再试一次<span class="lang-swap"><span class="lang-en"> · Try again</span><span class="lang-ar"> · حاول مرة أخرى</span></span>';
+    playWrongSound();
+  }
+}
+function chooseStructQuiz(btn){
+  _quizChoose(btn,'struct-quiz','_blsCurSt',()=>{
+    _quiz.structDone=true;
+    const p=_quiz.pending; _quiz.pending=0;
+    if(p>=5 && wizMobile()) unlockStrokeCount();   // 独体字没有部件页，结构答对直接出⑤数笔画
+    if(p){ wizUnlock(p); if(wizMobile()) setTimeout(()=>wizAdvance(p),650); }
+  });
+}
+async function unlockStrokeCount(){
+  const char=state.currentChar;
+  const locked=document.getElementById('stroke-count-locked');
+  const content=document.getElementById('stroke-count-content');
+  const options=document.getElementById('stroke-count-options');
+  const charEl=document.getElementById('stroke-count-char');
+  if(!content||!options||!char) return;
+  if(locked) locked.style.display='none';
+  content.style.display='flex'; delete content.dataset.done;
+  if(charEl){ charEl.textContent=char; renderGlyphInto(charEl,char); }
+  options.innerHTML='<span style="grid-column:1/-1;color:#fff;text-align:center">正在准备…</span>';
+  const data=await loadStrokeData(char);
+  if(char!==state.currentChar) return;
+  if(!data||!data.strokes||!data.strokes.length){   // 笔画数据缺失：本题不出，直接去⑦
+    options.innerHTML=''; content.dataset.done='1';
+    unlockFirstStroke(); if(wizMobile()) wizAdvance(6); else wizUnlock(6);
+    return;
+  }
+  const n=data.strokes.length;
+  // 干扰项：正确画数上下 1~2 画（不少于 1 画，不够再往上补），四个数从小到大排
+  let pool=[n-2,n-1,n+1,n+2].filter(x=>x>=1);
+  for(let x=n+3;pool.length<3;x++) pool.push(x);
+  const nums=[n,..._quizShuffle(pool).slice(0,3)].sort((a,b)=>a-b);
+  options.innerHTML='';
+  nums.forEach(x=>{
+    const btn=document.createElement('button');
+    btn.type='button'; btn.className='quiz-option qo-num';
+    btn.dataset.correct=(x===n)?'1':'0';
+    btn.textContent=String(x);
+    btn.onclick=()=>chooseStrokeCount(btn);
+    options.appendChild(btn);
+  });
+  requestAnimationFrame(fitPracticeUI);
+}
+function chooseStrokeCount(btn){
+  _quizChoose(btn,'stroke-count','_blsCurSc',()=>{
+    unlockFirstStroke();
+    if(wizMobile()) setTimeout(()=>wizAdvance(6),650); else wizUnlock(6);
+  });
 }
 
 function renderDesktopExample(char){
@@ -4767,7 +5147,7 @@ function renderDesktopTyping(char){
   const slots=chars.map(()=>'<span class="typing-slot"></span>').join('');
   const hintGlyphs=chars.map(c=>`<span class="typing-answer-glyph" data-glyph="${c}">${c}</span>`).join('');
   const badge=w.lv?`<span class="hsk-level-badge">HSK ${w.lv}</span>`:'';
-  box.innerHTML=`<span class="mobile-only">${badge}</span><div class="typing-answer-hint mobile-only" aria-label="输入提示">${hintGlyphs}</div><div class="desktop-typing-top desktop-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div>${badge}</div><div class="typing-prompt"><div class="typing-word-row"><div class="typing-input-wrap" style="--typing-len:${Math.max(2,chars.length)}"><div class="typing-slots" aria-hidden="true">${slots}</div><span class="typing-live-word" id="typing-live-word" aria-hidden="true"></span><input id="typing-input" class="typing-input" maxlength="${chars.length}" autocomplete="off" inputmode="text" aria-label="输入完整词语" oncompositionstart="typingCompositionStart(this)" oncompositionupdate="updateTypingCaret(this)" oncompositionend="typingCompositionEnd(this)" oninput="updateTypingCaret(this);renderTypingLiveWord()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.dataset.composing!=='1')checkTypedHanzi()"></div></div><div class="typing-pinyin">${w.py||''}</div><div class="typing-translation">${w.en||''}</div></div><button class="typing-check" onclick="checkTypedHanzi()">检查 / <span class="lang-swap"><span class="lang-en">Check</span><span class="lang-ar">تحقق</span></span></button><div class="typing-feedback" id="typing-feedback"></div>`;
+  box.innerHTML=`<span class="mobile-only">${badge}</span><div class="typing-ex-card mobile-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div><div class="typing-ex-py">${w.py||''}</div><div class="typing-ex-en">${w.en||''}</div></div><div class="desktop-typing-top desktop-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div>${badge}</div><div class="typing-prompt"><div class="typing-word-row"><div class="typing-input-wrap" style="--typing-len:${Math.max(2,chars.length)}"><div class="typing-slots" aria-hidden="true">${slots}</div><span class="typing-live-word" id="typing-live-word" aria-hidden="true"></span><input id="typing-input" class="typing-input" maxlength="${chars.length}" autocomplete="off" inputmode="text" aria-label="输入完整词语" oncompositionstart="typingCompositionStart(this)" oncompositionupdate="updateTypingCaret(this)" oncompositionend="typingCompositionEnd(this)" oninput="updateTypingCaret(this);renderTypingLiveWord()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.dataset.composing!=='1')checkTypedHanzi()"></div></div><div class="typing-pinyin">${w.py||''}</div><div class="typing-translation">${w.en||''}</div></div><button class="typing-check" onclick="checkTypedHanzi()">检查 / <span class="lang-swap"><span class="lang-en">Check</span><span class="lang-ar">تحقق</span></span></button><div class="typing-feedback" id="typing-feedback"></div>`;
   box.dataset.answer=w.w;
   box.querySelectorAll('.typing-answer-glyph[data-glyph]').forEach(sp=>renderGlyphInto(sp,sp.dataset.glyph));
   const input=document.getElementById('typing-input'); if(input){ updateTypingCaret(input); setTimeout(()=>input.focus(),80); }
@@ -4826,9 +5206,9 @@ function checkTypedHanzi(){
     playCorrectSound();
     celebrate();
     try{ Game.scoreType([...answer].length); }catch(_gmE){ console.warn('[Game] scoreType 失败',_gmE); }
-    // ④输入正确后解锁⑤书写；手机端自动翻到下一步，电脑端保持当前布局。
-    unlockWriting();
-    if(wizMobile()) wizAdvance(5); else wizUnlock(5);
+    // 电打正确后：手机端进③选结构（自动翻页）；电脑端照旧解锁⑤第一笔画。
+    if(wizMobile()){ wizAdvance(3); }
+    else { unlockFirstStroke(); wizUnlock(7); }
   } else { playWrongSound(); input.focus(); input.select(); }
 }
 
@@ -4906,16 +5286,22 @@ function startWritingQuiz(){
         // ★ Phase 4-2: 字学完, 任务模式下记录本字成绩(拼音+部件)
         if(state.teacherMode && state.currentChar){
           window._blsResults = window._blsResults || {};
-          window._blsResults[state.currentChar] = { py: window._blsCurPy, comp: window._blsCurComp };
+          var _r = { py: window._blsCurPy, comp: window._blsCurComp };
+          // ★ 部件联动-243：新题第一次对错（st=结构 sc=笔画数 sn=第几笔；没出到的题不带，电脑端目前都不带）
+          if(window._blsCurSt===true||window._blsCurSt===false) _r.st = window._blsCurSt;
+          if(window._blsCurSc===true||window._blsCurSc===false) _r.sc = window._blsCurSc;
+          if(window._blsCurSn===true||window._blsCurSn===false) _r.sn = window._blsCurSn;
+          window._blsResults[state.currentChar] = _r;
         }
+        var _shapeOK = (window._blsCurSt!==false)&&(window._blsCurSc!==false)&&(window._blsCurSn!==false);   // ★ 部件联动-243：新题都第一次答对
         // ★ 错题本(部件联动-18): 任何模式下都更新错题本(进/出/连对计数)
         if(state.currentChar){
           var _wbSrc = state.reviewMode ? 'review' : (state.teacherMode ? 'task' : 'free');
-          try{ WrongBook.record(state.currentChar, window._blsCurPy, window._blsCurComp, _wbSrc); }catch(_e){ console.warn('[错题本] record 失败', _e); }
+          try{ WrongBook.record(state.currentChar, window._blsCurPy, window._blsCurComp, _wbSrc, _shapeOK); }catch(_e){ console.warn('[错题本] record 失败', _e); }
         }
-        try{ var _gmAll=(window._blsCurPy!==false)&&(window._blsCurComp!==false); Game.scoreWrite(_gmAll, state.currentChar); }catch(_gmE){ console.warn('[Game] scoreWrite 失败', _gmE); }
+        try{ var _gmAll=(window._blsCurPy!==false)&&(window._blsCurComp!==false)&&_shapeOK; Game.scoreWrite(_gmAll, state.currentChar); }catch(_gmE){ console.warn('[Game] scoreWrite 失败', _gmE); }
         const c = document.getElementById('write-check'); if(c) c.classList.add('show');
-        // 两端统一：⑤书写是最后一步，撒花结束后自动进入下一个字。
+        // 两端统一：⑥书写是最后一步，撒花结束后自动进入下一个字。
         celebrate();
         setTimeout(()=>nextCharacter(),2200);
         // ★ v64：电脑端「下一个字」按钮改到此处才点亮（原本在 mergeCharacter 拼对部件后就亮，已改为只有写对汉字后才亮）
@@ -5158,10 +5544,10 @@ const WrongBook = {
   _save: function(o){ try{ localStorage.setItem(this.KEY, JSON.stringify(o)); }catch(e){ console.warn('[错题本] 保存失败', e); } },
   // 旧存档兼容:缺 level/due 的老字 → 当 L0、due=今天
   _ensureSrs: function(e){ if(typeof e.level !== 'number') e.level = 0; if(!e.due) e.due = _wbToday(); return e; },
-  record: function(char, pyOK, compOK, source){
+  record: function(char, pyOK, compOK, source, shapeOK){   // ★ 部件联动-243：shapeOK=结构/笔画数/第几笔都第一次答对
     if(!char) return;
-    var wrong = (pyOK === false) || (compOK === false);
-    var firstTryOK = (pyOK !== false) && (compOK !== false);
+    var wrong = (pyOK === false) || (compOK === false) || (shapeOK === false);
+    var firstTryOK = (pyOK !== false) && (compOK !== false) && (shapeOK !== false);
     var book = this._load();
     var e = book[char];
     var today = _wbToday();
@@ -5176,6 +5562,7 @@ const WrongBook = {
         e.due = _wbAddDays(1);
         if(pyOK === false) e.pyWrong = true;
         if(compOK === false) e.compWrong = true;
+        if(shapeOK === false) e.shapeWrong = true;
         if(!e.src) e.src = {task:0, free:0, review:0};
         e.src[source] = (e.src[source]||0) + 1;
         e.lastTs = Date.now();
@@ -5183,7 +5570,7 @@ const WrongBook = {
         // 新错入册:L0,今天就到期(进"今天该复习")
         var src0 = {task:0, free:0, review:0}; src0[source] = 1;
         book[char] = { pinyin:(d.py||''), hsk:(typeof charHskLevel==='function'?charHskLevel(char):null),
-          pyWrong:(pyOK===false), compWrong:(compOK===false), wrongCount:1, streak:0, src:src0,
+          pyWrong:(pyOK===false), compWrong:(compOK===false), shapeWrong:(shapeOK===false), wrongCount:1, streak:0, src:src0,
           level:0, due:today, firstTs:Date.now(), lastTs:Date.now() };
       }
       this._save(book);
@@ -6360,7 +6747,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-241';
+  const VERSION = '部件联动-243';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀
@@ -7647,7 +8034,7 @@ try{
 <script>
 /* ══════════════════════════════════════════════════════════
    ★ 游戏化(部件联动-28)：积分/连击/打卡/徽章 —— 纯前端 localStorage(BLS_GAME_v1)
-   挂点：checkPinyin(拼音+1) · mergeCharacter(部件+1) · checkTypedHanzi(电打每字+1) · onComplete(写字+3 +连击/打卡/徽章)
+   挂点：checkPinyin(拼音+1) · mergeCharacter(部件+1) · checkTypedHanzi(电打每字+1) · 第一笔画(+1) · onComplete(写字+3 +连击/打卡/徽章)
    ══════════════════════════════════════════════════════════ */
 const Game=(function(){
   const KEY='BLS_GAME_v1';
@@ -7722,6 +8109,8 @@ const Game=(function(){
   function scorePinyin(){_checkin();S.points+=1;_save();popPlus(1,document.getElementById('pinyin-options'));_renderTop();}
   function scoreComp(){_checkin();S.points+=1;_save();popPlus(1,document.getElementById('structure-panel'));_renderTop();}
   function scoreType(charCount){const n=Math.max(1,Number(charCount)||1);_checkin();S.points+=n;_save();popPlus(n,document.getElementById('desktop-typing'));_renderTop();}
+  function scoreFirstStroke(){_checkin();S.points+=1;_save();popPlus(1,document.getElementById('first-stroke-options')||document.getElementById('first-stroke-box'));_renderTop();}
+  function scoreQuiz(anchor){_checkin();S.points+=1;_save();popPlus(1,anchor||document.getElementById('practice-screen'));_renderTop();}   // ★ 部件联动-243
   function scoreWrite(allCorrect, char){
     _checkin();
     S.points+=3;S.totalChars+=1;
@@ -7815,7 +8204,7 @@ const Game=(function(){
     if(sb&&!sb._wired){sb._wired=1;sb.addEventListener('click',function(ev){ev.stopPropagation();_toggleWall(sb);});}
     _renderTop();_renderCombo();
   }
-  return {init:init,scorePinyin:scorePinyin,scoreComp:scoreComp,scoreType:scoreType,scoreWrite:scoreWrite,openWall:openWall,closeWall:closeWall,_data:function(){return S;}};
+  return {init:init,scorePinyin:scorePinyin,scoreComp:scoreComp,scoreType:scoreType,scoreFirstStroke:scoreFirstStroke,scoreQuiz:scoreQuiz,scoreWrite:scoreWrite,openWall:openWall,closeWall:closeWall,_data:function(){return S;}};
 })();
 window.addEventListener('load',function(){try{Game.init();}catch(e){console.warn('[Game] init 失败',e);}});
 </script>

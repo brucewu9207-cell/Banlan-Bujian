@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-245 (2026-12-09) — 题库:每字8题(拼音首/书写尾+中间6题从10种随机抽),新增结构同异/缺什么/朗读/书写正误/笔画名称 -->
+<!-- 斑斓部件 · 部件联动-246 (2026-12-09) — 拼音/拖部件答对自动翻页;缺什么虚线框不压字;笔画名称按钮加汉字(小拼音在上);拖部件页标题字放大红框 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-245">
+<meta name="version" content="部件联动-246">
 <title>斑斓练字 · HSK 3.0</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -262,6 +262,8 @@ body::before{content:'';position:fixed;inset:0;background:
 .quiz-option.qo-wr svg{width:calc(78px*var(--ui-scale))!important;height:calc(78px*var(--ui-scale))!important}
 .quiz-option.qo-name{flex-direction:column;gap:2px}
 .quiz-option .qo-pyn{font-family:Georgia,serif;font-weight:400}
+.quiz-option .qo-pyt{font-family:Georgia,serif;font-size:calc(1.05rem*var(--ui-scale));line-height:1.1}
+.quiz-option .qo-zh{font-family:'Kaiti SC','STKaiti','KaiTi','楷体',serif;font-weight:700;font-size:calc(2.6rem*var(--ui-scale));line-height:1;margin:2px 0}
 .quiz-char.qc-wide{width:auto;min-width:calc(92px*var(--ui-scale));padding:4px calc(14px*var(--ui-scale));flex-direction:column;font-family:Georgia,serif}
 .quiz-char.qc-wide .qc-py{font-size:calc(1.9rem*var(--ui-scale));line-height:1.1;color:#243a30}
 .quiz-char.qc-wide .qc-en{font-size:calc(1rem*var(--ui-scale));font-style:italic;color:#8b2c2c}
@@ -698,6 +700,7 @@ body::before{content:'';position:fixed;inset:0;background:
 .step-title-zh{font-family:Georgia,'STSong','宋体',serif;font-weight:700;color:#fff;letter-spacing:0.12em;text-transform:uppercase}  /* 部件联动-75:配墨绿底改白 */
 /* ★ v38 ③：step② 标题左侧"当前要拖的字"提示——楷体小字，提示学生此刻在拼哪个字 */
 .drag-hint-char{font-family:'Kaiti SC','STKaiti','KaiTi','楷体',serif;font-size:1.7rem;line-height:1;color:var(--ink-dark);background:#fff;border:1.5px solid rgba(20,40,30,0.25);border-radius:8px;padding:2px 10px;letter-spacing:0;text-transform:none;font-weight:400;flex-shrink:0}  /* 部件联动-75:小方框白底;-76:改 flex 内静态定位(在标题框左侧) */
+.practice-layout.wizard .drag-hint-char{font-size:calc(2.6rem*var(--ui-scale,1));border:3px solid #8b2c2c;border-radius:12px;padding:4px 12px;box-shadow:0 2px 8px rgba(0,0,0,.18)}  /* ★ 246：一页一步时放大、红框，学生一眼看到要拼的是哪个字 */
 .drag-hint-char:empty{display:none}
 .step-title-en{font-family:Georgia,serif;font-weight:700;color:#fff;letter-spacing:0.12em;text-transform:uppercase;margin-left:8px}  /* 部件联动-75:配墨绿底改白 */
 
@@ -2020,7 +2023,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-245 ✦ 题库:每字8题(拼音首/书写尾+中间6题从10种随机抽),新增结构同异/缺什么/朗读/书写正误/笔画名称','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-246 ✦ 拼音/拖部件答对自动翻页;缺什么虚线框不压字;笔画名称按钮加汉字(小拼音在上);拖部件页标题字放大红框','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -3578,7 +3581,7 @@ function checkPinyin(btn,chosen,correct,data,char){
     info.style.display='block';info.style.textAlign='center';info.style.borderRadius='10px';
     if(_isMobile){ const _zh=info.querySelector('.info-char-zh'); if(_zh) renderGlyphInto(_zh, char); }
     renderDesktopExample(char);
-    qDone('py',false);   // ★ 245：拼音答对 → 准备并解锁第 2 题（不自动翻页）
+    qDone('py',true,1300);   // ★ 246：拼音答对 → 停 1.3 秒（看一眼释义）后自动翻到第 2 题
     // ★ 释义框替代 Skip、占同样大小（单行）；米字格不再缩小（去掉原 char-boost 收缩循环）
     // ★ 联动-13: 手机端 wizard 模式释义被挡修复
     // char-panel overflow:hidden + 高度锁死,新增的拼音按钮 + char-info 超出一屏
@@ -4552,7 +4555,7 @@ function mergeCharacter(){
   side.style.animation='mergeIn .5s cubic-bezier(.34,1.56,.64,1)';
   state.sessionIndex++;
   try{ Game.scoreComp(); }catch(_gmE){}
-  qDone('drag',false);   // ★ 245：部件拼好 → 解锁下一题（不自动翻页，先看拼合动画）
+  qDone('drag',true,1500);   // ★ 246：部件拼好 → 看 1.5 秒拼合动画后自动翻到下一题
 }
 
 // ══ 笔画渲染（彩虹色静态 + 动画播放） ══
@@ -5387,14 +5390,14 @@ function wizRebuildDots(){
   if(box.dataset.plan!==sig){ box.innerHTML=_wizDotsHTML(); box.dataset.plan=sig; }
 }
 // 一题答对 → 准备并解锁下一题；auto=true 时 0.65 秒后自动翻到下一题
-function qDone(t,auto){
+function qDone(t,auto,delay){
   const i=_plan.indexOf(t); if(i<0||_qDoneArr[i]) return;
   _qDoneArr[i]=true;
   const next=i+1;
   if(next>=_plan.length) return;
   qPrepare(_plan[next]);
   wizUnlock(next+1);
-  if(auto){ const at=i+1; setTimeout(()=>{ if(_wiz.step===at) wizAdvance(next+1); },650); }
+  if(auto){ const at=i+1; setTimeout(()=>{ if(_wiz.step===at) wizAdvance(next+1); },delay||650); }
 }
 // 本字出不了这题（数据不够）→ 直接算过
 function qSkip(t){ qDone(t,true); }
@@ -5434,6 +5437,29 @@ function _qOptions(pre,items,onChoose){
 // 同级（及以下）字库：干扰项尽量用学生学过的字
 function _levelPool(){ const lv=state.currentLevel||charHskLevel(state.currentChar)||1; return Object.keys(CHAR_DB).filter(c=>(charHskLevel(c)||9)<=Math.max(2,lv)); }
 // 若干笔画在「整字坐标」里的包围框（SVG 画布坐标，已翻转 Y）
+// ★ 246：虚线框“让位”——框不能压到还看得见的笔画上，也不能超出米字格
+//   做法（大白话）：把看得见的笔画中线打成很多点，哪个点掉进框里，就把离它最近的那条框边往里推，推到点外面为止
+function _boxFit(data,hide,b){
+  if(!b) return b;
+  const hs=new Set(hide), M=46;   // 46 ≈ 笔画半宽 + 一点空隙
+  let x0=Math.max(18,b.x), y0=Math.max(18,b.y), x1=Math.min(1006,b.x+b.w), y1=Math.min(1006,b.y+b.h);
+  const pts=[];
+  (data.medians||[]).forEach((m,i)=>{ if(hs.has(i)) return; for(let k=1;k<m.length;k++){ const a=m[k-1],c=m[k],L=Math.hypot(c[0]-a[0],c[1]-a[1]),n=Math.max(1,Math.ceil(L/16)); for(let s=0;s<=n;s++) pts.push([a[0]+(c[0]-a[0])*s/n, 900-(a[1]+(c[1]-a[1])*s/n)]); } });
+  for(let round=0;round<60;round++){
+    let moved=false;
+    for(const [x,y] of pts){
+      if(x<=x0-M||x>=x1+M||y<=y0-M||y>=y1+M) continue;
+      const d=[x+M-x0, x1-(x-M), y+M-y0, y1-(y-M)], k=d.indexOf(Math.min(...d));
+      if(k===0) x0=x+M; else if(k===1) x1=x-M; else if(k===2) y0=y+M; else y1=y-M;
+      moved=true;
+    }
+    if(!moved||x1-x0<60||y1-y0<60) break;
+  }
+  // 框被挤得太小（比如「国」藏外框、框里本来就有字）→ 用原来的框，但只在米字格里，笔画盖在框上面
+  const cx0=Math.max(18,b.x), cy0=Math.max(18,b.y), cx1=Math.min(1006,b.x+b.w), cy1=Math.min(1006,b.y+b.h);
+  if(x1-x0<60||y1-y0<60||(x1-x0)*(y1-y0)<0.4*(cx1-cx0)*(cy1-cy0)) return {x:cx0,y:cy0,w:cx1-cx0,h:cy1-cy0};
+  return {x:x0,y:y0,w:x1-x0,h:y1-y0};
+}
 function _bboxFlipped(data,idxs,pad){
   pad=pad==null?70:pad; const xs=[],ys=[];
   idxs.forEach(i=>(data.medians[i]||[]).forEach(p=>{ xs.push(p[0]); ys.push(900-p[1]); }));
@@ -5492,7 +5518,7 @@ async function prepareMissing(){
   let items=[];
   if(mode==='part'){
     const k=Math.floor(Math.random()*parts.length), hide=parts[k];
-    if(charEl){ charEl.className='quiz-char'; charEl.innerHTML=_charSvgStr(data,{hide, box:_bboxFlipped(data,hide)}); }
+    if(charEl){ charEl.className='quiz-char'; charEl.innerHTML=_charSvgStr(data,{hide, box:_boxFit(data,hide,_bboxFlipped(data,hide,40))}); }
     items.push({html:_groupSvg(data,hide), correct:true, cls:'qo-stroke'});
     // 干扰项：同结构的其他字、同一位置的部件
     const others=_quizShuffle(Object.keys(CHAR_DB).filter(c=>c!==char && CHAR_DB[c].structure===d.structure && CHAR_DB[c].splitRanges && CHAR_DB[c].splitRanges.length===parts.length));
@@ -5511,7 +5537,7 @@ async function prepareMissing(){
   }
   if(mode==='stroke'){
     const j=Math.floor(Math.random()*data.strokes.length);
-    if(charEl){ charEl.className='quiz-char'; charEl.innerHTML=_charSvgStr(data,{hide:[j], box:_bboxFlipped(data,[j],50)}); }
+    if(charEl){ charEl.className='quiz-char'; charEl.innerHTML=_charSvgStr(data,{hide:[j], box:_boxFit(data,[j],_bboxFlipped(data,[j],50))}); }
     const answer=_strokeCandidate(data,j,'answer'); const cands=[answer];
     const ok=c=>c && !cands.some(x=>x.path.replace(/\s+/g,'')===c.path.replace(/\s+/g,'')) && !cands.some(x=>_strokeLooksSame(x,c));
     for(let i=0;i<data.strokes.length&&cands.length<4;i++){ if(i===j) continue; const c=_strokeCandidate(data,i,'s'+i); if(ok(c)) cands.push(c); }
@@ -5593,12 +5619,12 @@ function readFinish(){
 // 做法（大白话）：看这一笔从哪儿起、到哪儿收、是不是直的、尾巴有没有拐弯（钩/折），
 // 方向 + 长短都对得上才认，认不准的笔画一律不出题。
 const SNAME={
-  h:{py:'héng',en:'Horizontal',ar:'أفقي'},
-  s:{py:'shù', en:'Vertical',ar:'عمودي'},
-  p:{py:'piě', en:'Left-falling',ar:'مائل لليسار'},
-  d:{py:'diǎn',en:'Dot',ar:'نقطة'},
-  n:{py:'nà',  en:'Right-falling',ar:'مائل لليمين'},
-  t:{py:'tí',  en:'Rising',ar:'صاعد'}
+  h:{zh:'横',py:'héng',en:'Horizontal',ar:'أفقي'},
+  s:{zh:'竖',py:'shù', en:'Vertical',ar:'عمودي'},
+  p:{zh:'撇',py:'piě', en:'Left-falling',ar:'مائل لليسار'},
+  d:{zh:'点',py:'diǎn',en:'Dot',ar:'نقطة'},
+  n:{zh:'捺',py:'nà',  en:'Right-falling',ar:'مائل لليمين'},
+  t:{zh:'提',py:'tí',  en:'Rising',ar:'صاعد'}
 };
 function _strokeKind(m){
   if(!m||m.length<2) return null;
@@ -5632,9 +5658,12 @@ async function prepareStrokeName(){
   _qPrompt('sname',`What is stroke <b class="fs-n">${n}</b> called?`,`ما اسم الشطبة <b class="fs-n">${n}</b>؟`);
   const others=_quizShuffle(Object.keys(SNAME).filter(k=>k!==kind)).slice(0,3);
   const items=[kind].concat(others).map(k=>({correct:k===kind, cls:'qo-name',
-    html:`<span class="qo-big qo-pyn">${SNAME[k].py}</span><span class="qo-tr lang-swap-block"><span class="lang-en">${SNAME[k].en}</span><span class="lang-ar" dir="rtl">${SNAME[k].ar}</span></span>`}));
+    html:`<span class="qo-pyt">${SNAME[k].py}</span><span class="qo-big qo-zh" data-glyph="${SNAME[k].zh}">${SNAME[k].zh}</span><span class="qo-tr lang-swap-block"><span class="lang-en">${SNAME[k].en}</span><span class="lang-ar" dir="rtl">${SNAME[k].ar}</span></span>`}));
   _qShow('sname');
   _qOptions('sname',items,b=>_quizChoose(b,'sname','_blsCurNm',()=>qDone('sname',true)));
+  // 笔画名的汉字也用笔画数据画（安卓没有楷体字体时不会变成宋体）
+  // 先放楷体字，拿到笔画数据才换成笔画画的（「捺」等字不在 HSK 字库里，拿不到就保留楷体，不会变空白）
+  document.querySelectorAll('#sname-options .qo-zh').forEach(el=>{ const z=el.dataset.glyph; Promise.resolve(loadStrokeData(z)).then(d=>{ if(d&&d.strokes&&d.strokes.length&&el.isConnected) renderGlyphInto(el,z); }).catch(()=>{}); });
 }
 
 // ★ 部件联动-245 第二批：书写正误 —— 1 个正确 + 少一笔 + 多一笔
@@ -7315,7 +7344,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-245';
+  const VERSION = '部件联动-246';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

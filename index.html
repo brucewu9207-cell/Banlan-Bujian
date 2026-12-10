@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-247 (2026-12-10) — App 名统一为「斑斓练字」(桌面图标名/标签页/manifest) -->
+<!-- 斑斓部件 · 部件联动-248 (2026-12-10) — 错题本加第三种圆点「字形错」(新题型答错) -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-247">
+<meta name="version" content="部件联动-248">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1200,6 +1200,7 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
 .wb-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
 .wb-dot-py{background:#F5A623}
 .wb-dot-comp{background:#4FC3F7}
+.wb-dot-shape{background:#E57373}   /* ★ 248：字形错(结构/笔画/缺什么/书写正误等新题) */
 .wb-times{position:absolute;bottom:4px;right:6px;font-size:0.68rem;color:rgba(255,255,255,0.55)}
 .wb-del{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;background:var(--vermillion);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,0.3);z-index:2}
 .wb-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 20px;text-align:center}
@@ -1809,6 +1810,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         <span class="wb-legend">
           <span class="wb-legend-item"><span class="wb-dot wb-dot-py"></span><span class="wb-tcol"><span class="wb-tzh">拼音错</span><span class="lang-swap-block wb-legend-tr"><span class="lang-en">Pinyin err</span><span class="lang-ar" dir="rtl">خطأ بينيين</span></span></span></span>
           <span class="wb-legend-item"><span class="wb-dot wb-dot-comp"></span><span class="wb-tcol"><span class="wb-tzh">部件错</span><span class="lang-swap-block wb-legend-tr"><span class="lang-en">Parts err</span><span class="lang-ar" dir="rtl">خطأ مكوّنات</span></span></span></span>
+          <span class="wb-legend-item"><span class="wb-dot wb-dot-shape"></span><span class="wb-tcol"><span class="wb-tzh">字形错</span><span class="lang-swap-block wb-legend-tr"><span class="lang-en">Shape err</span><span class="lang-ar" dir="rtl">خطأ الشكل</span></span></span></span>
         </span>
         <button id="wb-manage-btn" class="wb-manage-btn" onclick="toggleWrongBookManage()"><span class="wb-manage-zh">管理</span><span class="lang-swap-block wb-manage-tr"><span class="lang-en">Manage</span><span class="lang-ar" dir="rtl">إدارة</span></span></button>
       </div>
@@ -2023,7 +2025,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-247 ✦ App 名统一为「斑斓练字」(桌面图标名/标签页/manifest)','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-248 ✦ 错题本加第三种圆点「字形错」(新题型答错)','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -6248,7 +6250,8 @@ function renderWrongBook(){
   if(!grid) return;
   grid.innerHTML = list.map(function(it){
     var dots = (it.pyWrong ? '<span class="wb-dot wb-dot-py" title="拼音错"></span>' : '')
-             + (it.compWrong ? '<span class="wb-dot wb-dot-comp" title="部件错"></span>' : '');
+             + (it.compWrong ? '<span class="wb-dot wb-dot-comp" title="部件错"></span>' : '')
+             + (it.shapeWrong ? '<span class="wb-dot wb-dot-shape" title="字形错"></span>' : '');   // ★ 248：新题型(结构/笔画/缺什么/书写正误/笔画名称)答错
     var del = _wbManage ? '<span class="wb-del" data-del="'+it.char+'">×</span>' : '';
     var times = (it.wrongCount>1) ? '<span class="wb-times">×'+it.wrongCount+'</span>' : '';
     var dueBadge = it.dueToday ? '<span class="wb-due-badge">今日<span class="lang-swap"><span class="lang-en">Today</span><span class="lang-ar" dir="rtl">اليوم</span></span></span>' : '';
@@ -7344,7 +7347,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-247';
+  const VERSION = '部件联动-248';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

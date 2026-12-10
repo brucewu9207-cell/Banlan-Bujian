@@ -1,6 +1,6 @@
 {
-  "name": "斑斓部件 · HSK 3.0",
-  "short_name": "斑斓部件HSK3.0",
+  "name": "斑斓练字",
+  "short_name": "斑斓练字",
   "description": "拼音识别 + 部件拼字 · 水墨汉字练习",
   "lang": "zh-CN",
   "start_url": "./",

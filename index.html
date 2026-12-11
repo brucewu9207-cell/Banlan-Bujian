@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-252 (2026-12-11) — 电打时光标上方小白框显示正在输入的拼音 -->
+<!-- 斑斓部件 · 部件联动-253 (2026-12-11) — 新题型第1轮：开发者模式（9G4/12344）+ 选声调、英文选字、偏旁猜意思 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-252">
+<meta name="version" content="部件联动-253">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -252,6 +252,21 @@ body::before{content:'';position:fixed;inset:0;background:
 .quiz-option.correct{background:rgba(42,157,143,.86);border-color:#d9fff8;color:#fff}
 .quiz-option.wrong{background:rgba(166,69,58,.88);border-color:#ffe0db;color:#fff;animation:shake .3s}
 .quiz-option:disabled{cursor:default}
+/* ★ 新题型第1轮：开发者模式（只认 9G4 / 12344）——🛠按钮 + 题型试玩面板 */
+#dev-fab{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9998;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#374a42;color:#fff;font-size:1.3rem;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+#dev-panel{position:fixed;inset:0;z-index:9999;background:rgba(20,30,25,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#dev-panel .dev-card{background:#fbf8f1;border-radius:16px;max-width:460px;width:100%;max-height:88vh;overflow:auto;padding:16px 16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);color:#243a30}
+#dev-panel .dev-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:4px}
+#dev-panel .dev-x{border:none;background:none;font-size:1.4rem;cursor:pointer;color:#243a30}
+#dev-panel .dev-sub{font-size:.82rem;color:#6b7a72;margin-bottom:10px}
+#dev-panel .dev-grp{font-size:.85rem;font-weight:700;margin:10px 0 6px;color:#8b2c2c}
+#dev-panel .dev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dev-panel .dev-grid button{position:relative;border:1.5px solid #c9d2cc;background:#fff;border-radius:10px;padding:10px 4px;font-size:.95rem;cursor:pointer;color:#243a30}
+#dev-panel .dev-grid button.dev-new{border-color:#c84b2f}
+#dev-panel .dev-grid button.dev-new::after{content:'新';position:absolute;top:-7px;right:-5px;background:#c84b2f;color:#fff;font-size:.66rem;border-radius:6px;padding:1px 4px}
+#dev-panel .dev-msg{min-height:1.2em;margin-top:10px;font-size:.85rem;color:#8b2c2c;text-align:center}
+.quiz-option.qo-tone{min-height:calc(72px*var(--ui-scale));font-size:calc(1.9rem*var(--ui-scale));font-family:Georgia,serif}
+.rs-done{margin-top:4px;font-size:calc(1.05rem*var(--ui-scale))}
 /* ★ 部件联动-245：题库新题 */
 .quiz-option .qo-glyph{display:flex;width:calc(64px*var(--ui-scale));height:calc(64px*var(--ui-scale))}
 .quiz-option .qo-glyph svg{width:100%;height:100%}
@@ -1033,7 +1048,10 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
   .practice-layout.wizard[data-q="miss"] > #miss-box,
   .practice-layout.wizard[data-q="wr"] > #wr-box,
   .practice-layout.wizard[data-q="sname"] > #sname-box,
-  .practice-layout.wizard[data-q="read"] > #read-box{display:flex}
+  .practice-layout.wizard[data-q="read"] > #read-box,
+  .practice-layout.wizard[data-q="tn"] > #tn-box,
+  .practice-layout.wizard[data-q="en"] > #en-box,
+  .practice-layout.wizard[data-q="rs"] > #rs-box{display:flex}   /* ★ 253 新题型第1轮 */
   /* 手机端②：复用电脑端例词模块，但独立成一页 */
   /* ★ 部件联动-243：手机端例词 / 电打的翻译用 HSK 方框边框同款红 */
   .practice-layout.wizard .typing-translation{color:#8b2c2c!important}
@@ -1497,6 +1515,9 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
   .practice-layout.wizard[data-q="wr"] > #wr-box,
   .practice-layout.wizard[data-q="sname"] > #sname-box,
   .practice-layout.wizard[data-q="read"] > #read-box,
+  .practice-layout.wizard[data-q="tn"] > #tn-box,
+  .practice-layout.wizard[data-q="en"] > #en-box,
+  .practice-layout.wizard[data-q="rs"] > #rs-box,
   .practice-layout.wizard[data-q="type"] > .word-panel,
   .practice-layout.wizard[data-q="nth"] > .word-panel,
   .practice-layout.wizard[data-q="write"] > .word-panel{display:flex!important}
@@ -2029,6 +2050,38 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
             <button type="button" class="read-done" id="read-done" onclick="readFinish()" disabled>完成<span class="lang-swap"><span class="lang-en"> · Done</span><span class="lang-ar"> · تم</span></span></button>
           </div>
         </div>
+        <!-- ★ 新题型第1轮：选声调 / 英文选字 / 偏旁猜意思（目前只在开发者模式的「题型试玩」里出） -->
+        <div class="card quiz-panel mobile-only" id="tn-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="tn">·</b> 选声调</span><span class="lang-swap"><span class="step-title-en lang-en">Which Tone?</span><span class="step-title-en lang-ar" dir="rtl">أيّ نغمة؟</span></span></div>
+          <div class="quiz-locked" id="tn-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="tn-content">
+            <div class="quiz-char" id="tn-char" aria-label="题目"></div>
+            <div class="read-actions"><button type="button" class="read-btn" id="tn-listen" onclick="readListen()">🔊<span class="lang-swap rb-tr"><span class="lang-en">Listen</span><span class="lang-ar">استمع</span></span></button></div>
+            <div class="quiz-prompt" id="tn-prompt"></div>
+            <div class="quiz-options" id="tn-options"></div>
+            <div class="quiz-feedback" id="tn-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="card quiz-panel mobile-only" id="en-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="en">·</b> 英文选字</span><span class="lang-swap"><span class="step-title-en lang-en">Meaning → Character</span><span class="step-title-en lang-ar" dir="rtl">المعنى ← الحرف</span></span></div>
+          <div class="quiz-locked" id="en-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="en-content">
+            <div class="lk-target" id="en-target"></div>
+            <div class="quiz-prompt" id="en-prompt"></div>
+            <div class="quiz-options" id="en-options"></div>
+            <div class="quiz-feedback" id="en-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="card quiz-panel mobile-only" id="rs-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="rs">·</b> 偏旁猜意思</span><span class="lang-swap"><span class="step-title-en lang-en">Guess from the Radical</span><span class="step-title-en lang-ar" dir="rtl">خمّن من الجذر</span></span></div>
+          <div class="quiz-locked" id="rs-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="rs-content">
+            <div class="quiz-char" id="rs-char" aria-label="题目"></div>
+            <div class="quiz-prompt" id="rs-prompt"></div>
+            <div class="quiz-options" id="rs-options"></div>
+            <div class="quiz-feedback" id="rs-feedback" aria-live="polite"></div>
+          </div>
+        </div>
         <!-- 右栏：Step 2 -->
         <div class="card structure-panel" id="structure-panel">
           <h3 style="margin-bottom:8px;letter-spacing:0.06em;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:8px"><span class="drag-hint-char" id="drag-hint-char" aria-hidden="true"></span><span class="step-title" style="margin-bottom:0"><span class="desktop-step-label"><span class="step-title-zh">③ 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span><span class="mobile-step-label"><span class="step-title-zh"><b class="qn" data-qn="drag">④</b> 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span></span></h3>
@@ -2065,7 +2118,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-252 ✦ 电打时光标上方小白框显示正在输入的拼音','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-253 ✦ 新题型第1轮：开发者模式（9G4/12344）+ 选声调、英文选字、偏旁猜意思','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -5243,8 +5296,9 @@ function resetQuizSteps(){
   _quiz={structDone:false,pending:0};
   window._blsCurSt=null; window._blsCurSc=null; window._blsCurSn=null;
   window._blsCurSs=null; window._blsCurMi=null; window._blsCurWr=null; window._blsCurNm=null; window._blsCurLk=null;   // ★ 245 / 251
+  window._blsCurTn=null; window._blsCurEn=null; window._blsCurRs=null;   // ★ 253 新题（暂不记成绩）
   try{ readReset(); }catch(e){}
-  ['struct-quiz','stroke-count','ss','lk','miss','wr','sname','read'].forEach(pre=>{
+  ['struct-quiz','stroke-count','ss','lk','miss','wr','sname','read','tn','en','rs'].forEach(pre=>{
     const l=document.getElementById(pre+'-locked'),c=document.getElementById(pre+'-content'),o=document.getElementById(pre+'-options'),f=document.getElementById(pre+'-feedback');
     if(l) l.style.display='flex';
     if(c){ c.style.display='none'; delete c.dataset.done; }
@@ -5407,8 +5461,8 @@ function chooseStrokeCount(btn){
 //   · 「选结构」永远排在「拖拽部件」前面（拖完部件就等于看到答案）
 const Q_ORDER=['type','read','struct','ss','lk','drag','miss','count','nth','sname','wr'];   // ★ 251：加 lk 形近字
 const Q_BATCH_OFF=new Set();   // ★ 245 第二批已上线，全部 10 种都抽
-const Q_NUM={py:1,type:2,struct:3,drag:4,count:5,nth:6,write:7,read:8,ss:9,miss:10,sname:11,wr:12,lk:13};
-const Q_LABEL={py:'拼音',type:'电打',read:'朗读',struct:'结构',ss:'同异',drag:'部件',miss:'缺失',count:'笔数',nth:'几笔',sname:'笔名',wr:'正误',lk:'形近',write:'书写'};
+const Q_NUM={py:1,type:2,struct:3,drag:4,count:5,nth:6,write:7,read:8,ss:9,miss:10,sname:11,wr:12,lk:13,tn:14,en:15,rs:16};   // ★ 253：tn/en/rs 新题
+const Q_LABEL={py:'拼音',type:'电打',read:'朗读',struct:'结构',ss:'同异',drag:'部件',miss:'缺失',count:'笔数',nth:'几笔',sname:'笔名',wr:'正误',lk:'形近',tn:'声调',en:'英文',rs:'偏旁',write:'书写'};
 const Q_MARKS=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
 let _plan=['py','type','struct','drag','count','nth','write'];
 let _qDoneArr=[];
@@ -5472,6 +5526,9 @@ function qPrepare(t){
       case 'wr': prepareWriteRight(); break;
       case 'sname': prepareStrokeName(); break;
       case 'read': prepareRead(); break;
+      case 'tn': prepareTone(); break;       // ★ 253 新题型第1轮
+      case 'en': prepareEnPick(); break;
+      case 'rs': prepareRadSense(); break;
     }
   }catch(e){ console.warn('[题库] 准备失败', t, e); }
 }
@@ -5575,6 +5632,160 @@ function prepareLookalike(){
   const items=[{glyph:char,correct:true}].concat(alike.slice(0,3).map(c=>({glyph:c})));
   _qOptions('lk',items,b=>_quizChoose(b,'lk','_blsCurLk',()=>qDone('lk',true)));
 }
+
+// ══ ★ 新题型第1轮（部件-253）：选声调 / 英文选字 / 偏旁猜意思 ══
+//   · 目前不进随机题库，只在开发者模式的「题型试玩」面板里出；成绩暂不记
+// ── A 选声调：同一个音节，四个声调选一个（轻声字多一个不带调的选项）──
+// 拼音标调规则（大白话）：有 a 标 a；没有 a 有 e 标 e；有 ou 标 o；其余标最后一个元音
+const TONE_MARK={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
+function pyParse(p){   // 'mǎ' → {base:'ma', tone:3}；轻声 tone=0
+  let base='', tone=0;
+  for(const ch of p){ let hit=false;
+    for(const v in TONE_MARK){ const k=TONE_MARK[v].indexOf(ch); if(k>=0){ base+=v; tone=k+1; hit=true; break; } }
+    if(!hit) base+=ch; }
+  return {base, tone};
+}
+function pyMark(base,t){
+  if(!t) return base;
+  let i=base.indexOf('a'); if(i<0) i=base.indexOf('e'); if(i<0&&base.includes('ou')) i=base.indexOf('o');
+  if(i<0){ for(let k=base.length-1;k>=0;k--){ if('iouü'.includes(base[k])){ i=k; break; } } }
+  if(i<0) return base;
+  return base.slice(0,i)+TONE_MARK[base[i]][t-1]+base.slice(i+1);
+}
+function prepareTone(){
+  const char=state.currentChar, d=CHAR_DB[char];
+  if(!d||!d.py){ qSkip('tn'); return; }
+  const {base,tone}=pyParse(d.py);
+  const tones=tone===0?[1,2,3,4,0]:[1,2,3,4];
+  _qShow('tn'); _qCharBox('tn',char);
+  const ls=document.getElementById('tn-listen'); if(ls) ls.style.display=('speechSynthesis' in window)?'':'none';
+  _qPrompt('tn','Which <b class="fs-n">tone</b> is right?','ما <b class="fs-n">النغمة</b> الصحيحة؟');
+  const items=tones.map(t=>({correct:t===tone, cls:'qo-tone', html:`<span>${pyMark(base,t)}</span>`}));
+  _qOptions('tn',items,b=>_quizChoose(b,'tn','_blsCurTn',()=>qDone('tn',true)));
+  // 选项按 1→4 声排好，不打乱（学生更容易对照）
+  const box=document.getElementById('tn-options');
+  if(box){ const order=tones.map(t=>pyMark(base,t)); [...box.children].sort((a,b)=>order.indexOf(a.textContent.trim())-order.indexOf(b.textContent.trim())).forEach(el=>box.appendChild(el)); }
+}
+// ── B 英文选字：只给英文，干扰字用同级别、意思不同、长得不像的字 ──
+function prepareEnPick(){
+  const char=state.currentChar, d=CHAR_DB[char];
+  const en=d&&(d.en||'').split(/[;；]/)[0].trim();
+  if(!en){ qSkip('en'); return; }
+  const first=x=>(x||'').split(/[;；,，]/)[0].trim().toLowerCase();
+  const avoid=new Set([char].concat(LOOKALIKE[char]||[]));
+  const rad=RADICAL_SEM.s[char]&&RADICAL_SEM.s[char][1];
+  const pool=_quizShuffle(_levelPool().filter(c=>{
+    if(avoid.has(c)) return false;
+    if((LOOKALIKE[c]||[]).includes(char)) return false;                       // 反过来也像的不要
+    if(rad&&RADICAL_SEM.s[c]&&RADICAL_SEM.s[c][1]===rad) return false;        // 同偏旁的不要（容易像）
+    if(first(CHAR_DB[c].en)===first(d.en)) return false;                      // 意思一样的不要
+    return !!CHAR_DB[c].en;
+  }));
+  if(pool.length<3){ qSkip('en'); return; }
+  const tg=document.getElementById('en-target'); if(tg) tg.innerHTML=`<div class="lk-en">${en}</div>`;
+  _qShow('en');
+  _qPrompt('en','Which character means this?','أيّ حرف له هذا المعنى؟');
+  const items=[{glyph:char,correct:true}].concat(pool.slice(0,3).map(c=>({glyph:c})));
+  _qOptions('en',items,b=>_quizChoose(b,'en','_blsCurEn',()=>qDone('en',true)));
+}
+// ── C 偏旁猜意思：偏旁标红，猜「这个字大概和什么有关」──（和「缺什么」追问反过来问）
+// ★ 偏旁意思「相近组」：同一组里的意思互相不当干扰项（大白话：容易混的不放一起考）
+const RAD_NEAR=[
+  ['water','ice, cold','rain'],
+  ['roof, house','building','door','hole, cave'],
+  ['walk','walk, move','foot','vehicle'],
+  ['hand','action, hit','strength'],
+  ['mouth','breath, mouth open','tongue','speech'],
+  ['eye','see'],
+  ['bamboo','tree, wood','grass, plant','grain','rice','food','dish'],
+  ['person','woman','child'],
+  ['cow','animal','horse','fish','bird','insect'],
+  ['earth, soil','stone','hill, place','field','jade','metal'],
+  ['fire','sun, day'],
+  ['silk, thread','clothes'],
+  ['heart, feeling','illness']
+];
+function _radSvg(data,hl){
+  const h=new Set(hl); let paths='';
+  data.strokes.forEach((p,i)=>{ paths+=`<path d="${p}" fill="${h.has(i)?'#c84b2f':'#243a30'}"/>`; });
+  return `<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%"><g transform="translate(0,900) scale(1,-1)">${paths}</g></svg>`;
+}
+async function prepareRadSense(){
+  const char=state.currentChar, d=CHAR_DB[char], sem=RADICAL_SEM.s[char];
+  const part=sem&&d&&d.splitRanges&&d.splitRanges[sem[0]];
+  const mean=sem&&RADICAL_SEM.m[sem[1]];
+  if(!part||!mean){ qSkip('rs'); return; }
+  const data=await loadStrokeData(char);
+  if(char!==state.currentChar) return;
+  if(!data||!data.strokes){ qSkip('rs'); return; }
+  const el=document.getElementById('rs-char'); if(el){ el.className='quiz-char'; el.innerHTML=_radSvg(data,part); }
+  // 干扰项：别的偏旁的意思（英文相同的算一个，如 亻/人、忄/心）
+  // ★ 意思相近的不当干扰项：和正确答案同一组的意思一律不出（如 water 不配 ice / rain）
+  const near=new Set([mean[0]]); RAD_NEAR.forEach(g=>{ if(g.includes(mean[0])) g.forEach(x=>near.add(x)); });
+  const seen=new Set([mean[0]]), others=[];
+  _quizShuffle(Object.keys(RADICAL_SEM.m)).forEach(k=>{ const m=RADICAL_SEM.m[k]; if(others.length<3&&!seen.has(m[0])&&!near.has(m[0])){ seen.add(m[0]); others.push(m); } });
+  const opt=(m,ok)=>({correct:ok, cls:'qo-meaning', html:`<span class="qo-mean lang-swap-block"><span class="lang-en">${m[0]}</span><span class="lang-ar" dir="rtl">${m[1]}</span></span>`});
+  _qShow('rs');
+  _qPrompt('rs','This character is probably about…','هذا الحرف على الأرجح يتعلّق بـ…');
+  _qOptions('rs',[opt(mean,true)].concat(others.map(m=>opt(m,false))),b=>_quizChoose(b,'rs','_blsCurRs',()=>{
+    const fb=document.getElementById('rs-feedback');
+    if(fb) fb.insertAdjacentHTML('beforeend',`<div class="rs-done"><b>${char}</b> = ${(d.en||'').split(/[;；]/)[0]}</div>`);
+    qDone('rs',true,1800);   // 多停一会儿，看一眼字的意思
+  }));
+}
+
+// ══ ★ 开发者模式（部件-253）：只有 班级码 9G4 + 学号 12344 登录时出现 🛠 ══
+//   · 点 🛠 → 「题型试玩」面板 → 点哪种题，当前这个字马上出那种题（插在当前这步后面）
+//   · 学生账号永远看不到；换账号/退出后按钮自动消失
+const DEV_ACCT={cc:'9G4',sid:'12344'};
+const DEV_TYPES=[['tn','选声调',1],['en','英文选字',1],['rs','偏旁猜意思',1],
+  ['type','电打'],['read','朗读'],['struct','选结构'],['ss','结构同异'],['lk','形近字'],['drag','拖部件'],
+  ['miss','缺什么'],['count','数笔画'],['nth','第几笔'],['sname','笔画名称'],['wr','书写正误'],['write','书写']];
+function blIsDev(){
+  try{ return (localStorage.getItem('banlan_student_classCode')||'').toUpperCase()===DEV_ACCT.cc
+           && (localStorage.getItem('banlan_student_studentCode')||'').trim()===DEV_ACCT.sid; }catch(e){ return false; }
+}
+function devBuild(){
+  if(document.getElementById('dev-fab')) return;
+  const fab=document.createElement('button'); fab.id='dev-fab'; fab.type='button'; fab.title='开发者模式'; fab.textContent='🛠';
+  fab.onclick=()=>{ const p=document.getElementById('dev-panel'); p.style.display='flex'; document.getElementById('dev-msg').textContent=''; };
+  const btns=g=>DEV_TYPES.filter(t=>!!t[2]===g).map(t=>`<button type="button" class="${t[2]?'dev-new':''}" onclick="devTry('${t[0]}')">${t[1]}</button>`).join('');
+  const pn=document.createElement('div'); pn.id='dev-panel';
+  pn.innerHTML=`<div class="dev-card"><div class="dev-head"><span>🛠 题型试玩</span><button type="button" class="dev-x" onclick="devClose()">✕</button></div>
+    <div class="dev-sub">开发者模式 · 只有 9G4 / 12344 看得见 · 点哪种题，当前这个字马上出那种题</div>
+    <div class="dev-grp">新题型（学生看不到）</div><div class="dev-grid">${btns(true)}</div>
+    <div class="dev-grp">现有题型</div><div class="dev-grid">${btns(false)}</div>
+    <div class="dev-msg" id="dev-msg"></div></div>`;
+  pn.addEventListener('click',e=>{ if(e.target===pn) devClose(); });
+  document.body.appendChild(fab); document.body.appendChild(pn);
+}
+function devClose(){ const p=document.getElementById('dev-panel'); if(p) p.style.display='none'; }
+function devSync(){
+  const on=blIsDev(); if(on) devBuild();
+  const fab=document.getElementById('dev-fab'); if(fab) fab.style.display=on?'flex':'none';
+  if(!on) devClose();
+}
+function devTry(t){
+  const msg=document.getElementById('dev-msg');
+  const lay=document.querySelector('.practice-layout');
+  if(!blIsDev()) return;
+  if(!state.currentChar||!lay||!lay.offsetParent||typeof _wiz==='undefined'||!_wiz){ if(msg) msg.textContent='先进入练字页面，再点题型'; return; }
+  let pos=_plan.indexOf(t);
+  if(pos<0){
+    const cur=_wiz.step-1;
+    pos=(_plan[cur]==='write')?cur:cur+1;
+    _plan.splice(pos,0,t); _qDoneArr.splice(pos,0,false);   // 插进去，不顶掉原来的题
+    wizRebuildDots(); applyPlanTitles();
+  }else{
+    _qDoneArr[pos]=false;
+  }
+  const fk={tn:'Tn',en:'En',rs:'Rs'}[t]; if(fk) window['_blsCur'+fk]=null;
+  devClose();
+  _wiz.max=Math.max(_wiz.max,pos+1); _wiz.step=pos+1;
+  qPrepare(t); wizSync(); _wizTop();
+}
+window.addEventListener('load',()=>{ devSync(); setInterval(devSync,1500); });
+window.addEventListener('storage',devSync);
 
 // ── ② 缺什么：缺一个部件（有拆分的字）或缺一笔 ──
 // ★ 部件联动-251：「缺什么」追问意思——缺的是表意偏旁时，答对后再问「这个部件是什么意思？」
@@ -7478,7 +7689,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-252';
+  const VERSION = '部件联动-253';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

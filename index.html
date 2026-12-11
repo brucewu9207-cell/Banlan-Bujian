@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-251 (2026-12-11) — 形近字题型；缺什么追问部件意思；造句要打标点；书为改独体、在改半包围 -->
+<!-- 斑斓部件 · 部件联动-252 (2026-12-11) — 电打时光标上方小白框显示正在输入的拼音 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-251">
+<meta name="version" content="部件联动-252">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1430,6 +1430,15 @@ body.lang-mode-ar .lang-ar{direction:rtl;unicode-bidi:isolate}
 .practice-layout.wizard[data-q="type"] .tsent-lp{display:flex;align-items:flex-end;justify-content:center;line-height:1}   /* ★ 251 标点格 */
 .practice-layout.wizard[data-q="type"] .tsent-success .typing-success-glyph{flex:0 0 calc((100% - (var(--typing-len,6) - 1)*.25rem*var(--ui-scale))/var(--typing-len,6));justify-content:center}
 .practice-layout.wizard[data-q="type"] .typing-success-word.tsent-success{font-size:min(calc(2.2rem*var(--ui-scale)),calc((100vw - 80px)/var(--typing-len,6)*.8));flex-wrap:nowrap;width:100%;gap:calc(.25rem*var(--ui-scale))}
+.typing-compose{display:none;position:absolute;left:var(--ime-caret-left,25%);bottom:calc(100% + 4px);transform:translateX(-50%);z-index:4;padding:1px 8px;border-radius:6px;background:#fff;border:1px solid rgba(179,57,57,.5);color:#b33939;font-family:Georgia,serif;font-size:calc(1.05rem*var(--ui-scale));line-height:1.4;white-space:nowrap;pointer-events:none}   /* ★ 部件联动-251 正在输入的拼音：光标上方小白框（墨舟定，例词/造句统一） */
+/* ★ 部件联动-251：电脑端例词电打也改成「格子里显示笔画字 + 当前格显示完整拼音」，和造句、手机端统一（原来拼音挤在窄输入框里被截断） */
+.practice-layout.wizard[data-q="type"] .typing-input-wrap .typing-input{color:transparent!important}
+.practice-layout.wizard[data-q="type"] .typing-live-word{display:flex!important;position:absolute;inset:0;align-items:flex-end;gap:calc(.35rem*var(--ui-scale));pointer-events:none;font-size:calc(3.15rem*var(--ui-scale));color:#243a30}
+.practice-layout.wizard[data-q="type"] .typing-live-word{justify-content:flex-start}
+.practice-layout.wizard[data-q="type"] .typing-live-glyph{display:flex;flex:0 0 calc((100% - (var(--typing-len,2) - 1)*.35rem*var(--ui-scale))/var(--typing-len,2));align-items:flex-end;justify-content:center;min-width:0;height:1em}   /* 每个字固定占一格，不会只有一个字时跑到中间 */
+.practice-layout.wizard[data-q="type"] .typing-compose:not(:empty){display:block}
+.tsent-wrap .typing-compose:not(:empty){display:block}
+@media(max-width:768px){.practice-layout.wizard[data-q="type"] .typing-compose:not(:empty){display:block}}
 /* ★ 联动-157:手机端「加入班级」弹窗也中上译下 + 删「/」(原仅桌面@media有,手机仍并排带斜杠) */
 @media(max-width:768px){
   .bls-modal:has(.bls-field) .bls-sep{display:none}
@@ -2056,7 +2065,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-251 ✦ 形近字题型；缺什么追问部件意思；造句要打标点；书为改独体、在改半包围','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-252 ✦ 电打时光标上方小白框显示正在输入的拼音','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -5829,10 +5838,10 @@ function renderDesktopTyping(char){
   const slots=chars.map(()=>'<span class="typing-slot"></span>').join('');
   const hintGlyphs=chars.map(c=>`<span class="typing-answer-glyph" data-glyph="${c}">${c}</span>`).join('');
   const badge=w.lv?`<span class="hsk-level-badge">HSK ${w.lv}</span>`:'';
-  box.innerHTML=`<span class="mobile-only">${badge}</span><div class="typing-ex-card mobile-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div><div class="typing-ex-py">${w.py||''}</div><div class="typing-ex-en">${w.en||''}</div></div><div class="desktop-typing-top desktop-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div>${badge}</div><div class="typing-prompt"><div class="typing-word-row"><div class="typing-input-wrap" style="--typing-len:${Math.max(2,chars.length)}"><div class="typing-slots" aria-hidden="true">${slots}</div><span class="typing-live-word" id="typing-live-word" aria-hidden="true"></span><input id="typing-input" class="typing-input" maxlength="${chars.length}" autocomplete="off" inputmode="text" aria-label="输入完整词语" oncompositionstart="typingCompositionStart(this)" oncompositionupdate="updateTypingCaret(this)" oncompositionend="typingCompositionEnd(this)" oninput="updateTypingCaret(this);renderTypingLiveWord()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.dataset.composing!=='1')checkTypedHanzi()"></div></div><div class="typing-pinyin">${w.py||''}</div><div class="typing-translation">${w.en||''}</div></div><button class="typing-check" onclick="checkTypedHanzi()">检查 / <span class="lang-swap"><span class="lang-en">Check</span><span class="lang-ar">تحقق</span></span></button><div class="typing-feedback" id="typing-feedback"></div>`;
+  box.innerHTML=`<span class="mobile-only">${badge}</span><div class="typing-ex-card mobile-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div><div class="typing-ex-py">${w.py||''}</div><div class="typing-ex-en">${w.en||''}</div></div><div class="desktop-typing-top desktop-only"><div class="typing-answer-hint" aria-label="输入提示">${hintGlyphs}</div>${badge}</div><div class="typing-prompt"><div class="typing-word-row"><div class="typing-input-wrap" style="--typing-len:${Math.max(2,chars.length)}"><div class="typing-slots" aria-hidden="true">${slots}</div><span class="typing-live-word" id="typing-live-word" aria-hidden="true"></span><span class="typing-compose" aria-hidden="true"></span><input id="typing-input" class="typing-input" maxlength="${chars.length}" autocomplete="off" inputmode="text" aria-label="输入完整词语" oninput="updateTypingCaret(this);renderTypingLiveWord()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.dataset.composing!=='1')checkTypedHanzi()"></div></div><div class="typing-pinyin">${w.py||''}</div><div class="typing-translation">${w.en||''}</div></div><button class="typing-check" onclick="checkTypedHanzi()">检查 / <span class="lang-swap"><span class="lang-en">Check</span><span class="lang-ar">تحقق</span></span></button><div class="typing-feedback" id="typing-feedback"></div>`;
   box.dataset.answer=w.w; box.dataset.mode='word';   // ★ 249
   box.querySelectorAll('.typing-answer-glyph[data-glyph]').forEach(sp=>renderGlyphInto(sp,sp.dataset.glyph));
-  const input=document.getElementById('typing-input'); if(input){ updateTypingCaret(input); setTimeout(()=>input.focus(),80); }
+  const input=document.getElementById('typing-input'); if(input){ _bindTypingIME(input); updateTypingCaret(input); setTimeout(()=>input.focus(),80); }
 }
 
 // ★ 部件联动-249：造句电打——白卡显示例句，学生照着打；只比汉字
@@ -5843,9 +5852,9 @@ function renderSentenceTyping(sent){
   const hint=all.map(c=>_isHanCh(c)?`<span class="typing-answer-glyph" data-glyph="${c}">${c}</span>`:`<span class="tsent-punc">${c}</span>`).join('');
   const slots=han.map(()=>'<span class="typing-slot"></span>').join('');
   box.dataset.mode='sent'; box.dataset.answer=sent.zh;
-  box.innerHTML=`<span class="mobile-only"><span class="hsk-level-badge tsent-badge">造句 · <span class="lang-swap"><span class="lang-en">Sentence</span><span class="lang-ar">جملة</span></span></span></span><div class="typing-ex-card mobile-only tsent-card" style="--tsent-all:${all.length}"><div class="typing-answer-hint tsent-hint" aria-label="输入提示">${hint}</div><div class="typing-ex-py">${sent.py||''}</div><div class="typing-ex-en">${sent.en||''}</div></div><div class="typing-prompt"><div class="typing-word-row tsent-row"><div class="typing-input-wrap tsent-wrap" style="--typing-len:${n}"><div class="typing-slots" aria-hidden="true">${slots}</div><span class="typing-live-word" id="typing-live-word" aria-hidden="true"></span><input id="typing-input" class="typing-input" data-sent="1" data-len="${n}" maxlength="${n+12}" autocomplete="off" inputmode="text" aria-label="输入整句" oncompositionstart="typingCompositionStart(this)" oncompositionupdate="updateTypingCaret(this)" oncompositionend="typingCompositionEnd(this)" oninput="this.classList.remove('wrong');var _f=document.getElementById('typing-feedback');if(_f)_f.textContent='';updateTypingCaret(this);renderTypingLiveWord()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.dataset.composing!=='1')checkTypedHanzi()"></div></div></div><button class="typing-check" onclick="checkTypedHanzi()">检查 / <span class="lang-swap"><span class="lang-en">Check</span><span class="lang-ar">تحقق</span></span></button><div class="typing-feedback" id="typing-feedback"></div>`;
+  box.innerHTML=`<span class="mobile-only"><span class="hsk-level-badge tsent-badge">造句 · <span class="lang-swap"><span class="lang-en">Sentence</span><span class="lang-ar">جملة</span></span></span></span><div class="typing-ex-card mobile-only tsent-card" style="--tsent-all:${all.length}"><div class="typing-answer-hint tsent-hint" aria-label="输入提示">${hint}</div><div class="typing-ex-py">${sent.py||''}</div><div class="typing-ex-en">${sent.en||''}</div></div><div class="typing-prompt"><div class="typing-word-row tsent-row"><div class="typing-input-wrap tsent-wrap" style="--typing-len:${n}"><div class="typing-slots" aria-hidden="true">${slots}</div><span class="typing-live-word" id="typing-live-word" aria-hidden="true"></span><span class="typing-compose" aria-hidden="true"></span><input id="typing-input" class="typing-input" data-sent="1" data-len="${n}" maxlength="${n+12}" autocomplete="off" inputmode="text" aria-label="输入整句" oninput="this.classList.remove('wrong');var _f=document.getElementById('typing-feedback');if(_f)_f.textContent='';updateTypingCaret(this);renderTypingLiveWord()" onkeydown="if(event.key==='Enter'&&!event.isComposing&&this.dataset.composing!=='1')checkTypedHanzi()"></div></div></div><button class="typing-check" onclick="checkTypedHanzi()">检查 / <span class="lang-swap"><span class="lang-en">Check</span><span class="lang-ar">تحقق</span></span></button><div class="typing-feedback" id="typing-feedback"></div>`;
   box.querySelectorAll('.typing-answer-glyph[data-glyph]').forEach(sp=>renderGlyphInto(sp,sp.dataset.glyph));
-  const input=document.getElementById('typing-input'); if(input){ updateTypingCaret(input); setTimeout(()=>input.focus(),80); }
+  const input=document.getElementById('typing-input'); if(input){ _bindTypingIME(input); updateTypingCaret(input); setTimeout(()=>input.focus(),80); }
 }
 
 // 固定光标只按已确认的汉字计数；拼音/英文字符永远不会推动光标。
@@ -5862,8 +5871,21 @@ function typingCompositionStart(input){
   input.dataset.composing='1';
   updateTypingCaret(input);
 }
+// ★ 部件联动-251：打拼音（输入法组字）时，在光标上方显示正在输入的拼音；选完字就清掉
+// 浏览器不认 oncompositionxxx 这种写在标签上的写法 → 画好输入框后用 addEventListener 绑定
+function _bindTypingIME(input){
+  if(!input||input.dataset.imeBound==='1') return; input.dataset.imeBound='1';
+  input.addEventListener('compositionstart',()=>typingCompositionStart(input));
+  input.addEventListener('compositionupdate',e=>{ updateTypingCaret(input); typingComposeShow(input,e); });
+  input.addEventListener('compositionend',()=>typingCompositionEnd(input));
+}
+function typingComposeShow(input,e){
+  const sp=input&&input.parentElement&&input.parentElement.querySelector('.typing-compose'); if(!sp) return;
+  sp.textContent=(e&&typeof e.data==='string')?e.data:'';
+}
 function typingCompositionEnd(input){
   if(!input) return;
+  const _cp=input.parentElement&&input.parentElement.querySelector('.typing-compose'); if(_cp) _cp.textContent='';
   input.dataset.composing='0';
   updateTypingCaret(input);
   renderTypingLiveWord();
@@ -7456,7 +7478,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-251';
+  const VERSION = '部件联动-252';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-255 (2026-12-13) — 新题型第3轮：同音字辨析、组词；填空标色；电打光标 -->
+<!-- 斑斓部件 · 部件联动-256 (2026-12-13) — 新题型第4轮：词语排序、默写（不判分）、找错字 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-255">
+<meta name="version" content="部件联动-256">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -295,6 +295,39 @@ body::before{content:'';position:fixed;inset:0;background:
 .zc-opt .zc-w{font-size:calc(.95rem*var(--ui-scale));font-family:'BLKai','Kaiti SC','KaiTi',serif;min-height:1.2em}
 .zc-list{margin-top:4px;font-size:calc(.98rem*var(--ui-scale));line-height:1.5;text-align:center}
 .zc-list i{font-family:Georgia,serif;color:#8b2c2c}
+/* ★ 256 第4轮：词语排序 / 默写 / 找错字 */
+.so-ans{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:calc(8px*var(--ui-scale));min-height:calc(70px*var(--ui-scale));width:min(100%,calc(520px*var(--ui-scale)));background:#fff;border:1.5px solid rgba(20,40,30,.25);border-radius:10px;padding:calc(10px*var(--ui-scale))}
+.so-ans.ok{border-color:#2a9d8f;box-shadow:0 0 0 2px rgba(42,157,143,.3)}
+.so-ans.bad{animation:shake .3s}
+.so-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(10px*var(--ui-scale));width:min(100%,calc(520px*var(--ui-scale)));min-height:calc(56px*var(--ui-scale))}
+.so-tile{font-family:'BLKai','Kaiti SC','STKaiti','KaiTi','楷体',serif;font-size:calc(1.7rem*var(--ui-scale));line-height:1.2;padding:calc(6px*var(--ui-scale)) calc(14px*var(--ui-scale));border-radius:10px;border:1.5px solid rgba(255,255,255,.45);background:#97a99f;color:#243a30;cursor:pointer}
+.so-ans .so-tile{background:#fdf6e9;border-color:#b5763a}
+.so-ans.ok .so-tile{background:#e3f4f1;border-color:#2a9d8f;color:#1f6f65}
+.so-slot{display:inline-block;width:calc(2.6rem*var(--ui-scale));height:calc(2.2rem*var(--ui-scale));border-bottom:3px solid #c84b2f}
+.so-end{font-family:'BLKai','Kaiti SC','KaiTi',serif;font-size:calc(1.7rem*var(--ui-scale));color:#243a30}
+.dx-py{font-family:Georgia,serif;font-size:calc(1.6rem*var(--ui-scale));color:#243a30}
+.dx-target{width:min(calc(240px*var(--ui-scale)),34vh);height:min(calc(240px*var(--ui-scale)),34vh);flex-shrink:0;background:#fff;border-radius:8px;position:relative;
+  background-image:linear-gradient(to right,transparent calc(50% - .5px),rgba(200,75,47,.35) calc(50% - .5px),rgba(200,75,47,.35) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to bottom,transparent calc(50% - .5px),rgba(200,75,47,.35) calc(50% - .5px),rgba(200,75,47,.35) calc(50% + .5px),transparent calc(50% + .5px))}
+.dx-target canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.dx-peek{position:absolute;inset:0;opacity:0;transition:opacity .25s;pointer-events:none}
+.dx-peek.on{opacity:1}
+.dx-target.ok{box-shadow:0 0 0 3px #2a9d8f}
+.dx-target.no{animation:shake .3s}
+.dx-row{display:flex;align-items:center;justify-content:center;gap:calc(14px*var(--ui-scale))}
+.dx-ans{width:calc(84px*var(--ui-scale));height:calc(84px*var(--ui-scale));background:#fff;border-radius:8px;display:none}
+.dx-ans.on{display:block}
+.dx-btns{display:flex;gap:calc(8px*var(--ui-scale));flex-wrap:wrap;justify-content:center}
+.dx-b{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:calc(72px*var(--ui-scale));padding:calc(6px*var(--ui-scale)) calc(8px*var(--ui-scale));border:1.5px solid rgba(255,255,255,.35);border-radius:10px;background:#97a99f;color:#243a30;font-size:calc(1.15rem*var(--ui-scale));cursor:pointer}
+.dx-b .lang-swap{font-size:calc(.72rem*var(--ui-scale))}
+.dx-b.dx-go{background:#b5763a;color:#fff}
+.dx-b:disabled{opacity:.4;cursor:default}
+.dx-listen{border:none;background:none;font-size:1.1em;cursor:pointer;padding:0 .2em}
+.zw-sent{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.zw-ch{font:inherit;color:inherit;background:none;border:none;border-bottom:2px dashed rgba(36,58,48,.25);margin:0 .06em;padding:0 .04em;cursor:pointer;line-height:1.3}
+.zw-ch.miss{animation:shake .3s;color:#a6453a}
+.zw-ch.bad{color:#c84b2f;border-bottom:3px solid #c84b2f}
+.zw-ch.fixed{color:#2a9d8f;border-bottom:3px solid #2a9d8f}
+.zw-p{line-height:1.3}
 /* ★ 部件联动-245：题库新题 */
 .quiz-option .qo-glyph{display:flex;width:calc(64px*var(--ui-scale));height:calc(64px*var(--ui-scale))}
 .quiz-option .qo-glyph svg{width:100%;height:100%}
@@ -1085,7 +1118,10 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
   .practice-layout.wizard[data-q="fb"] > #fb-box,
   .practice-layout.wizard[data-q="ls"] > #ls-box,
   .practice-layout.wizard[data-q="hm"] > #hm-box,
-  .practice-layout.wizard[data-q="zc"] > #zc-box{display:flex}   /* ★ 253 第1轮 / 254 第2轮 / 255 第3轮 */
+  .practice-layout.wizard[data-q="zc"] > #zc-box,
+  .practice-layout.wizard[data-q="so"] > #so-box,
+  .practice-layout.wizard[data-q="dx"] > #dx-box,
+  .practice-layout.wizard[data-q="zw"] > #zw-box{display:flex}   /* ★ 253~256 新题型 */
   /* 手机端②：复用电脑端例词模块，但独立成一页 */
   /* ★ 部件联动-243：手机端例词 / 电打的翻译用 HSK 方框边框同款红 */
   .practice-layout.wizard .typing-translation{color:#8b2c2c!important}
@@ -1556,6 +1592,9 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
   .practice-layout.wizard[data-q="ls"] > #ls-box,
   .practice-layout.wizard[data-q="hm"] > #hm-box,
   .practice-layout.wizard[data-q="zc"] > #zc-box,
+  .practice-layout.wizard[data-q="so"] > #so-box,
+  .practice-layout.wizard[data-q="dx"] > #dx-box,
+  .practice-layout.wizard[data-q="zw"] > #zw-box,
   .practice-layout.wizard[data-q="type"] > .word-panel,
   .practice-layout.wizard[data-q="nth"] > .word-panel,
   .practice-layout.wizard[data-q="write"] > .word-panel{display:flex!important}
@@ -2161,6 +2200,39 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
             <div class="quiz-feedback" id="zc-feedback" aria-live="polite"></div>
           </div>
         </div>
+        <!-- ★ 新题型第4轮：词语排序 / 默写 / 找错字（目前只在开发者模式的「题型试玩」里出） -->
+        <div class="card quiz-panel mobile-only" id="so-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="so">·</b> 词语排序</span><span class="lang-swap"><span class="step-title-en lang-en">Word Order</span><span class="step-title-en lang-ar" dir="rtl">رتّب الكلمات</span></span></div>
+          <div class="quiz-locked" id="so-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="so-content">
+            <div class="fb-card"><div class="fb-en" id="so-en"></div></div>
+            <div class="so-ans" id="so-ans"></div>
+            <div class="so-pool" id="so-pool"></div>
+            <div class="quiz-prompt" id="so-prompt"></div>
+            <div class="quiz-feedback" id="so-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="card quiz-panel mobile-only" id="dx-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="dx">·</b> 默写</span><span class="lang-swap"><span class="step-title-en lang-en">Write from Memory</span><span class="step-title-en lang-ar" dir="rtl">اكتب من الذاكرة</span></span></div>
+          <div class="quiz-locked" id="dx-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="dx-content">
+            <div class="fb-card" id="dx-card"></div>
+            <div class="dx-row"><div class="dx-target" id="dx-target"></div><div class="dx-ans" id="dx-ans"></div></div>
+            <div class="dx-btns"><button type="button" class="dx-b" id="dx-undo" onclick="dxUndo()">↩<span class="lang-swap"><span class="lang-en">撤销 Undo</span><span class="lang-ar">تراجع</span></span></button><button type="button" class="dx-b" id="dx-clear" onclick="dxClear()">🧽<span class="lang-swap"><span class="lang-en">擦掉 Clear</span><span class="lang-ar">امسح</span></span></button><button type="button" class="dx-b" id="dx-look" onclick="dxLook()">👀<span class="lang-swap"><span class="lang-en">看一眼 Peek</span><span class="lang-ar">نظرة</span></span></button><button type="button" class="dx-b dx-go" id="dx-go" onclick="dxSubmit()">✅<span class="lang-swap"><span class="lang-en">写好了 Done</span><span class="lang-ar">انتهيت</span></span></button></div>
+            <div class="quiz-prompt" id="dx-prompt"></div>
+            <div class="quiz-feedback" id="dx-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="card quiz-panel mobile-only" id="zw-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="zw">·</b> 找错字</span><span class="lang-swap"><span class="step-title-en lang-en">Find the Wrong Character</span><span class="step-title-en lang-ar" dir="rtl">ابحث عن الحرف الخطأ</span></span></div>
+          <div class="quiz-locked" id="zw-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="zw-content">
+            <div class="fb-card"><div class="fb-zh zw-sent" id="zw-sent"></div><div class="fb-en" id="zw-en"></div></div>
+            <div class="quiz-prompt" id="zw-prompt"></div>
+            <div class="quiz-options" id="zw-options"></div>
+            <div class="quiz-feedback" id="zw-feedback" aria-live="polite"></div>
+          </div>
+        </div>
         <!-- 右栏：Step 2 -->
         <div class="card structure-panel" id="structure-panel">
           <h3 style="margin-bottom:8px;letter-spacing:0.06em;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:8px"><span class="drag-hint-char" id="drag-hint-char" aria-hidden="true"></span><span class="step-title" style="margin-bottom:0"><span class="desktop-step-label"><span class="step-title-zh">③ 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span><span class="mobile-step-label"><span class="step-title-zh"><b class="qn" data-qn="drag">④</b> 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span></span></h3>
@@ -2197,7 +2269,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-255 ✦ 新题型第3轮：同音字辨析、组词；填空标色；电打光标','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-256 ✦ 新题型第4轮：词语排序、默写（不判分）、找错字','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -5375,9 +5447,9 @@ function resetQuizSteps(){
   _quiz={structDone:false,pending:0};
   window._blsCurSt=null; window._blsCurSc=null; window._blsCurSn=null;
   window._blsCurSs=null; window._blsCurMi=null; window._blsCurWr=null; window._blsCurNm=null; window._blsCurLk=null;   // ★ 245 / 251
-  window._blsCurTn=null; window._blsCurEn=null; window._blsCurRs=null; window._blsCurFb=null; window._blsCurLs=null; window._blsCurHm=null; window._blsCurZc=null;   // ★ 253 新题（暂不记成绩）
+  window._blsCurTn=null; window._blsCurEn=null; window._blsCurRs=null; window._blsCurFb=null; window._blsCurLs=null; window._blsCurHm=null; window._blsCurZc=null; window._blsCurSo=null; window._blsCurDx=null; window._blsCurZw=null;   // ★ 253 新题（暂不记成绩）
   try{ readReset(); }catch(e){}
-  ['struct-quiz','stroke-count','ss','lk','miss','wr','sname','read','tn','en','rs','fb','ls','hm','zc'].forEach(pre=>{
+  ['struct-quiz','stroke-count','ss','lk','miss','wr','sname','read','tn','en','rs','fb','ls','hm','zc','so','dx','zw'].forEach(pre=>{
     const l=document.getElementById(pre+'-locked'),c=document.getElementById(pre+'-content'),o=document.getElementById(pre+'-options'),f=document.getElementById(pre+'-feedback');
     if(l) l.style.display='flex';
     if(c){ c.style.display='none'; delete c.dataset.done; }
@@ -5540,8 +5612,8 @@ function chooseStrokeCount(btn){
 //   · 「选结构」永远排在「拖拽部件」前面（拖完部件就等于看到答案）
 const Q_ORDER=['type','read','struct','ss','lk','drag','miss','count','nth','sname','wr'];   // ★ 251：加 lk 形近字
 const Q_BATCH_OFF=new Set();   // ★ 245 第二批已上线，全部 10 种都抽
-const Q_NUM={py:1,type:2,struct:3,drag:4,count:5,nth:6,write:7,read:8,ss:9,miss:10,sname:11,wr:12,lk:13,tn:14,en:15,rs:16,fb:17,ls:18,hm:19,zc:20};   // ★ 253：tn/en/rs 新题
-const Q_LABEL={py:'拼音',type:'电打',read:'朗读',struct:'结构',ss:'同异',drag:'部件',miss:'缺失',count:'笔数',nth:'几笔',sname:'笔名',wr:'正误',lk:'形近',tn:'声调',en:'英文',rs:'偏旁',fb:'填空',ls:'听音',hm:'同音',zc:'组词',write:'书写'};
+const Q_NUM={py:1,type:2,struct:3,drag:4,count:5,nth:6,write:7,read:8,ss:9,miss:10,sname:11,wr:12,lk:13,tn:14,en:15,rs:16,fb:17,ls:18,hm:19,zc:20,so:21,dx:22,zw:23};   // ★ 253：tn/en/rs 新题
+const Q_LABEL={py:'拼音',type:'电打',read:'朗读',struct:'结构',ss:'同异',drag:'部件',miss:'缺失',count:'笔数',nth:'几笔',sname:'笔名',wr:'正误',lk:'形近',tn:'声调',en:'英文',rs:'偏旁',fb:'填空',ls:'听音',hm:'同音',zc:'组词',so:'排序',dx:'默写',zw:'找错',write:'书写'};
 const Q_MARKS=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
 let _plan=['py','type','struct','drag','count','nth','write'];
 let _qDoneArr=[];
@@ -5612,6 +5684,9 @@ function qPrepare(t){
       case 'ls': prepareListen(); break;
       case 'hm': prepareHomophone(); break;   // ★ 255 新题型第3轮
       case 'zc': prepareZuci(); break;
+      case 'so': prepareSentOrder(); break;   // ★ 256 新题型第4轮
+      case 'dx': prepareDictation(); break;
+      case 'zw': prepareWrongChar(); break;
     }
   }catch(e){ console.warn('[题库] 准备失败', t, e); }
 }
@@ -5991,11 +6066,171 @@ function prepareZuci(){
   requestAnimationFrame(fitPracticeUI);
 }
 
+// ══ ★ 新题型第4轮（部件-256）：词语排序 / 默写 / 找错字 ══（只在开发者模式出，暂不记成绩）
+// ── I 词语排序：例句按 HSK 词表切成 3–7 块（例词保证是一整块），打乱后按顺序点回去 ──
+const SENT_SEG={"一个":"我|有|一个|哥哥。","二月":"二月|很|冷。","三月":"三月|是|春天。","四月":"我|四月|去|中国。","五月":"五月|很|热。","六月":"六月|我们|放假。","七月":"七月|天气|很|热。","八月":"八月|我|去|旅游。","九月":"九月|开学|了。","十月":"十月|很|舒服。","口语":"他|的|口语|很|好。","大学":"哥哥|在|上|大学。","小学":"我|弟弟|上|小学。","日本":"他|去|过|日本。","月亮":"今天|的|月亮|很|圆。","人们":"人们|都|很|高兴。","女人":"那个|女人|是|老师。","子女":"他们|有|两|个|子女。","工作":"爸爸|在|工作。","手机":"我|的|手机|呢？","火车":"我|坐|火车|回|家。","水果":"我|喜欢|吃|水果。","牛奶":"我|每|天|喝|牛奶。","米饭":"我|想|吃|米饭。","天气":"今天|天气|很|好。","中国":"我|爱|中国。","上面":"书|在|桌子|上面。","下面":"猫|在|桌子|下面。","不是":"这|不是|我|的|书。","也是":"我|也是|学生。","回来":"爸爸|回来|了。","出去":"我们|出去|玩|吧。","出来":"太阳|出来|了。","文化":"我|喜欢|中国|文化。","儿子":"他|有|一|个|儿子。","什么":"这|是|什么？","好了":"饭|做|好了。","两个":"我|有|两个|妹妹。","半天":"我|等|了|半天。","千万":"千万|别|迟到。","学生":"我|是|学生。","开始":"我们|开始|上课。","关系":"没|关系，|我|来|帮|你。","电话":"我|给|你|打|电话。","下雨":"外面|下雨|了。","门口":"我|在|门口|等|你。","读书":"我|喜欢|读书。","因为":"因为|下雨，|我|没|去。","你好":"你好，|我|叫|大|卫。","妈妈":"妈妈|在|做饭。","姐姐":"我|姐姐|很|漂亮。","妹妹":"妹妹|在|睡觉。","他们":"他们|是|我|的|朋友。","她们":"她们|是|学生。","我们":"我们|是|同学。","时候":"你|什么|时候|来？","吃饭":"我们|去|吃饭|吧。","是吗":"是吗？|太|好|了！","好吧":"好吧，|我们|走。","喝水":"我|想|喝水。","说话":"请|不要|说话。","请问":"请问，|厕所|在|哪儿？","认识":"很|高兴|认识|你。","语言":"汉语|是|一|种|语言。","汉字":"我|会|写|汉字。","没有":"我|没有|钱。","打电话":"我|给|妈妈|打电话。","找到":"我|找到|钥匙|了。","玩儿":"我们|去|公园|玩儿。","现在":"现在|几|点？","帮忙":"谢谢|你|帮忙。","很好":"今天|天气|很好。","对不起":"对不起，|我|迟到|了。","那么":"那么，|我们|走|吧。","哪里":"你|住|在|哪里？","钱包":"我|的|钱包|丢|了。","钟表":"钟表|店|在|那儿。","冷静":"请|你|冷静|一|点。","睡觉":"我|要|睡觉|了。","知道":"我|知道|了。","住在":"我|住在|北|京。","做饭":"妈妈|在|做饭。","朋友":"他|是|我|的|好|朋友。","可以":"我|可以|进来|吗？","学校":"我们|的|学校|很|大。","上课":"我们|八|点|上课。","爸爸":"爸爸|是|医生。","家庭":"我|有|一|个|大|家庭。","客人":"今天|家|里|有|客人。","学习":"我|在|学习|汉语。","星期":"今天|星期|一。","是的":"是的，|我|是|老师。","名字":"你|叫|什么|名字？","多少":"这个|多少|钱？","高兴":"我|今天|很|高兴。","想法":"这|是|个|好|想法。","意思":"这个|字|什么|意思？","男人":"那个|男人|很|高。","看书":"我|在|看书。","花儿":"花儿|很|漂亮。","茶叶":"这|是|中国|茶叶。","蔬菜":"多|吃|蔬菜。","分钟":"等|我|五|分钟。","热情":"他|很|热情。","一点儿":"我|会|说|一点儿|汉语。","今年":"我|今年|十|岁。","百分之":"百分之|百|对！","开会":"老师|在|开会。","下雪":"外面|下雪|了。","喜欢":"我|喜欢|猫。","上班":"爸爸|去|上班|了。","同学":"他|是|我|的|同学。","时间":"我|没有|时间。","问题":"我|有|一|个|问题。","公司":"他|在|公司|工作。","生病":"我|生病|了。","房间":"我|的|房间|很|小。","这里":"这里|很|漂亮。","还是":"你|喝|茶|还是|咖啡？","几个":"你|有|几个|朋友？","一块":"我们|一块|去|吧。","几岁":"你|几岁|了？","零下":"今天|零下|五|度。","东西":"我|去|买|东西。","外面":"外面|很|冷。","前面":"前面|有|个|商店。","后面":"他|坐|在|我|后面。","旁边":"我|坐|在|他|旁边。","今天":"今天|是|星期|五。","晚上":"晚上|我|看|电视。","昨天":"昨天|我|很|忙。","它们":"它们|是|我|的|猫。","您好":"您好，|请|坐。","你呢":"我|很|好，|你呢？","一些":"我|买|了|一些|水果。","一只":"我|有|一只|小|狗。","买东西":"我们|去|买东西|吧。","卖东西":"他|在|市场|卖东西。","叫做":"这个|叫做|饺子。","听说":"听说|他|病|了。","唱歌":"她|很|喜欢|唱歌。","穿衣服":"他|在|穿衣服。","能够":"我|能够|做|好。","要是":"要是|下雨，|我|就|不|去。","见面":"我们|明天|见面。","到家":"我|六|点|到家。","飞机":"我|坐|飞机|去|北|京。","写字":"我|在|写字。","电视":"我|喜欢|看|电视。","觉得":"我|觉得|很|好。","休息":"我们|休息|一下。","爱好":"我|的|爱好|是|跑步。","正在":"我|正在|吃|饭。","真的":"这|是|真的|吗？","怎么":"你|怎么|了？","起床":"我|七|点|起床。","桌子":"这|是|我|的|桌子。","椅子":"请|坐|在|椅子|上。","杯子":"我|的|杯子|很|大。","本子":"这|是|我|的|本子。","汽车":"这|是|我|的|汽车。","衣服":"我|买|了|新|衣服。","苹果":"我|爱|吃|苹果。","鸡蛋":"我|早上|吃|鸡蛋。","小狗":"小狗|很|可爱。","小猫":"小猫|在|睡觉。","事情":"我|有|事情。","电影":"我们|去|看|电影。","医院":"他|在|医院|工作。","医生":"我|妈妈|是|医生。","商店":"商店|几|点|开|门？","女士":"女士|们，|你们|好！","市场":"我|去|市场|买|菜。","哥哥":"我|哥哥|很|高。","弟弟":"我|弟弟|八|岁。","老师":"她|是|我|的|老师。","孩子":"孩子|们|在|玩|儿。","电脑":"我|用|电脑|学习。","白色":"我|喜欢|白色。","号码":"你|的|电话|号码|是|多少？","漂亮":"她|很|漂亮。","便宜":"这个|很|便宜。","超市":"我|去|超市|买|水。","太好了":"太好了，|明天|放假！","非常":"我|非常|高兴。","我和你":"我和你|是|朋友。","都是":"我们|都是|学生。","第一":"他|考|了|第一。","先生":"王|先生，|你好！","一件":"我|买|了|一件|衣服。","一条":"我|有|一条|狗。","出租车":"我们|坐|出租车|吧。","书包":"我|的|书包|很|重。","中午":"中午|我们|吃|饭。","我的":"这|是|我的|书。","一万":"这个|一万|块。","丈夫":"她|丈夫|是|医生。","第一次":"我|第一次|来|中国。","已经":"我|已经|吃|饭|了。","最好":"你|最好|早|点|睡。","左边":"书店|在|左边。","右边":"银行|在|右边。","远近":"远近|都|一样。","附近":"附近|有|超市|吗？","过去":"过去|的|事|不要|想|了。","自己":"我|自己|做饭。","从来":"他|从来|不|迟到。","介绍":"我|来|介绍|一下。","运动":"我|每|天|运动。","走路":"我|走路|去|学校。","跑步":"我|每|天|早上|跑步。","跳舞":"她|喜欢|跳舞。","踢球":"我们|去|踢球|吧。","足球":"他|喜欢|踢|足球。","跟着":"请|跟着|我|说。","游泳":"我|会|游泳。","洗澡":"我|晚上|洗澡。","送礼":"过年|要|送礼。","画画":"我|喜欢|画画。","笑话":"他|讲|了|一|个|笑话。","让步":"他|不|想|让步。","告诉":"请|告诉|我。","记得":"我|记得|你。","忘记":"我|忘记|带|书|了。","懂得":"他|懂得|很|多。","希望":"希望|你|喜欢。","拿走":"请|把|书|拿走。","教学":"她|在|大学|教学。","考试":"明天|有|考试。","比较":"今天|比较|冷。","坏人":"他|不|是|坏人。","错误":"这|是|一|个|错误。","妻子":"他|的|妻子|是|老师。","爷爷":"我|爷爷|七|十|岁|了。","姓名":"请|写|你|的|姓名。","图书馆":"我|去|图书馆|看|书。","楼上":"他|住|在|楼上。","教室":"教室|里|有|人|吗？","机场":"我|去|机场|接|他。","车站":"车站|在|哪儿？","地方":"这个|地方|很|美。","身体":"你|身体|好|吗？","眼睛":"她|的|眼睛|很|大。","头发":"她|的|头发|很|长。","吃药":"你|要|吃药。","车票":"我|买|了|两|张|车票。","喝酒":"爸爸|不|喝酒。","咖啡":"我|想|喝|咖啡。","牛肉":"我|喜欢|吃|牛肉。","鱼肉":"鱼肉|很|好吃。","小鸟":"树|上|有|小鸟。","篮球":"我们|去|打|篮球。","铅笔":"我|有|一|支|铅笔。","裤子":"这|条|裤子|很|长。","词语":"这个|词语|很|难。","网络":"这里|网络|不|好。","地铁":"我|坐|地铁|上班。","一位":"一位|老师|来|了。","别的":"你|还|要|别的|吗？","但是":"我|想|去，|但是|没|时间。","准备":"我|准备|好|了。","完成":"我|完成|作业|了。","就是":"这|就是|我|的|家。","慢慢":"请|慢慢|说。","很累":"我|今天|很累。","舒服":"我|不|舒服。","心情":"今天|我|心情|很|好。","晴天":"今天|是|晴天。","阴天":"明天|是|阴天。","虽然":"虽然|很|累，|但|很|快乐。","颜色":"你|喜欢|什么|颜色？","红色":"我|喜欢|红色。","绿色":"树|叶|是|绿色|的。","黑色":"他|穿|黑色|的|衣服。","周末":"周末|我|去|公园。","所以":"下雨|了，|所以|我|没|去。","前往":"我们|前往|北|京。","离开":"他|离开|了|学校。","旅游":"我|喜欢|旅游。","交通":"这里|交通|很|方便。","等等":"我|买|了|苹果、|香蕉|等等。","留学":"我|想|去|中国|留学。","好啊":"好啊，|我们|走|吧！","每天":"我|每天|学|汉语。","手表":"我|的|手表|很|贵。","看着":"他|看着|我|笑。","很长":"这|条|河|很长。","矮":"他|比|我|矮。","把":"请|把|门|关|上。","一般":"我|一般|七|点|起床。","搬家":"我们|下|个|月|搬家。","黑板":"老师|在|黑板|上|写|字。","办法":"我|有|办法|了。","饱":"我|吃|饱|了。","报纸":"爷爷|在|看|报纸。","北方":"北方|很|冷。","被":"我|的|蛋糕|被|吃|了。","必须":"你|必须|早|点|来。","变成":"水|变成|了|冰。","遍":"请|再说|一|遍。","宾馆":"我们|住|在|宾馆。","冰箱":"牛奶|在|冰箱|里。","才":"我|十|点|才|起床。","参加":"我|参加|了|比赛。","草地":"草地|上|有|小|狗。","层":"我|住|在|三|层。","检查":"老师|在|检查|作业。","差不多":"这|两|个|差不多。","尝":"你|尝|一下。","衬衫":"他|穿|白|衬衫。","城市":"北|京|是|大|城市。","迟到":"对不起，|我|迟到|了。","坚持":"每|天|坚持|跑步。","初中":"我|在|上|初中。","除了":"除了|他，|都|来|了。","清楚":"我|听|不|清楚。","到处":"到处|都|是|人。","船":"我们|坐|船|去。","春天":"春天|来|了。","聪明":"他|很|聪明。","回答":"请|回答|问题。","带":"别|忘|了|带|伞。","菜单":"请|给|我|菜单。","红绿灯":"看|红绿灯|过|马路。","词典":"我|用|词典|查|字。","空调":"请|开|空调。","决定":"我|决定|去|中国。","丢":"我|的|钥匙|丢|了。","冬天":"冬天|很|冷。","短裤":"我|穿|短裤。","段":"请|读|这|一|段。","锻炼":"我|每|天|锻炼|身体。","耳朵":"兔子|的|耳朵|很|长。","饿":"我|饿|了。","而且":"他|很|高，|而且|很|帅。","出发":"我们|八|点|出发。","放假":"我们|明天|放假。","风":"今天|风|很|大。","封":"我|写|了|一|封|信。","复习":"我|在|复习|汉语。","该":"我|该|走|了。","大概":"他|大概|不|来|了。","感到":"我|感到|很|高兴。","干净":"房间|很|干净。","刚才":"他|刚才|来|过。","蛋糕":"我|喜欢|吃|蛋糕。","根据":"根据|天气，|我们|不|去|了。","更":"今天|更|冷|了。","一共":"一共|多少|钱？","故事":"妈妈|给|我|讲|故事。","照顾":"我|照顾|妹妹。","西瓜":"夏天|吃|西瓜。","刮":"外面|在|刮|风。","奇怪":"这|件|事|很|奇怪。","习惯":"我|习惯|早|起。","海":"我|想|去|看|海。","害怕":"我|害怕|小|狗。","合适":"这|件|衣服|很|合适。","河":"河|里|有|鱼。","几乎":"他|几乎|每|天|都|来。","护照":"请|给|我|看|护照。","变化":"这里|变化|很|大。","环境":"这里|环境|很|好。","换":"我|想|换|一|件。","黄色":"我|喜欢|黄色。","结婚":"他们|结婚|了。","生活":"我|喜欢|这里|的|生活。","或者":"喝|茶|或者|咖啡？","冰激凌":"我|想|吃|冰激凌。","班级":"我们|班级|很|好。","极":"这个|菜|好吃|极|了。","着急":"别|着急，|慢|慢|来。","季节":"我|喜欢|这个|季节。","成绩":"他|的|成绩|很|好。","简单":"这个|问题|很|简单。","健康":"祝|你|身体|健康！","讲":"老师|在|讲|课。","香蕉":"猴子|爱|吃|香蕉。","角":"这个|五|角|钱。","饺子":"我|喜欢|吃|饺子。","脚":"我|的|脚|很|疼。","接":"我|去|机场|接|妈妈。","街":"这|条|街|很|热闹。","过节":"我们|一起|过节。","解决":"这个|问题|解决|了。","世界":"我|想|看|看|世界。","借":"我|可以|借|你|的|笔|吗？","公斤":"我|买|了|一|公斤|苹果。","不久":"不久|他|就|回来|了。","旧":"这|是|我|的|旧|书。","邻居":"我|的|邻居|很|好。","句子":"请|读|这个|句子。","信用卡":"可以|用|信用卡|吗？","渴":"我|渴|了。","刻":"现在|三|点|一|刻。","哭":"孩子|在|哭。","筷子":"我|会|用|筷子。","矿泉水":"我|要|一|瓶|矿泉水。","蓝":"天|很|蓝。","礼物":"这|是|给|你|的|礼物。","行李":"我|的|行李|很|重。","经理":"他|是|我们|的|经理。","努力":"他|学习|很|努力。","历史":"我|喜欢|中国|历史。","脸":"她|的|脸|红|了。","练习":"我|每|天|练习|写|字。","凉快":"今天|很|凉快。","辆":"我|有|一|辆|自行车。","聊天儿":"我们|聊天儿|吧。","饮料":"你|想|喝|什么|饮料？","马路":"过|马路|要|小心。","满意":"我|很|满意。","羽毛球":"我|喜欢|打|羽毛球。","感冒":"我|感冒|了。","节目":"这个|节目|很|好看。","东南":"风|从|东南|来。","爬":"我们|去|爬|山|吧。","拍照":"我们|拍照|吧。","盘子":"请|给|我|一|个|盘子。","胖":"我|有点儿|胖。","啤酒":"他|喜欢|喝|啤酒。","照片":"这|是|我|家|的|照片。","平时":"我|平时|七|点|起床。","瓶子":"瓶子|里|没有|水。","其实":"其实|我|不|累。","骑":"我|骑|车|上学。","年轻":"他|很|年轻。","秋天":"秋天|很|美。","要求":"老师|的|要求|很|高。","小区":"我|住|在|这个|小区。","兴趣":"我|对|汉语|有|兴趣。","安全":"这里|很|安全。","裙子":"她|穿|了|一|条|裙子。","容易":"这个|很|容易。","比如":"我|喜欢|水果，|比如|苹果。","比赛":"我们|赢|了|比赛。","伞":"外面|下雨，|带|伞|吧。","打扫":"我|在|打扫|房间。","沙发":"猫|在|沙发|上|睡觉。","山":"这|座|山|很|高。","发烧":"我|发烧|了。","勺子":"请|给|我|一|把|勺子。","声音":"她|的|声音|很|好听。","收到":"我|收到|你|的|信|了。","受到":"他|受到|了|表扬。","瘦":"她|很|瘦。","叔叔":"叔叔，|您|好！","结束":"比赛|结束|了。","树":"树|上|有|一|只|鸟。","数学":"我|喜欢|数学。","牙刷":"我|买|了|一|把|牙刷。","双":"我|买|了|一|双|鞋。","打算":"你|打算|去|哪儿？","糖":"咖啡|里|放|糖|吗？","特别":"今天|特别|热。","电梯":"我们|坐|电梯|上去。","提高":"我|想|提高|汉语|水平。","甜":"这个|西瓜|很|甜。","挺":"这个|菜|挺|好吃。","突然":"突然|下雨|了。","地图":"请|给|我|一|张|地图。","腿":"我|的|腿|很|累。","碗":"我|吃|了|一|碗|米饭。","卫生间":"卫生间|在|哪儿？","新闻":"爸爸|在|看|新闻。","屋子":"屋子|里|很|暖和。","服务":"这|家|店|服务|很|好。","动物":"我|喜欢|小|动物。","游戏":"我们|玩|游戏|吧。","夏天":"夏天|很|热。","新鲜":"这些|水果|很|新鲜。","相信":"我|相信|你。","影响":"下雨|影响|了|比赛。","方向":"我们|走|错|方向|了。","好像":"好像|要|下雨|了。","鞋":"这|双|鞋|很|好看。","不行":"不行，|太|贵|了。","大熊猫":"我|喜欢|大熊猫。","需要":"我|需要|你|的|帮助。","选择":"请|你|选择|一|个。","表演":"我们|去|看|表演。","羊":"草地|上|有|羊。","太阳":"太阳|出来|了。","养":"我|想|养|一|只|猫。","作业":"我|在|写|作业。","页":"请|看|第|十|页。","会议":"明天|有|会议。","银行":"我|去|银行|取|钱。","应该":"你|应该|多|休息。","欢迎":"欢迎|你|来|我|家！","邮件":"我|给|你|发|邮件。","又":"他|又|迟到|了。","关于":"这|是|关于|中国|的|书。","体育":"我|喜欢|体育。","遇到":"我|遇到|了|老|朋友。","公园":"我们|去|公园|玩|儿|吧。","运动员":"他|是|运动员。","愿意":"我|愿意|帮|你。","越":"雨|越|下|越|大。","咱们":"咱们|走|吧。","脏":"我|的|鞋|脏|了。","发展":"中国|发展|很|快。","张":"请|给|我|一|张|纸。","一直":"一直|往|前|走。","终于":"我|终于|到|家|了。","种":"这|种|水果|很|甜。","重要":"这|件|事|很|重要。","主要":"我|主要|学|汉语。","帮助":"谢谢|你|的|帮助。","关注":"谢谢|大家|的|关注。","总是":"他|总是|很|忙。","嘴":"他|的|嘴|很|大。"};
+const SO_TIME=/(天|月|年|星期|周末|早上|晚上|上午|下午|中午|现在|以后|以前|时候)/;   // 时间词放句首/主语后都对
+function prepareSentOrder(){
+  const char=state.currentChar, ex=_exWord(char), w=ex&&ex.w, seg=w&&SENT_SEG[w], sen=w&&EX_SENTENCES[w];
+  if(!seg||!sen){ qSkip('so'); return; }
+  const tiles=seg.split('|'); let endP='';
+  const mm=tiles[tiles.length-1].match(/[^一-鿿]+$/); if(mm){ endP=mm[0]; tiles[tiles.length-1]=tiles[tiles.length-1].slice(0,-endP.length); }   // 句末标点固定在最后，不当词块
+  const n=tiles.length, ans=tiles.join('');
+  let order=tiles.map((_,i)=>i); for(let k=0;k<12;k++){ order=_quizShuffle(order); if(order.map(i=>tiles[i]).join('')!==ans) break; }
+  let placed=[], done=false;
+  const elA=document.getElementById('so-ans'), elP=document.getElementById('so-pool'), fb=document.getElementById('so-feedback');
+  const en=document.getElementById('so-en'); if(en) en.textContent=sen[2]||'';
+  const mk=(i,where)=>{ const b=document.createElement('button'); b.type='button'; b.className='so-tile'; b.textContent=tiles[i];
+    b.onclick=()=>{ if(done) return; if(where==='pool') placed.push(i); else placed=placed.filter(x=>x!==i); if(fb) fb.textContent=''; elA.classList.remove('bad'); draw(); };
+    return b; };
+  const draw=()=>{
+    elA.innerHTML=''; elP.innerHTML='';
+    placed.forEach(i=>elA.appendChild(mk(i,'ans')));
+    for(let k=placed.length;k<n;k++){ const sl=document.createElement('span'); sl.className='so-slot'; elA.appendChild(sl); }
+    if(endP){ const e=document.createElement('span'); e.className='so-end'; e.textContent=endP; elA.appendChild(e); }
+    order.filter(i=>!placed.includes(i)).forEach(i=>elP.appendChild(mk(i,'pool')));
+    if(placed.length===n) check();
+    requestAnimationFrame(fitPracticeUI);
+  };
+  const check=()=>{
+    const got=placed.map(i=>tiles[i]);
+    let ok=got.join('')===ans;
+    // 时间词和主语换位置也算对（如「八月我去旅游 / 我八月去旅游」）
+    if(!ok&&n>=2&&got[0]===tiles[1]&&got[1]===tiles[0]&&got.slice(2).join('')===tiles.slice(2).join('')&&(SO_TIME.test(tiles[0])||SO_TIME.test(tiles[1]))) ok=true;
+    if(ok){
+      done=true; elA.classList.add('ok'); if(window._blsCurSo==null) window._blsCurSo=true;
+      if(fb) fb.innerHTML='正确！<span class="lang-swap"><span class="lang-en"> Correct!</span><span class="lang-ar"> صحيح!</span></span>';
+      playCorrectSound(); try{Game.scoreQuiz(elA);}catch(_e){}
+      qDone('so',true,1800);
+    }else{
+      if(window._blsCurSo==null) window._blsCurSo=false;
+      elA.classList.remove('bad'); void elA.offsetWidth; elA.classList.add('bad'); playWrongSound();
+      if(fb) fb.innerHTML='顺序不对，点句子里的词可以拿回来<span class="lang-swap"><span class="lang-en"> · Not quite — tap a word to take it back</span><span class="lang-ar"> · ليس صحيحًا — اضغط على كلمة لإعادتها</span></span>';
+    }
+  };
+  _qShow('so');
+  _qPrompt('so','Tap the words in the right order','اضغط على الكلمات بالترتيب الصحيح');
+  draw();
+}
+// ── J 默写：空米字格当纸写，笔迹原样保留（不换成标准笔画、不管笔顺）──
+//   ★ 墨舟定：默写不判分。写完点「写好了」→ 右边出现标准字给学生自己对照，不判对错、不记成绩，点「下一步」继续
+let _dx={strokes:[],cur:null,data:null,looked:false,done:false,char:null};
+function _dxDraw(){
+  const cv=document.getElementById('dx-canvas'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height; ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#1f2a24'; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=Math.max(3,W*0.032);
+  ctx.fillStyle='#1f2a24';
+  _dx.strokes.concat(_dx.cur?[_dx.cur]:[]).forEach(s=>{
+    if(s.length===1){ ctx.beginPath(); ctx.arc(s[0][0]*W,s[0][1]*H,ctx.lineWidth/2,0,Math.PI*2); ctx.fill(); return; }
+    ctx.beginPath(); ctx.moveTo(s[0][0]*W,s[0][1]*H);
+    for(let i=1;i<s.length-1;i++){ const mx=(s[i][0]+s[i+1][0])/2*W, my=(s[i][1]+s[i+1][1])/2*H; ctx.quadraticCurveTo(s[i][0]*W,s[i][1]*H,mx,my); }   // 圆滑一点，像真笔迹
+    const l=s[s.length-1]; ctx.lineTo(l[0]*W,l[1]*H); ctx.stroke();
+  });
+}
+function _dxSize(){
+  const tg=document.getElementById('dx-target'), cv=document.getElementById('dx-canvas'); if(!tg||!cv) return;
+  const r=tg.getBoundingClientRect(), dpr=window.devicePixelRatio||1, w=Math.round(r.width*dpr);
+  if(w>0&&cv.width!==w){ cv.width=w; cv.height=w; _dxDraw(); }   // 笔迹存的是 0~1 坐标，换大小只要重画
+}
+function prepareDictation(){
+  const char=state.currentChar, d=CHAR_DB[char];
+  if(!d||!d.py){ qSkip('dx'); return; }
+  _dx={strokes:[],cur:null,data:null,looked:false,done:false,char};
+  const esc=x=>(x||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const card=document.getElementById('dx-card'); if(card) card.innerHTML=`<div class="dx-py">${esc(d.py)} <button type="button" class="dx-listen" onclick="readListen()" aria-label="听读音">🔊</button></div><div class="fb-en">${esc((d.en||'').split(/[;；]/)[0])}</div>`;
+  ['dx-undo','dx-clear','dx-look','dx-go'].forEach(id=>{ const b=document.getElementById(id); if(b) b.disabled=false; });
+  const ans=document.getElementById('dx-ans'); if(ans){ ans.classList.remove('on'); ans.innerHTML=''; }
+  const tg=document.getElementById('dx-target'); if(!tg) return;
+  tg.classList.remove('ok','no');
+  tg.innerHTML='<div class="dx-peek" id="dx-peek"></div><canvas id="dx-canvas"></canvas>';
+  const cv=document.getElementById('dx-canvas');
+  const pt=e=>{ const r=cv.getBoundingClientRect(); return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]; };
+  cv.addEventListener('pointerdown',e=>{ if(_dx.done) return; e.preventDefault(); try{cv.setPointerCapture(e.pointerId);}catch(_e){} _dx.cur=[pt(e)]; _dxDraw(); });
+  cv.addEventListener('pointermove',e=>{ if(!_dx.cur) return; e.preventDefault(); const p=pt(e), l=_dx.cur[_dx.cur.length-1]; if(Math.hypot(p[0]-l[0],p[1]-l[1])>0.004){ _dx.cur.push(p); _dxDraw(); } });
+  const end=()=>{ if(!_dx.cur) return; _dx.strokes.push(_dx.cur); _dx.cur=null; _dxDraw(); const fb=document.getElementById('dx-feedback'); if(fb) fb.textContent=''; tg.classList.remove('no'); };
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); cv.addEventListener('lostpointercapture',end);
+  if(window.ResizeObserver){ if(tg._ro) tg._ro.disconnect(); tg._ro=new ResizeObserver(_dxSize); tg._ro.observe(tg); }
+  Promise.resolve(loadStrokeData(char)).then(data=>{ if(_dx.char!==char) return; _dx.data=data;
+    const pk=document.getElementById('dx-peek'); if(pk&&data&&data.strokes) pk.innerHTML=`<svg viewBox="0 0 1024 1024" style="width:100%;height:100%"><g transform="translate(0,900) scale(1,-1)">${data.strokes.map(p=>`<path d="${p}" fill="#d9d9d9"/>`).join('')}</g></svg>`;
+    if(ans&&data&&data.strokes) ans.innerHTML=`<svg viewBox="0 0 1024 1024" style="width:100%;height:100%"><g transform="translate(0,900) scale(1,-1)">${data.strokes.map(p=>`<path d="${p}" fill="#2a9d8f"/>`).join('')}</g></svg>`;
+  }).catch(()=>{});
+  _qShow('dx');
+  _qPrompt('dx','Write it from memory, then tap Done','اكتبه من الذاكرة ثم اضغط انتهيت');
+  try{ fitPracticeUI(); }catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ _dxSize(); requestAnimationFrame(fitPracticeUI); }));
+}
+function dxUndo(){ if(_dx.done) return; _dx.strokes.pop(); _dxDraw(); }
+function dxClear(){ if(_dx.done) return; _dx.strokes=[]; _dxDraw(); const tg=document.getElementById('dx-target'); if(tg) tg.classList.remove('no'); }
+function dxLook(){
+  if(_dx.done) return;
+  _dx.looked=true; const pk=document.getElementById('dx-peek'); if(!pk) return;
+  pk.classList.add('on'); setTimeout(()=>pk.classList.remove('on'),2000);   // 整字浅灰色出现 2 秒
+}
+function dxSubmit(){
+  const fb=document.getElementById('dx-feedback'), tg=document.getElementById('dx-target');
+  if(_dx.done) return;
+  if(!_dx.strokes.length){ if(fb) fb.innerHTML='先写一写<span class="lang-swap"><span class="lang-en"> · Write it first</span><span class="lang-ar"> · اكتب أولًا</span></span>'; return; }
+  _dx.done=true;
+  const ans=document.getElementById('dx-ans'); if(ans) ans.classList.add('on');   // 旁边放标准字对照
+  ['dx-undo','dx-clear','dx-look','dx-go'].forEach(id=>{ const b=document.getElementById(id); if(b) b.disabled=true; });
+  if(fb) fb.innerHTML='和标准字对照一下，然后点「下一步」<span class="lang-swap"><span class="lang-en"> · Compare with the model, then tap Next</span><span class="lang-ar"> · قارن مع النموذج ثم اضغط التالي</span></span>';
+  requestAnimationFrame(fitPracticeUI);
+  qDone('dx',false);   // 只解锁下一步，不自动翻页（给学生时间对照）
+}
+// ── K 找错字：例句里这个字被换成形近字（优先）或同音字；先点出错字，再从 3 个字里选对的换上去 ──
+//   换进去会变成真词的不要（用 ZUCI 里「和它挨着出现过的字」检查），例如「在→再」后面接「见」就不行
+function _zwPick(c){
+  const ex=_exWord(c), w=ex&&ex.w, sen=w&&EX_SENTENCES[w]; if(!sen) return null;
+  const zh=sen[0], w0=zh.indexOf(w); if(w0<0) return null;
+  const k=w.indexOf(c), pos=w0+k, prev=zh[pos-1], next=zh[pos+1];
+  const ok=x=>{ if(!x||x===c||!CHAR_DB[x]) return false; const av=ZUCI[x]?ZUCI[x][1]:'';
+    return !(prev&&av.includes(prev))&&!(next&&av.includes(next)); };
+  const look=(LOOKALIKE[c]||[]).filter(ok);
+  const homo=Object.keys(CHAR_DB).filter(x=>CHAR_DB[x].py===CHAR_DB[c].py&&ok(x));
+  const pool=look.length?look:homo; if(!pool.length) return null;
+  return {zh,en:sen[2]||'',pos,look,homo,pool};
+}
+function prepareWrongChar(){
+  const char=state.currentChar, pk=_zwPick(char);
+  if(!pk){ qSkip('zw'); return; }
+  const wrong=pk.pool[Math.floor(Math.random()*pk.pool.length)];
+  const third=[...pk.look,...pk.homo].filter(x=>x!==wrong)[0]||_quizShuffle(_levelPool().filter(x=>x!==char&&x!==wrong&&!pk.zh.includes(x)))[0];
+  const box=document.getElementById('zw-sent'), en=document.getElementById('zw-en'), fb=document.getElementById('zw-feedback');
+  const opts=document.getElementById('zw-options'); if(opts){ opts.innerHTML=''; opts.style.display='none'; }
+  if(en) en.textContent=pk.en;
+  box.innerHTML=''; let found=false;
+  [...pk.zh].forEach((ch,i)=>{
+    const shown=(i===pk.pos)?wrong:ch;
+    if(!/[一-鿿]/.test(ch)){ const sp=document.createElement('span'); sp.className='zw-p'; sp.textContent=ch; box.appendChild(sp); return; }
+    const b=document.createElement('button'); b.type='button'; b.className='zw-ch'; b.textContent=shown;
+    b.onclick=()=>{
+      if(found) return;
+      if(i===pk.pos){
+        found=true; b.classList.add('bad'); playCorrectSound();
+        _qPrompt('zw','Which character should it be?','ما الحرف الصحيح؟');
+        if(fb) fb.textContent='';
+        if(opts){ opts.style.display=''; }
+        _qOptions('zw',[{glyph:char,correct:true},{glyph:wrong},{glyph:third}],bb=>_quizChoose(bb,'zw','_blsCurZw',()=>{
+          b.textContent=char; b.classList.remove('bad'); b.classList.add('fixed'); qDone('zw',true,1600);
+        }));
+      }else{
+        if(window._blsCurZw==null) window._blsCurZw=false;
+        b.classList.remove('miss'); void b.offsetWidth; b.classList.add('miss'); setTimeout(()=>b.classList.remove('miss'),600); playWrongSound();   // 抖一下就恢复原色
+        if(fb) fb.innerHTML='这个字没错<span class="lang-swap"><span class="lang-en"> · This one is fine</span><span class="lang-ar"> · هذا الحرف صحيح</span></span>';
+      }
+    };
+    box.appendChild(b);
+  });
+  _qShow('zw');
+  _qPrompt('zw','One character is wrong — tap it','حرف واحد خطأ — اضغط عليه');
+  requestAnimationFrame(fitPracticeUI);
+}
+
 // ══ ★ 开发者模式（部件-253）：只有 班级码 9G4 + 学号 12344 登录时出现 🛠 ══
 //   · 点 🛠 → 「题型试玩」面板 → 点哪种题，当前这个字马上出那种题（插在当前这步后面）
 //   · 学生账号永远看不到；换账号/退出后按钮自动消失
 const DEV_ACCT={cc:'9G4',sid:'12344'};
-const DEV_TYPES=[['tn','选声调',1],['en','英文选字',1],['rs','偏旁猜意思',1],['fb','选字填空',1],['ls','听音选字',1],['hm','同音字辨析',1],['zc','组词',1],
+const DEV_TYPES=[['tn','选声调',1],['en','英文选字',1],['rs','偏旁猜意思',1],['fb','选字填空',1],['ls','听音选字',1],['hm','同音字辨析',1],['zc','组词',1],['so','词语排序',1],['dx','默写',1],['zw','找错字',1],
   ['type','电打'],['read','朗读'],['struct','选结构'],['ss','结构同异'],['lk','形近字'],['drag','拖部件'],
   ['miss','缺什么'],['count','数笔画'],['nth','第几笔'],['sname','笔画名称'],['wr','书写正误'],['write','书写']];
 function blIsDev(){
@@ -6036,6 +6271,9 @@ function devCant(t,c){
     case 'tn': case 'ls': return d.py?'':'没有拼音，出不了这题';
     case 'hm': return _hmPartners(c).length?'':'找不到有例词的同音同调字，出不了这题（可以试 在 做 他 见 进）';
     case 'zc': return (ZUCI[c]&&ZUCI[c][0].length)?'':'在 HSK 1–4 级词表里找不到它组的两字词，出不了这题';
+    case 'so': return (w&&SENT_SEG[w])?'':'例句太短（少于 3 个词）或没有例句，出不了这题';
+    case 'dx': return d.py?'':'没有拼音，出不了这题';
+    case 'zw': return _zwPick(c)?'':'找不到合适的错字（形近字/同音字换进去会变成真词，或没有例句），出不了这题';
   }
   return '';
 }
@@ -6056,7 +6294,7 @@ function devTry(t){
   }else{
     _qDoneArr[pos]=false;
   }
-  const fk={tn:'Tn',en:'En',rs:'Rs',fb:'Fb',ls:'Ls',hm:'Hm',zc:'Zc'}[t]; if(fk) window['_blsCur'+fk]=null;
+  const fk={tn:'Tn',en:'En',rs:'Rs',fb:'Fb',ls:'Ls',hm:'Hm',zc:'Zc',so:'So',dx:'Dx',zw:'Zw'}[t]; if(fk) window['_blsCur'+fk]=null;
   devClose();
   _wiz.max=Math.max(_wiz.max,pos+1); _wiz.step=pos+1;
   qPrepare(t); wizSync(); _wizTop();
@@ -7986,7 +8224,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-255';
+  const VERSION = '部件联动-256';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

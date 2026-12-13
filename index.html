@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-256 (2026-12-13) — 新题型第4轮：词语排序、默写（不判分）、找错字 -->
+<!-- 斑斓部件 · 部件联动-257 (2026-12-13) — 看图选字（开发者模式） -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-256">
+<meta name="version" content="部件联动-257">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -277,6 +277,9 @@ body::before{content:'';position:fixed;inset:0;background:
 .fb-card .fb-wline{font-size:calc(1.05rem*var(--ui-scale));font-family:Georgia,serif;color:#b5763a;font-weight:700;text-align:center}
 .fb-card .fb-word .fb-gap{border-bottom-color:#b5763a;color:#b5763a}   /* ★ 例词里的空格也用竹黄，整体颜色一致 */
 .fb-card .fb-wline .fb-word{font-family:'BLKai','Kaiti SC','KaiTi',serif;font-size:1.25em}
+.pc-card .pc-emo{font-size:calc(4.6rem*var(--ui-scale));line-height:1.15;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center}   /* ★ 257 看图选字 */
+.pc-card .pc-svg{width:calc(150px*var(--ui-scale));height:calc(125px*var(--ui-scale))}
+.pc-card .pc-svg svg{width:100%;height:100%;display:block}
 .fb-card .fb-gap2{min-width:1em;border-bottom-width:2px}
 .ls-play{width:calc(110px*var(--ui-scale));height:calc(110px*var(--ui-scale));border-radius:50%;border:3px solid #fff;background:#374a42;color:#fff;font-size:calc(2.8rem*var(--ui-scale));cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .ls-play.playing{background:#c84b2f}
@@ -1121,6 +1124,7 @@ button,.struct-action-btn,.stroke-ctrl-btn,.play-circle-btn,.pinyin-btn,.wiz-btn
   .practice-layout.wizard[data-q="zc"] > #zc-box,
   .practice-layout.wizard[data-q="so"] > #so-box,
   .practice-layout.wizard[data-q="dx"] > #dx-box,
+  .practice-layout.wizard[data-q="pc"] > #pc-box,
   .practice-layout.wizard[data-q="zw"] > #zw-box{display:flex}   /* ★ 253~256 新题型 */
   /* 手机端②：复用电脑端例词模块，但独立成一页 */
   /* ★ 部件联动-243：手机端例词 / 电打的翻译用 HSK 方框边框同款红 */
@@ -1595,6 +1599,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
   .practice-layout.wizard[data-q="so"] > #so-box,
   .practice-layout.wizard[data-q="dx"] > #dx-box,
   .practice-layout.wizard[data-q="zw"] > #zw-box,
+  .practice-layout.wizard[data-q="pc"] > #pc-box,
   .practice-layout.wizard[data-q="type"] > .word-panel,
   .practice-layout.wizard[data-q="nth"] > .word-panel,
   .practice-layout.wizard[data-q="write"] > .word-panel{display:flex!important}
@@ -2233,6 +2238,16 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
             <div class="quiz-feedback" id="zw-feedback" aria-live="polite"></div>
           </div>
         </div>
+        <div class="card quiz-panel mobile-only" id="pc-box">
+          <div class="step-title" style="margin-bottom:6px"><span class="step-title-zh"><b class="qn" data-qn="pc">·</b> 看图选字</span><span class="lang-swap"><span class="step-title-en lang-en">Picture Match</span><span class="step-title-en lang-ar" dir="rtl">اختر حسب الصورة</span></span></div>
+          <div class="quiz-locked" id="pc-locked"><div style="font-size:3rem;margin-bottom:10px">🔒</div><p style="font-size:1.12rem;line-height:1.45">先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.9em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></p></div>
+          <div class="quiz-content" id="pc-content">
+            <div class="fb-card pc-card" id="pc-card"></div>
+            <div class="quiz-prompt" id="pc-prompt"></div>
+            <div class="quiz-options" id="pc-options"></div>
+            <div class="quiz-feedback" id="pc-feedback" aria-live="polite"></div>
+          </div>
+        </div>
         <!-- 右栏：Step 2 -->
         <div class="card structure-panel" id="structure-panel">
           <h3 style="margin-bottom:8px;letter-spacing:0.06em;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:8px"><span class="drag-hint-char" id="drag-hint-char" aria-hidden="true"></span><span class="step-title" style="margin-bottom:0"><span class="desktop-step-label"><span class="step-title-zh">③ 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span><span class="mobile-step-label"><span class="step-title-zh"><b class="qn" data-qn="drag">④</b> 拖拽部件</span><span class="lang-swap"><span class="step-title-en lang-en">Drag Components</span><span class="step-title-en lang-ar" dir="rtl">اسحب المكوّنات</span></span></span></span></h3>
@@ -2269,7 +2284,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-256 ✦ 新题型第4轮：词语排序、默写（不判分）、找错字','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-257 ✦ 看图选字（开发者模式）','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -5447,9 +5462,9 @@ function resetQuizSteps(){
   _quiz={structDone:false,pending:0};
   window._blsCurSt=null; window._blsCurSc=null; window._blsCurSn=null;
   window._blsCurSs=null; window._blsCurMi=null; window._blsCurWr=null; window._blsCurNm=null; window._blsCurLk=null;   // ★ 245 / 251
-  window._blsCurTn=null; window._blsCurEn=null; window._blsCurRs=null; window._blsCurFb=null; window._blsCurLs=null; window._blsCurHm=null; window._blsCurZc=null; window._blsCurSo=null; window._blsCurDx=null; window._blsCurZw=null;   // ★ 253 新题（暂不记成绩）
+  window._blsCurTn=null; window._blsCurEn=null; window._blsCurRs=null; window._blsCurFb=null; window._blsCurLs=null; window._blsCurHm=null; window._blsCurZc=null; window._blsCurSo=null; window._blsCurDx=null; window._blsCurZw=null; window._blsCurPc=null;   // ★ 253 新题（暂不记成绩）
   try{ readReset(); }catch(e){}
-  ['struct-quiz','stroke-count','ss','lk','miss','wr','sname','read','tn','en','rs','fb','ls','hm','zc','so','dx','zw'].forEach(pre=>{
+  ['struct-quiz','stroke-count','ss','lk','miss','wr','sname','read','tn','en','rs','fb','ls','hm','zc','so','dx','zw','pc'].forEach(pre=>{
     const l=document.getElementById(pre+'-locked'),c=document.getElementById(pre+'-content'),o=document.getElementById(pre+'-options'),f=document.getElementById(pre+'-feedback');
     if(l) l.style.display='flex';
     if(c){ c.style.display='none'; delete c.dataset.done; }
@@ -5612,8 +5627,8 @@ function chooseStrokeCount(btn){
 //   · 「选结构」永远排在「拖拽部件」前面（拖完部件就等于看到答案）
 const Q_ORDER=['type','read','struct','ss','lk','drag','miss','count','nth','sname','wr'];   // ★ 251：加 lk 形近字
 const Q_BATCH_OFF=new Set();   // ★ 245 第二批已上线，全部 10 种都抽
-const Q_NUM={py:1,type:2,struct:3,drag:4,count:5,nth:6,write:7,read:8,ss:9,miss:10,sname:11,wr:12,lk:13,tn:14,en:15,rs:16,fb:17,ls:18,hm:19,zc:20,so:21,dx:22,zw:23};   // ★ 253：tn/en/rs 新题
-const Q_LABEL={py:'拼音',type:'电打',read:'朗读',struct:'结构',ss:'同异',drag:'部件',miss:'缺失',count:'笔数',nth:'几笔',sname:'笔名',wr:'正误',lk:'形近',tn:'声调',en:'英文',rs:'偏旁',fb:'填空',ls:'听音',hm:'同音',zc:'组词',so:'排序',dx:'默写',zw:'找错',write:'书写'};
+const Q_NUM={py:1,type:2,struct:3,drag:4,count:5,nth:6,write:7,read:8,ss:9,miss:10,sname:11,wr:12,lk:13,tn:14,en:15,rs:16,fb:17,ls:18,hm:19,zc:20,so:21,dx:22,zw:23,pc:24};   // ★ 253：tn/en/rs 新题
+const Q_LABEL={py:'拼音',type:'电打',read:'朗读',struct:'结构',ss:'同异',drag:'部件',miss:'缺失',count:'笔数',nth:'几笔',sname:'笔名',wr:'正误',lk:'形近',tn:'声调',en:'英文',rs:'偏旁',fb:'填空',ls:'听音',hm:'同音',zc:'组词',so:'排序',dx:'默写',zw:'找错',pc:'看图',write:'书写'};
 const Q_MARKS=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
 let _plan=['py','type','struct','drag','count','nth','write'];
 let _qDoneArr=[];
@@ -5687,6 +5702,7 @@ function qPrepare(t){
       case 'so': prepareSentOrder(); break;   // ★ 256 新题型第4轮
       case 'dx': prepareDictation(); break;
       case 'zw': prepareWrongChar(); break;
+      case 'pc': preparePic(); break;     // ★ 257 看图选字
     }
   }catch(e){ console.warn('[题库] 准备失败', t, e); }
 }
@@ -6229,8 +6245,117 @@ function prepareWrongChar(){
 // ══ ★ 开发者模式（部件-253）：只有 班级码 9G4 + 学号 12344 登录时出现 🛠 ══
 //   · 点 🛠 → 「题型试玩」面板 → 点哪种题，当前这个字马上出那种题（插在当前这步后面）
 //   · 学生账号永远看不到；换账号/退出后按钮自动消失
+// ══ ★ 部件联动-257：看图选字（只在开发者模式出，暂不记成绩）══
+//   数据 PIC：字 → [词, 图, 词拼音, 词英文]（审核表 看图选字审核_2026-12-11 + 看图选字_画词审核_2026-12-13，409 个字）
+//   · 图：表情；或「@字」= 下面 PIC_SVG 里 Claude 手画的简笔图
+//   · 词 = 字本身 → 只看图选字；词是两三个字 → 图 +「手（ ）」，选出空里的字（画词不画字）
+//   · 干扰字（大白话：不能让两个选项都对）：
+//       词里别的字、和它们组过词的字、换进去也成词的字 不要；同一张图的字不要；
+//       家人（爸妈姐妹…）不放一起；反义字（胖/瘦、远/近…）不放一起；英文意思一样的不要
+const PIC={"一":["一","1️⃣"],"二":["二","2️⃣"],"三":["三","3️⃣"],"四":["四","4️⃣"],"五":["五","5️⃣"],"六":["六","6️⃣"],"七":["七","7️⃣"],"八":["八","8️⃣"],"九":["九","9️⃣"],"十":["十","🔟"],"口":["口","👄"],"日":["日","☀️"],"月":["月","🌙"],"女":["女","👩"],"子":["子","👶"],"手":["手","✋"],"火":["火","🔥"],"水":["水","💧"],"牛":["牛","🐄"],"米":["米","🍚"],"上":["上","⬆️"],"下":["下","⬇️"],"电":["电","⚡"],"雨":["雨","🌧️"],"书":["书","📖"],"喝":["喝","🥤"],"说":["说","🗣️"],"钱":["钱","💰"],"钟":["钟","⏰"],"饭":["饭","🍱"],"冷":["冷","🥶"],"睡":["睡","😴"],"校":["校","🏫"],"家":["家","🏠"],"早":["早","🌅"],"星":["星","⭐"],"男":["男","👨"],"看":["看","👀"],"茶":["茶","🍵"],"菜":["菜","🥗"],"热":["热","🥵"],"雪":["雪","❄️"],"病":["病","🤒"],"零":["零","0️⃣"],"面":["面","🍜"],"晚":["晚","🌃"],"买":["买","🛒"],"听":["听","🎧"],"唱":["唱","🎤"],"飞":["飞","✈️"],"写":["写","✍️"],"床":["床","🛏️"],"车":["车","🚗"],"衣":["衣","👕"],"苹":["苹","🍎"],"蛋":["蛋","🥚"],"鸡":["鸡","🐔"],"狗":["狗","🐶"],"猫":["猫","🐱"],"题":["题","❓"],"影":["影","🎬"],"院":["院","🏥"],"友":["友","🤝"],"奶":["奶","🥛"],"老":["老","👴"],"孩":["孩","👦"],"脑":["脑","🧠"],"白":["白","⚪"],"喂":["喂","📞"],"包":["包","👜"],"歌":["歌","🎵"],"门":["门","🚪"],"花":["花","🌸"],"走":["走","🚶"],"跑":["跑","🏃"],"舞":["舞","💃"],"路":["路","🛣️"],"游":["游","🏊"],"洗":["洗","🧼"],"画":["画","🎨"],"笑":["笑","😄"],"考":["考","📝"],"错":["错","❌"],"店":["店","🏪"],"楼":["楼","🏢"],"站":["站","🚉"],"眼":["眼","👁️"],"疼":["疼","🤕"],"药":["药","💊"],"票":["票","🎫"],"酒":["酒","🍷"],"咖":["咖","☕"],"肉":["肉","🥩"],"鱼":["鱼","🐟"],"鸟":["鸟","🐦"],"篮":["篮","🧺"],"球":["球","⚽"],"笔":["笔","✏️"],"裤":["裤","👖"],"快":["快","🐇"],"慢":["慢","🐢"],"累":["累","😩"],"晴":["晴","🌤️"],"阴":["阴","☁️"],"色":["色","🌈"],"红":["红","🔴"],"黑":["黑","⚫"],"旅":["旅","🧳"],"表":["表","⌚"],"报":["报","📰"],"草":["草","🌿"],"船":["船","🚢"],"灯":["灯","💡"],"冬":["冬","⛄"],"耳":["耳","👂"],"风":["风","🌬️"],"糕":["糕","🍰"],"瓜":["瓜","🍉"],"海":["海","🌊"],"蕉":["蕉","🍌"],"饺":["饺","🥟"],"脚":["脚","🦶"],"卡":["卡","💳"],"哭":["哭","😢"],"筷":["筷","🥢"],"蓝":["蓝","🔵"],"礼":["礼","🎁"],"马":["马","🐴"],"拍":["拍","👏"],"盘":["盘","🍽️"],"啤":["啤","🍺"],"瓶":["瓶","🍾"],"骑":["骑","🚴"],"秋":["秋","🍁"],"裙":["裙","👗"],"伞":["伞","☂️"],"扫":["扫","🧹"],"沙":["沙","🏖️"],"山":["山","⛰️"],"衫":["衫","👔"],"勺":["勺","🥄"],"树":["树","🌳"],"糖":["糖","🍬"],"图":["图","🗺️"],"腿":["腿","🦵"],"碗":["碗","🥣"],"戏":["戏","🎭"],"箱":["箱","📦"],"鞋":["鞋","👟"],"心":["心","❤️"],"信":["信","✉️"],"熊":["熊","🐻"],"牙":["牙","🦷"],"羊":["羊","🐑"],"邮":["邮","📮"],"澡":["澡","🛁"],"照":["照","📷"],"纸":["纸","📄"],"人":["人","@人"],"桌":["桌","@桌"],"椅":["椅","@椅"],"杯":["杯","@杯"],"医":["医","@医"],"跳":["跳","@跳"],"踢":["踢","@踢"],"头":["头","@头"],"绿":["绿","@绿"],"冰":["冰","@冰"],"黄":["黄","@黄"],"刷":["刷","@刷"],"梯":["梯","@梯"],"羽":["羽","@羽"],"大":["大衣","🧥","dàyī","overcoat"],"小":["小","@小"],"工":["工人","👷","gōngrén","worker"],"天":["天气","🌤️","tiān qì","weather"],"中":["中间","@中","zhōng jiān","middle"],"出":["出租车","🚕","chū zū chē","taxi"],"文":["文件","📁","wénjiàn","document"],"儿":["女儿","👧","nǚ’ér","daughter"],"么":["什么","❓","shén me","what"],"半":["一半","@半","yíbàn","half"],"生":["生日","🎂","shēng rì","birthday"],"开":["开车","🚘","kāichē","to drive a car"],"关":["关机","📴","guānjī","to power off"],"你":["你好","👋","nǐ hǎo","hello"],"好":["好吃","😋","hǎochī","delicious"],"妈":["妈妈","👩","māma","mother"],"姐":["姐妹","👭","jiěmèi","sisters"],"妹":["姐妹","👭","jiěmèi","sisters"],"时":["时间","⏰","shíjiān","time (duration)"],"明":["聪明","🧠","cōngmíng","clever"],"吃":["吃饭","🍚","chī fàn","have a meal"],"读":["读书","📖","dú shū","read"],"谢":["谢谢","🙏","xièxie","thank you"],"话":["电话","📞","diànhuà","telephone"],"打":["打扫","🧹","dǎsǎo","to clean"],"找":["找到","🔍","zhǎodào","find"],"玩":["玩儿","🎮","wánr","play"],"忙":["帮忙","🤝","bāng máng","help"],"对":["对不起","🙇","duìbuqǐ","sorry"],"什":["什么","❓","shénme","what"],"知":["知识","📚","zhīshi","knowledge"],"住":["住院","🏥","zhùyuàn","to be hospitalized"],"作":["作业","📝","zuòyè","homework"],"做":["做饭","🍳","zuò fàn","cook"],"朋":["朋友","🧑‍🤝‍🧑","péngyou","friend"],"课":["课本","📘","kèběn","textbook"],"爸":["爸爸","👨","bàba","father"],"客":["顾客","🛍️","gùkè","customer"],"字":["数字","🔢","shùzì","digit"],"学":["学生","🧑‍🎓","xuéshēng","student"],"高":["高铁","🚄","gāotiě","high-speed rail"],"分":["分钟","⏱️","fēnzhōng","minute"],"年":["过年","🧧","guònián","to celebrate the New Year"],"会":["晚会","🎉","wǎnhuì","evening party"],"喜":["喜欢","❤️","xǐhuan","like"],"班":["航班","✈️","hángbān","scheduled flight"],"回":["回信","✉️","huíxìn","to write back"],"同":["同学","👫","tóngxué","classmate"],"间":["房间","🛏️","fángjiān","room"],"问":["问题","❓","wèntí","question"],"可":["可爱","🥰","kě’ài","cute"],"司":["公司","🏢","gōng sī","company"],"房":["房子","🏠","fángzi","house"],"东":["东西","📦","dōng xi","thing"],"西":["西瓜","🍉","xīguā","watermelon"],"里":["里面","@里","lǐmiàn","inside"],"外":["外卖","🛵","wàimài","takeout"],"期":["星期","📅","xīng qī","week"],"现":["现金","💵","xiànjīn","cash"],"卖":["外卖","🛵","wàimài","takeout"],"坐":["请坐","🪑","qǐng zuò","please sit"],"穿":["穿衣服","👕","chuān yī fu","wear clothes"],"见":["再见","👋","zài jiàn","goodbye"],"起":["起飞","🛫","qǐfēi","(of a plane) to take off"],"视":["电视","📺","diàn shì","TV"],"觉":["睡觉","😴","shuìjiào","sleep"],"兴":["高兴","😄","gāo xìng","happy"],"休":["休息","😌","xiū xi","rest"],"息":["休息","😌","xiū xi","rest"],"爱":["爱心","💖","àixīn","loving heart"],"欢":["喜欢","❤️","xǐ huan","like"],"再":["再见","👋","zài jiàn","goodbye"],"本":["本子","📓","běn zi","notebook"],"机":["手机","📱","shǒu jī","mobile phone"],"服":["衣服","👕","yī fu","clothes"],"果":["苹果","🍎","píng guǒ","apple"],"商":["商店","🏪","shāng diàn","shop"],"士":["护士","👩‍⚕️","hùshi","nurse"],"市":["超市","🛒","chāo shì","supermarket"],"弟":["兄弟","👬","xiōngdì","brothers"],"师":["老师","🧑‍🏫","lǎo shī","teacher"],"气":["生气","😠","shēngqì","to get angry"],"亮":["月亮","🌙","yuè liang","moon"],"新":["新年","🎊","xīn nián","New Year"],"超":["超市","🛒","chāo shì","supermarket"],"太":["太阳","☀️","tàiyáng","sun"],"公":["公园","🏞️","gōngyuán","park"],"件":["邮件","📧","yóujiàn","mail"],"租":["出租车","🚕","chū zū chē","taxi"],"道":["道路","🛣️","dàolù","road"],"午":["午饭","🍱","wǔfàn","lunch"],"进":["进入","@进","jìnrù","to enter"],"丈":["丈夫","🤵","zhàngfu","husband"],"左":["左边","⬅️","zuǒ biān","left side"],"右":["右边","➡️","yòu biān","right side"],"远":["远","@远"],"近":["近","@近"],"动":["动物","🐾","dòngwù","animal"],"运":["运动","🏃","yùndòng","sports"],"步":["散步","🚶","sànbù","to take a walk"],"足":["足球","⚽","zúqiú","soccer"],"泳":["游泳","🏊","yóuyǒng","swim"],"送":["发送","📤","fāsòng","to send"],"告":["广告","📢","guǎnggào","advertisement"],"记":["日记","📔","rìjì","diary"],"帮":["帮助","🤝","bāngzhù","to help"],"教":["教室","🏫","jiàoshì","classroom"],"比":["比赛","🏆","bǐsài","competition"],"坏":["坏人","🦹","huài rén","bad person"],"夫":["功夫","🥋","gōngfu","kung fu"],"妻":["妻子","👰","qīzi","wife"],"爷":["爷爷","👴","yéye","grandpa"],"馆":["饭馆","🍽️","fànguǎn","restaurant"],"室":["教室","🏫","jiàoshì","classroom"],"场":["球场","🏟️","qiúchǎng","ground or court for ball games"],"地":["地图","🗺️","dìtú","map"],"体":["体温","🌡️","tǐwēn","body temperature"],"身":["健身","🏋️","jiànshēn","to work out"],"睛":["眼睛","👀","yǎnjing","eye"],"啡":["咖啡","☕","kāfēi","coffee"],"词":["词典","📕","cídiǎn","dictionary"],"网":["网球","🎾","wǎngqiú","tennis"],"铁":["地铁","🚇","dìtiě","subway"],"位":["座位","💺","zuòwèi","seat"],"情":["爱情","💑","àiqíng","love"],"颜":["颜色","🎨","yánsè","color"],"所":["厕所","🚻","cèsuǒ","toilet"],"交":["交通","🚦","jiāotōng","traffic"],"等":["等等","⏳","děng děng","wait"],"乐":["音乐","🎵","yīnyuè","music"],"着":["着火","🔥","zháohuǒ","to catch fire"],"长":["长","@长"],"矮":["矮","@矮"],"安":["安静","🤫","ānjìng","quiet"],"搬":["搬家","🚚","bānjiā","to move house"],"板":["黑板","@板","hēibǎn","blackboard"],"宾":["宾馆","🏨","bīnguǎn","guesthouse"],"尝":["尝","👅"],"衬":["衬衫","👔","chènshān","shirt"],"城":["城市","🏙️","chéngshì","city"],"迟":["迟到","⏰🏃","chídào","to be late"],"春":["春天","🌸","chūntiān","spring"],"聪":["聪明","🧠","cōngmíng","clever"],"答":["答案","✅","dá’àn","answer"],"担":["担心","😟","dānxīn","to worry"],"典":["词典","📕","cídiǎn","dictionary"],"调":["空调","❄️","kōngtiáo","air conditioner"],"短":["短裤","🩳","duǎnkù","shorts"],"锻":["锻炼","💪","duànliàn","to exercise"],"朵":["耳朵","👂","ěrduo","ear"],"发":["沙发","🛋️","shāfā","sofa"],"法":["法律","⚖️","fǎlǜ","law"],"方":["方向","🧭","fāngxiàng","direction"],"放":["放学","🎒","fàngxué","to finish classes"],"复":["复印","🖨️","fùyìn","to photocopy"],"感":["感冒","🤧","gǎnmào","cold"],"干":["干杯","🥂","gānbēi","Cheers!"],"顾":["顾客","🛍️","gùkè","customer"],"刮":["刮","🌬️"],"害":["害羞","😳","hàixiū","shy"],"河":["河","🏞️"],"护":["护照","🛂","hùzhào","passport"],"环":["环保","♻️","huánbǎo","environmental protection"],"换":["换","@换"],"婚":["结婚","💍","jiéhūn","to get married"],"激":["冰激凌","🍦","bīngjīlíng","ice cream"],"急":["着急","😰","zháojí","worried"],"季":["四季","🌸☀️🍂❄️","sìjì","four seasons"],"加":["加","➕"],"假":["寒假","⛄","hánjià","winter vacation"],"检":["体检","🩺","tǐjiǎn","physical examination"],"角":["角","@角"],"结":["结婚","💍","jiéhūn","to get married"],"界":["世界","🌍","shìjiè","world"],"净":["干净","🧼✨","gānjìng","clean"],"静":["安静","🤫","ānjìng","quiet"],"旧":["旧","@旧"],"居":["邻居","🏘️","línjū","neighbor"],"空":["空调","❄️","kōngtiáo","air conditioner"],"矿":["矿泉水","💧","kuàngquánshuǐ","mineral water"],"李":["行李","🧳","xíngli","luggage"],"理":["理发","💇","lǐfà","to get a haircut"],"历":["历史","📜","lìshǐ","history"],"脸":["脸","@脸"],"炼":["锻炼","💪","duànliàn","to exercise"],"聊":["聊天儿","💬","liáotiānr","to chat"],"料":["饮料","🥤","yǐnliào","beverage"],"邻":["邻居","🏘️","línjū","neighbor"],"凌":["冰激凌","🍦","bīngjīlíng","ice cream"],"码":["密码","🔐","mìmǎ","password"],"毛":["羽毛球","🏸","yǔmáoqiú","badminton"],"冒":["感冒","🤧","gǎnmào","cold"],"难":["难过","😢","nánguò","sad"],"爬":["爬","🧗"],"怕":["害怕","😨","hàipà","to be afraid"],"胖":["胖","@胖"],"片":["照片","🖼️","zhàopiàn","photo"],"汽":["汽车","🚗","qìchē","car"],"铅":["铅笔","✏️","qiānbǐ","pencil"],"全":["安全","🦺","ānquán","safe"],"泉":["矿泉水","💧","kuàngquánshuǐ","mineral water"],"赛":["比赛","🏆","bǐsài","competition"],"烧":["发烧","🤒","fāshāo","to have a fever"],"声":["声音","🔊","shēngyīn","sound"],"史":["历史","📜","lìshǐ","history"],"世":["世界","🌍","shìjiè","world"],"收":["收到","📥","shōudào","to receive"],"受":["受伤","🤕","shòushāng","to be injured"],"瘦":["瘦","@瘦"],"数":["数字","🔢","shùzì","digit"],"甜":["甜","🍬"],"卫":["卫生间","🚻","wèishēngjiān","restroom"],"闻":["新闻","📰","xīnwén","news"],"务":["服务","🛎️","fúwù","to serve"],"物":["礼物","🎁","lǐwù","gift"],"夏":["夏天","🏖️","xiàtiān","summer"],"鲜":["鲜花","💐","xiānhuā","fresh flowers"],"相":["相机","📷","xiàngjī","camera"],"香":["香蕉","🍌","xiāngjiāo","banana"],"行":["银行","🏦","yínháng","bank"],"选":["选择","☑️","xuǎnzé","to choose"],"演":["演员","🎭","yǎnyuán","actor"],"阳":["太阳","☀️","tàiyáng","sun"],"业":["毕业","🎓","bìyè","to graduate"],"页":["网页","🌐","wǎngyè","web page"],"音":["声音","🔊","shēngyīn","sound"],"银":["银行","🏦","yínháng","bank"],"饮":["饮料","🥤","yǐnliào","beverage"],"迎":["欢迎","🤗","huānyíng","to welcome"],"园":["花园","🌷","huāyuán","garden"],"员":["运动员","🏅","yùndòngyuán","athlete"],"脏":["脏","@脏"],"择":["选择","☑️","xuǎnzé","to choose"],"张":["紧张","😬","jǐnzhāng","nervous"],"者":["记者","🎤","jìzhě","journalist"],"主":["主意","💡","zhǔyi","idea"],"嘴":["嘴","👄"]};
+const PIC_FAMILY='爸妈哥弟姐妹爷奶叔姨儿女夫妻兄';
+const PIC_PAIRS=['大小','高矮','高低','胖瘦','长短','远近','新旧','多少','左右','前后','冷热','黑白','东西','南北','早晚','上下','进出','来去','买卖','开关','问答','甜苦','快慢','轻重','大小高矮胖瘦长短','中里外','干净脏','黄绿红白黑蓝','春夏秋冬'];
+// ── 看图选字：Claude 手画的简笔图（自己画的，没有版权问题）──
+//   统一 120×100 画布、墨绿线条；对比图里标红（朱砂红）的那一个就是答案
+const _PR='#b33939';
+function _pcMan(x,top,bot,col,fat){   // 简笔小人：x=中线，top=头顶，bot=脚底；fat=胖的身子
+  const h=bot-top, r=h*.11, hy=top+r, nb=top+2*r, hip=top+h*.6, sh=nb+h*.1;
+  const c=col?` stroke="${col}"`:'';
+  const body=fat?`<ellipse cx="${x}" cy="${(nb+hip)/2+2}" rx="${h*.27}" ry="${(hip-nb)/2+4}"${c}/>`:`<line x1="${x}" y1="${nb}" x2="${x}" y2="${hip}"${c}/>`;
+  const aw=fat?h*.36:h*.2;
+  return `<circle cx="${x}" cy="${hy}" r="${r}"${c}/>${body}<line x1="${x-aw}" y1="${sh+4}" x2="${x+aw}" y2="${sh+4}"${c}/>`
+   +`<line x1="${x}" y1="${hip}" x2="${x-h*.13}" y2="${bot}"${c}/><line x1="${x}" y1="${hip}" x2="${x+h*.13}" y2="${bot}"${c}/>`;
+}
+function _pcTree(x,base,s,col){
+  const c=col?` stroke="${col}"`:'';
+  return `<line x1="${x}" y1="${base}" x2="${x}" y2="${base-s*.5}"${c}/><circle cx="${x}" cy="${base-s*.75}" r="${s*.3}"${c}/>`;
+}
+const _pcShoe=(dx,col)=>`<path d="M${10+dx} 75 L${10+dx} 52 L${28+dx} 52 L${38+dx} 63 L${55+dx} 67 L${55+dx} 75 Z"${col?` stroke="${col}"`:''}/>`;
+const PIC_SVG={
+  '人':_pcMan(60,8,92),
+  '桌':'<rect x="16" y="34" width="88" height="9" fill="#374a42"/><line x1="26" y1="43" x2="26" y2="88"/><line x1="94" y1="43" x2="94" y2="88"/>',
+  '椅':'<line x1="36" y1="14" x2="36" y2="90"/><line x1="36" y1="58" x2="84" y2="58" stroke-width="7"/><line x1="82" y1="58" x2="82" y2="90"/><line x1="36" y1="32" x2="54" y2="32"/>',
+  '杯':'<path d="M36 22 L44 86 L74 86 L82 22 Z"/><path d="M80 38 C100 38 100 68 76 68"/>',
+  '医':`<g fill="${_PR}" stroke="none"><rect x="48" y="16" width="24" height="68"/><rect x="26" y="38" width="68" height="24"/></g>`,
+  '跳':'<circle cx="60" cy="14" r="9"/><line x1="60" y1="23" x2="60" y2="52"/><line x1="60" y1="31" x2="42" y2="14"/><line x1="60" y1="31" x2="78" y2="14"/><polyline points="60,52 46,62 52,72"/><polyline points="60,52 74,62 68,72"/><line x1="25" y1="94" x2="95" y2="94" stroke-dasharray="6 6"/><line x1="40" y1="82" x2="40" y2="88"/><line x1="80" y1="82" x2="80" y2="88"/>',
+  '踢':'<path d="M28 10 L42 54 L74 60"/><line x1="74" y1="60" x2="70" y2="68"/><circle cx="94" cy="62" r="11"/><line x1="78" y1="44" x2="84" y2="48"/><line x1="80" y1="78" x2="86" y2="74"/>',
+  '头':'<circle cx="58" cy="44" r="28"/><path d="M85 42 L94 52 L85 55"/><path d="M40 44 Q34 44 36 54 Q40 58 44 52"/><circle cx="74" cy="38" r="2.5" fill="#374a42"/><line x1="50" y1="72" x2="48" y2="94"/><line x1="68" y1="72" x2="70" y2="94"/>',
+  '绿':'<circle cx="60" cy="50" r="28" fill="#3a9d5d" stroke="none"/>',
+  '黄':'<circle cx="60" cy="50" r="28" fill="#e8c53a" stroke="none"/>',
+  '冰':'<g stroke="#5e9fc0" fill="#d6eef9"><rect x="18" y="46" width="34" height="34" rx="5"/><rect x="58" y="50" width="34" height="34" rx="5"/><rect x="38" y="14" width="34" height="34" rx="5"/></g><g stroke="#fff" stroke-width="3"><line x1="26" y1="54" x2="34" y2="54"/><line x1="66" y1="58" x2="74" y2="58"/><line x1="46" y1="22" x2="54" y2="22"/></g>',
+  '刷':'<line x1="14" y1="78" x2="84" y2="40" stroke-width="7"/><rect x="80" y="26" width="26" height="12" rx="3" transform="rotate(-28 93 32)"/><g stroke-width="3"><line x1="86" y1="22" x2="83" y2="14"/><line x1="93" y1="18" x2="90" y2="10"/><line x1="100" y1="14" x2="97" y2="6"/></g>',
+  '梯':'<line x1="40" y1="8" x2="36" y2="94"/><line x1="80" y1="8" x2="84" y2="94"/><line x1="40" y1="24" x2="80" y2="24"/><line x1="39" y1="44" x2="81" y2="44"/><line x1="38" y1="64" x2="82" y2="64"/><line x1="37" y1="84" x2="83" y2="84"/>',
+  '羽':'<path d="M90 10 Q52 26 42 72 Q78 62 90 10 Z" fill="#eef3ef"/><path d="M28 92 Q62 52 90 10"/><g stroke-width="2.5"><line x1="60" y1="50" x2="50" y2="44"/><line x1="68" y1="40" x2="78" y2="46"/></g>',
+  '中':`<circle cx="22" cy="50" r="11"/><circle cx="60" cy="50" r="11" fill="${_PR}" stroke="${_PR}"/><circle cx="98" cy="50" r="11"/>`,
+  '里':`<rect x="22" y="18" width="76" height="64" rx="4"/><circle cx="60" cy="50" r="11" fill="${_PR}" stroke="${_PR}"/>`,
+  '小':`<circle cx="42" cy="54" r="30"/><circle cx="96" cy="72" r="12" stroke="${_PR}" fill="${_PR}"/>`,
+  '矮':_pcMan(36,6,94)+_pcMan(86,50,94,_PR),
+  '胖':_pcMan(36,12,92,_PR,1)+_pcMan(90,12,92),
+  '瘦':_pcMan(36,12,92,'',1)+_pcMan(90,12,92,_PR),
+  '长':`<line x1="12" y1="34" x2="108" y2="34" stroke="${_PR}" stroke-width="6"/><line x1="12" y1="70" x2="46" y2="70" stroke-width="6"/>`,
+  '远':_pcMan(14,58,92)+_pcTree(52,94,84)+_pcTree(104,62,22,_PR)+'<line x1="30" y1="62" x2="116" y2="62" stroke-width="2" stroke-dasharray="4 5"/>',
+  '近':_pcMan(14,58,92)+_pcTree(52,94,84,_PR)+_pcTree(104,62,22)+'<line x1="30" y1="62" x2="116" y2="62" stroke-width="2" stroke-dasharray="4 5"/>',
+  '旧':_pcShoe(0)+_pcShoe(58,_PR)+`<g stroke="${_PR}" stroke-width="3"><rect x="76" y="56" width="10" height="10"/><polyline points="102,70 106,66 104,62"/><line x1="72" y1="72" x2="80" y2="72"/></g>`,
+  '角':`<path d="M14 86 L106 86 L60 14 Z"/><path d="M36 86 A22 22 0 0 0 26 67" stroke="${_PR}" stroke-width="5"/>`,
+  '脸':'<ellipse cx="60" cy="50" rx="30" ry="40"/><circle cx="49" cy="40" r="3" fill="#374a42"/><circle cx="71" cy="40" r="3" fill="#374a42"/><path d="M60 46 L55 60 L62 60"/><path d="M49 70 Q60 78 71 70"/>',
+  '板':'<rect x="10" y="12" width="100" height="62" rx="3" fill="#2f4a3c" stroke="#9a7a48" stroke-width="5"/><g stroke="#f4f1e6" stroke-width="3"><path d="M24 30 Q32 24 40 30 T56 30"/><line x1="24" y1="48" x2="70" y2="48"/><line x1="24" y1="60" x2="52" y2="60"/></g><line x1="30" y1="74" x2="24" y2="94"/><line x1="90" y1="74" x2="96" y2="94"/>',
+  '脏':'<path d="M42 16 L24 26 L12 44 L26 52 L32 44 L32 90 L88 90 L88 44 L94 52 L108 44 L96 26 L78 16 Q60 30 42 16 Z"/><g fill="#8b5a2b" stroke="none"><circle cx="48" cy="52" r="7"/><circle cx="70" cy="66" r="9"/><circle cx="58" cy="80" r="5"/><circle cx="76" cy="42" r="4"/></g>',
+  '半':`<circle cx="60" cy="50" r="32"/><path d="M60 18 A32 32 0 0 0 60 82 Z" fill="${_PR}" stroke="${_PR}"/>`,
+  '换':`<line x1="18" y1="34" x2="98" y2="34"/><polyline points="84,22 98,34 84,46"/><line x1="102" y1="66" x2="22" y2="66" stroke="${_PR}"/><polyline points="36,54 22,66 36,78" stroke="${_PR}"/>`,
+  '进':`<rect x="66" y="10" width="40" height="82" rx="2"/><circle cx="98" cy="52" r="2.5" fill="#374a42"/><line x1="8" y1="52" x2="80" y2="52" stroke="${_PR}" stroke-width="5"/><polyline points="66,40 80,52 66,64" stroke="${_PR}" stroke-width="5"/>`
+};
+function picSvg(k){ const b=PIC_SVG[k]; return b?`<svg viewBox="0 0 120 100" fill="none" stroke="#374a42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`:''; }
+function _pcWordSet(){
+  if(window._pcWS) return window._pcWS;
+  const s=new Set();
+  for(const c in CHAR_DB) (CHAR_DB[c].words||[]).forEach(w=>s.add(w.w));
+  for(const c in ZUCI) ZUCI[c][0].forEach(g=>s.add(g[1]));
+  for(const c in PIC) s.add(PIC[c][0]);
+  return (window._pcWS=s);
+}
+function _pcBan(char,p){
+  const w=p[0], ban=new Set([char]);
+  for(const c in PIC) if(PIC[c][1]===p[1]) ban.add(c);                          // 同一张图
+  if(PIC_FAMILY.includes(char)) [...PIC_FAMILY].forEach(c=>ban.add(c));         // 家人
+  PIC_PAIRS.forEach(pr=>{ if(pr.includes(char)) [...pr].forEach(c=>ban.add(c)); });   // 反义 / 同类
+  [...w].forEach(o=>{ if(o===char) return; ban.add(o);                          // 词里别的字 + 和它们组过词的字
+    const z=ZUCI[o]; if(z){ z[0].forEach(g=>ban.add(g[0])); [...z[1]].forEach(x=>ban.add(x)); } });
+  return ban;
+}
+function picHTML(p){
+  return p[1].charAt(0)==='@'?`<div class="pc-svg">${picSvg(p[1].slice(1))}</div>`:`<div class="pc-emo">${p[1]}</div>`;
+}
+function preparePic(){
+  const char=state.currentChar, p=PIC[char], d=CHAR_DB[char];
+  if(!p||!d){ qSkip('pc'); return; }
+  const w=p[0], ws=_pcWordSet(), ban=_pcBan(char,p);
+  const first=x=>(x||'').split(/[;；,，(（]/)[0].trim().toLowerCase();
+  const pool=_quizShuffle(_levelPool().filter(c=>{
+    if(ban.has(c)) return false;
+    if(w!==char && ws.has(w.split(char).join(c))) return false;                  // 换进去也成词 → 不要
+    if(first(CHAR_DB[c].en)===first(d.en)) return false;                          // 意思一样 → 不要
+    return true;
+  }));
+  if(pool.length<3){ qSkip('pc'); return; }
+  _qShow('pc');
+  const gap='<span class="fb-gap pc-gap">　</span>';
+  const card=document.getElementById('pc-card');
+  if(card) card.innerHTML=picHTML(p)+(w!==char?`<div class="fb-zh">${[...w].map(x=>x===char?gap:x).join('')}</div>`:'');
+  if(w!==char) _qPrompt('pc','Which character goes in the <b class="fs-n">blank</b>?','أيّ حرف يملأ <b class="fs-n">الفراغ</b>؟');
+  else _qPrompt('pc','Which character matches the <b class="fs-n">picture</b>?','أيّ حرف يناسب <b class="fs-n">الصورة</b>؟');
+  const items=[{glyph:char,correct:true}].concat(pool.slice(0,3).map(c=>({glyph:c})));
+  _qOptions('pc',items,b=>_quizChoose(b,'pc','_blsCurPc',()=>{
+    document.querySelectorAll('#pc-card .pc-gap').forEach(g=>{ g.textContent=char; g.style.color='#2a9d8f'; g.style.borderBottomColor='#2a9d8f'; });
+    const fb=document.getElementById('pc-feedback');
+    const py=w!==char?p[2]:d.py, en=w!==char?p[3]:d.en;
+    if(fb) fb.innerHTML+=`<div class="zc-list"><b>${w}</b> ${py||''} <i>${(en||'').replace(/</g,'&lt;')}</i></div>`;
+    requestAnimationFrame(fitPracticeUI);
+    qDone('pc',true,1800);
+  }));
+}
+
 const DEV_ACCT={cc:'9G4',sid:'12344'};
-const DEV_TYPES=[['tn','选声调',1],['en','英文选字',1],['rs','偏旁猜意思',1],['fb','选字填空',1],['ls','听音选字',1],['hm','同音字辨析',1],['zc','组词',1],['so','词语排序',1],['dx','默写',1],['zw','找错字',1],
+const DEV_TYPES=[['tn','选声调',1],['en','英文选字',1],['rs','偏旁猜意思',1],['fb','选字填空',1],['ls','听音选字',1],['hm','同音字辨析',1],['zc','组词',1],['so','词语排序',1],['dx','默写',1],['zw','找错字',1],['pc','看图选字',1],
   ['type','电打'],['read','朗读'],['struct','选结构'],['ss','结构同异'],['lk','形近字'],['drag','拖部件'],
   ['miss','缺什么'],['count','数笔画'],['nth','第几笔'],['sname','笔画名称'],['wr','书写正误'],['write','书写']];
 function blIsDev(){
@@ -6273,6 +6398,7 @@ function devCant(t,c){
     case 'zc': return (ZUCI[c]&&ZUCI[c][0].length)?'':'在 HSK 1–4 级词表里找不到它组的两字词，出不了这题';
     case 'so': return (w&&SENT_SEG[w])?'':'例句太短（少于 3 个词）或没有例句，出不了这题';
     case 'dx': return d.py?'':'没有拼音，出不了这题';
+    case 'pc': return PIC[c]?'':'审核表里是「不出」，没有图，出不了这题（可以试 机 爬 胖 西 你）';
     case 'zw': return _zwPick(c)?'':'找不到合适的错字（形近字/同音字换进去会变成真词，或没有例句），出不了这题';
   }
   return '';
@@ -6294,7 +6420,7 @@ function devTry(t){
   }else{
     _qDoneArr[pos]=false;
   }
-  const fk={tn:'Tn',en:'En',rs:'Rs',fb:'Fb',ls:'Ls',hm:'Hm',zc:'Zc',so:'So',dx:'Dx',zw:'Zw'}[t]; if(fk) window['_blsCur'+fk]=null;
+  const fk={tn:'Tn',en:'En',rs:'Rs',fb:'Fb',ls:'Ls',hm:'Hm',zc:'Zc',so:'So',dx:'Dx',zw:'Zw',pc:'Pc'}[t]; if(fk) window['_blsCur'+fk]=null;
   devClose();
   _wiz.max=Math.max(_wiz.max,pos+1); _wiz.step=pos+1;
   qPrepare(t); wizSync(); _wizTop();
@@ -8224,7 +8350,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-256';
+  const VERSION = '部件联动-257';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

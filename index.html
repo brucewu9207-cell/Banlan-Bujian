@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-258 (2026-12-13) — 按教材练字（老师按课布置，例词用课本）+ 补 220 字 + 开发者连着做/体检 -->
+<!-- 斑斓部件 · 部件联动-259 (2026-12-14) — 选项去重 + 形近字/找错字凑满 4 个 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-258">
+<meta name="version" content="部件联动-259">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2286,7 +2286,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-258 ✦ 按教材练字（老师按课布置，例词用课本）+ 补 220 字 + 开发者连着做/体检','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-259 ✦ 选项去重 + 形近字/找错字凑满 4 个','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -5813,6 +5813,24 @@ function prepareSameStruct(){
 // ── ★ 部件联动-251：形近字——只给拼音+英文，在长得像的几个字里选出这个字 ──
 //   数据：每个字配 2–3 个 HSK1–3 里长得像的字（经典形近字组 + 换一个部件 + 笔画少的字按字形相似度），没有的字不出这题
 const LOOKALIKE={"十":["干","卡"],"大":["太","天","夫"],"日":["目","口"],"手":["毛","乎"],"米":["来","末"],"天":["大","太","夫"],"也":["他","地","她"],"来":["米","果","束"],"两":["雨","西"],"半":["羊","平"],"千":["干","于"],"元":["玩","完","院"],"门":["间","问","们"],"你":["休","体"],"妈":["码","吗"],"姐":["始","姓"],"妹":["姨","始"],"他":["地","她","也"],"她":["地","也","他"],"们":["问","间","门"],"时":["对","封","衬"],"明":["朋","期","阴"],"吗":["码","妈"],"喝":["渴","唱","喂"],"读":["请","谁"],"请":["情","晴","睛"],"认":["以","从"],"语":["请","话","课"],"话":["活","请","语"],"汉":["叔","双"],"找":["我","戏","成"],"玩":["完","元","院"],"很":["根","跟","银"],"对":["封","时","衬"],"哪":["那","啤"],"钱":["银","铁"],"钟":["种","铁"],"冷":["今","净"],"知":["如","和","加"],"住":["往","位","注"],"作":["昨","件"],"朋":["期","明","阴"],"校":["较","饺","检"],"课":["果","语"],"客":["容","家"],"字":["学","季","李"],"早":["草","半"],"是":["楚","定"],"名":["告","合"],"想":["相","您","感"],"思":["息","怎","想"],"看":["着","冒"],"热":["熊","照"],"会":["今","尝","合"],"因":["园","国","图"],"同":["周","因"],"间":["问","门","们"],"问":["间","门","们"],"这":["迟","过","送"],"进":["近","送","过"],"几":["儿","九"],"块":["快","决"],"东":["车","乐"],"边":["过","适","运"],"今":["会","冷"],"期":["朋","明","阴"],"您":["想","思","息"],"买":["头","卖"],"听":["新","所"],"唱":["喝","喂"],"到":["刮","别","刚"],"起":["超","越"],"谁":["准","难","读"],"休":["体","你"],"息":["急","怎","思"],"欢":["次","歌","饮"],"怎":["息","思","急"],"杯":["坏","环"],"题":["提","颜","顾"],"院":["玩","完","元"],"友":["左","有","右"],"孩":["刻","该"],"白":["百","自"],"新":["听","所"],"超":["越","起"],"太":["大","天","夫"],"和":["知","加","如"],"都":["邻","邮"],"公":["分","丢"],"条":["桌","朵"],"道":["送","遇","遍"],"喂":["喝","唱"],"包":["饱","跑"],"歌":["欢","次","饮"],"有":["右","左","友"],"次":["欢","歌","饮"],"左":["友","右","有"],"右":["左","有","友"],"远":["迟","运"],"近":["进","适","迟"],"过":["边","进","这"],"绍":["结","给"],"运":["远","迟"],"跑":["包","饱","跳"],"跟":["很","根","眼"],"送":["关","遇","进"],"告":["合","名"],"忘":["息","思","怎"],"教":["数","放","故"],"坏":["杯","环"],"错":["借","银"],"夫":["天","太","大"],"姓":["她","姐","姨"],"地":["他","她","也"],"体":["休","你"],"眼":["跟","根","银"],"睛":["晴","请","清"],"铁":["银","钱"],"别":["刮","到","刷"],"准":["谁","难","凉"],"备":["留","条"],"完":["玩","元","院"],"始":["姐","姓","妹"],"快":["块","决"],"情":["请","晴","清"],"意":["感","想","思"],"晴":["睛","情","清"],"阴":["明","朋","期"],"颜":["题","顾","须"],"所":["听","新"],"往":["住","注"],"着":["看","冒"],"阿":["河","阴","附"],"把":["吧","担"],"板":["饭","极","校"],"饱":["包","跑","饿"],"遍":["遇","道"],"草":["早","苹"],"衬":["封","时","对"],"成":["找","戏","或"],"迟":["远","这","近"],"持":["特","换"],"楚":["是","定"],"担":["但","把","扫"],"定":["是","楚"],"丢":["去","公"],"朵":["桌","条"],"放":["故","教","收"],"封":["衬","时","对"],"附":["阴","阿"],"该":["刻","孩"],"感":["意","想","思"],"干":["千","于","十"],"刚":["别","到","刮"],"根":["很","跟","银"],"故":["放","教","收"],"顾":["题","颜","须"],"刮":["到","别","刻"],"海":["渴","酒"],"合":["告","名"],"乎":["手","平"],"环":["坏","杯"],"活":["话","清"],"级":["极","经"],"极":["级","板"],"急":["息","怎","想"],"季":["李","学","字"],"加":["如","知","和"],"检":["脸","楼","校"],"饺":["校","较","饮"],"较":["校","饺","轻"],"接":["换","提","据"],"结":["绍","给"],"借":["错","信"],"净":["静","冷"],"决":["块","快"],"渴":["喝","满","海"],"刻":["该","孩","刮"],"蓝":["篮","蕉"],"李":["季","学","字"],"脸":["检","脏","脚"],"练":["炼","终","给"],"邻":["都","邮"],"码":["妈","吗"],"冒":["看","着"],"末":["本","米","来"],"目":["日","且"],"难":["谁","准"],"平":["半","乎"],"清":["情","晴","请"],"如":["知","加","和"],"扫":["拍","担"],"适":["近","送"],"收":["教","放","故"],"束":["来","末"],"数":["教","放","故"],"双":["汉","叔"],"提":["题","接","据"],"挺":["据","换"],"戏":["找","成"],"熊":["热","照"],"须":["顾","题","颜"],"选":["进","送"],"阳":["阴","阿"],"银":["很","根","眼"],"饮":["欢","歌","次"],"用":["周","图"],"邮":["邻","都"],"于":["干","千"],"遇":["遍","道"],"园":["国","因","图"],"越":["超","起"],"咱":["响","唱"],"照":["熊","热"],"注":["住","往"]};
+// ★ 259：选项凑满 4 个 —— 长得像的字不够时，用「有同一个部件、读音不同」的字补；再不够用同级别的字
+function _alikeFill(char,have,n,okf){
+  const d=CHAR_DB[char]||{}, out=[], used=new Set([char].concat(have));
+  const base=x=>pyParse((CHAR_DB[x]||{}).py||'').base;
+  const comps=(d.components||[]).filter(x=>x&&x.indexOf('_')<0&&x!==char);
+  const pool=_levelPool();
+  const tiers=[
+    _quizShuffle(pool.filter(x=>(LOOKALIKE[x]||[]).includes(char))),
+    _quizShuffle(pool.filter(x=>comps.length&&(CHAR_DB[x].components||[]).some(y=>comps.includes(y)))),
+    _quizShuffle(pool.slice())
+  ];
+  for(const t of tiers) for(const x of t){
+    if(out.length>=n) return out;
+    if(used.has(x)||base(x)===base(char)||(okf&&!okf(x))) continue;
+    used.add(x); out.push(x);
+  }
+  return out;
+}
 function prepareLookalike(){
   const char=state.currentChar, d=CHAR_DB[char], alike=LOOKALIKE[char];
   if(!d||!alike||alike.length<2){ qSkip('lk'); return; }
@@ -5820,7 +5838,8 @@ function prepareLookalike(){
   if(tg) tg.innerHTML=`<div class="lk-py">${d.py||''}</div><div class="lk-en">${d.en||''}</div>`;
   _qShow('lk');
   _qPrompt('lk','Which character is this?','أيّ حرف هذا؟');
-  const items=[{glyph:char,correct:true}].concat(alike.slice(0,3).map(c=>({glyph:c})));
+  const dis=alike.slice(0,3); dis.push(..._alikeFill(char,dis,3-dis.length));   // ★ 259 凑满 4 个
+  const items=[{glyph:char,correct:true}].concat(dis.map(c=>({glyph:c})));
   _qOptions('lk',items,b=>_quizChoose(b,'lk','_blsCurLk',()=>qDone('lk',true)));
 }
 
@@ -6221,7 +6240,7 @@ function _zwPick(c){
   const look=(LOOKALIKE[c]||[]).filter(ok);
   const homo=Object.keys(CHAR_DB).filter(x=>CHAR_DB[x].py===CHAR_DB[c].py&&ok(x));
   const pool=look.length?look:homo; if(!pool.length) return null;
-  return {zh,en:sen[2]||'',pos,look,homo,pool};
+  return {zh,en:sen[2]||'',pos,look,homo,pool,ok};
 }
 function prepareWrongChar(){
   const char=state.currentChar, pk=_zwPick(char);
@@ -6243,7 +6262,9 @@ function prepareWrongChar(){
         _qPrompt('zw','Which character should it be?','ما الحرف الصحيح؟');
         if(fb) fb.textContent='';
         if(opts){ opts.style.display=''; }
-        _qOptions('zw',[{glyph:char,correct:true},{glyph:wrong},{glyph:third}],bb=>_quizChoose(bb,'zw','_blsCurZw',()=>{
+        // ★ 259 凑满 4 个：再加一个长得像 / 同音的字（换进句子也不成词的）
+        const fourth=[...pk.look,...pk.homo].filter(x=>x!==wrong&&x!==third&&x!==char)[0]||_alikeFill(char,[wrong,third],1,x=>pk.ok(x)&&!pk.zh.includes(x))[0];
+        _qOptions('zw',[{glyph:char,correct:true},{glyph:wrong},{glyph:third}].concat(fourth?[{glyph:fourth}]:[]),bb=>_quizChoose(bb,'zw','_blsCurZw',()=>{
           b.textContent=char; b.classList.remove('bad'); b.classList.add('fixed'); qDone('zw',true,1600);
         }));
       }else{
@@ -6514,12 +6535,16 @@ async function prepareMissing(){
     // 干扰项：同结构的其他字、同一位置的部件
     const others=_quizShuffle(Object.keys(CHAR_DB).filter(c=>c!==char && CHAR_DB[c].structure===d.structure && CHAR_DB[c].splitRanges && CHAR_DB[c].splitRanges.length===parts.length));
     const seen=new Set([hide.map(i=>data.strokes[i]).join('|')]);
+    // ★ 259：同一个部件（比如 你/他/们 的 亻）笔画坐标略有不同，以前会被当成两个选项 → 按部件名去重
+    const _ck=(dd,i)=>[(dd.components||[])[i],(dd.compNames||[])[i]].filter(x=>x&&x.indexOf('_')<0);
+    const seenComp=new Set(_ck(d,k));
     for(const c of others){
       if(items.length>=4) break;
+      const _cc=_ck(CHAR_DB[c],k); if(_cc.some(x=>seenComp.has(x))) continue;
       const od=await loadStrokeData(c); if(char!==state.currentChar) return;
       const r=CHAR_DB[c].splitRanges[k];
       if(!od||!od.strokes||!r||r.some(i=>!od.strokes[i])) continue;
-      const key=r.map(i=>od.strokes[i]).join('|'); if(seen.has(key)) continue; seen.add(key);
+      const key=r.map(i=>od.strokes[i]).join('|'); if(seen.has(key)) continue; seen.add(key); _cc.forEach(x=>seenComp.add(x));
       items.push({html:_groupSvg(od,r), cls:'qo-stroke'});
     }
     _qPrompt('miss','Which part is missing?','ما الجزء الناقص؟');
@@ -8398,7 +8423,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-258';
+  const VERSION = '部件联动-259';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

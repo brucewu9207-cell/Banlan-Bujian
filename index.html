@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-261 (2026-12-14) — 第二例句库 545 句（填空/排序/找错不跟电打同一句） -->
+<!-- 斑斓部件 · 部件联动-262 (2026-12-14) — 自学模式加「按教材自学」 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-261">
+<meta name="version" content="部件联动-262">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -154,6 +154,32 @@ body::before{content:'';position:fixed;inset:0;background:
 .level-select-screen{position:relative;text-align:center;padding:14px;max-width:760px;margin:0 auto;background:transparent;border:none;box-shadow:none;backdrop-filter:none}
 .level-select-screen h2{font-size:1.5rem;color:#ffffff;margin-bottom:14px;letter-spacing:0.1em}
 .level-select-screen .subtitle{color:#ffffff;font-size:0.88rem;margin-bottom:14px;font-style:italic;font-family:Georgia,serif}
+/* ★ 262 按教材自学 */
+.tb-tabs{display:flex;gap:10px;justify-content:center;margin:0 auto 14px;max-width:680px}
+.tb-tab{flex:1;padding:10px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(20,40,30,.35);color:#fff;font-size:1.05rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tb-tab .lang-swap{font-size:.78em;opacity:.85}
+.tb-tab.on{background:#b5763a;border-color:#b5763a}
+.tb-panel{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.tb-row{display:grid;gap:8px;width:100%}
+.tb-books{grid-template-columns:repeat(2,1fr)}
+.tb-books button{padding:12px 8px;font-size:1.15rem;font-weight:700}
+.tb-vols{grid-template-columns:repeat(var(--tb-cols,6),1fr)}
+.tb-row button{padding:9px 4px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:1rem;cursor:pointer}
+.tb-row button.on{background:#fff;color:#243a30;font-weight:700}
+.tb-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-items:start}
+.tb-list>button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.3);background:rgba(20,40,30,.3);color:#fff;font-size:1rem;cursor:pointer;min-height:48px}
+.tb-list>button.on{background:#fff;color:#243a30;font-weight:700}
+.tb-list>button i{font-style:normal;font-size:.85em;opacity:.8;white-space:nowrap}
+.tb-list .tb-pick{grid-column:1/-1}
+@media (max-width:600px){ .tb-list{grid-template-columns:1fr} .tb-vols{grid-template-columns:repeat(var(--tb-cols-m,3),1fr)} }
+.tb-pick{background:#fbf8f1;border-radius:14px;padding:12px;color:#243a30;display:flex;flex-direction:column;gap:8px;align-items:center}
+.tb-pick-title{font-weight:700}
+.tb-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tb-chip{min-width:2.1em;text-align:center;padding:4px 6px;border-radius:8px;border:1.5px solid #374a42;background:#fff;font-size:1.35rem;cursor:pointer;user-select:none;font-family:'BLKai','Kaiti SC','KaiTi',serif}
+.tb-chip.off{opacity:.35;text-decoration:line-through;border-style:dashed}
+.tb-info{font-size:.85rem;color:#8b2c2c;text-align:center}
+.tb-go{padding:10px 28px;border-radius:12px;border:none;background:#b5763a;color:#fff;font-size:1.1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.tb-go .lang-swap{font-size:.75em}
 .level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:0 auto}
 .level-btn{
   padding:18px 14px;border:2px solid rgba(255,255,255,0.25);border-radius:var(--radius);
@@ -1904,6 +1930,19 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         </div>
         <div class="tj-btns"><button class="tj-btn-copy" onclick="blPocketCopy('https://banlan-hanzi.vercel.app/', this)">复制链接<span class="lang-en">Copy</span><span class="lang-ar" dir="rtl">نسخ</span></button><button class="tj-btn-close" onclick="tjCloseCard()">关闭<span class="lang-en">Close</span><span class="lang-ar" dir="rtl">إغلاق</span></button></div>
       </div>
+      <!-- ★ 262 按教材自学：自学模式里加「HSK 级别 / 按教材」切换 -->
+      <div class="tb-tabs"><button type="button" class="tb-tab on" data-tb="hsk" onclick="tbTab('hsk')">HSK 级别<span class="lang-swap"><span class="lang-en">HSK Levels</span><span class="lang-ar">مستويات HSK</span></span></button><button type="button" class="tb-tab" data-tb="book" onclick="tbTab('book')">📚 按教材<span class="lang-swap"><span class="lang-en">Textbook</span><span class="lang-ar">الكتاب</span></span></button></div>
+      <div class="tb-panel" id="tb-panel" style="display:none">
+        <div class="tb-row tb-books" id="tb-books"></div>
+        <div class="tb-row tb-vols" id="tb-vols"></div>
+        <div class="tb-list" id="tb-units"></div>
+        <div id="tb-pick-home" style="display:none"><div class="tb-pick" id="tb-pick" style="display:none">
+          <div class="tb-pick-title" id="tb-pick-title"></div>
+          <div class="tb-chips" id="tb-chips"></div>
+          <div class="tb-info" id="tb-info"></div>
+          <button type="button" class="tb-go" onclick="tbStart()">开始练习<span class="lang-swap"><span class="lang-en">Start</span><span class="lang-ar">ابدأ</span></span></button>
+        </div></div>
+      </div>
       <div class="level-grid">
         <button class="level-btn" onclick="startLevel(1)"><span class="level-num">HSK 1</span><span class="level-count" data-lv="1"></span></button>
         <button class="level-btn" onclick="startLevel(2)"><span class="level-num">HSK 2</span><span class="level-count" data-lv="2"></span></button>
@@ -2286,7 +2325,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-261 ✦ 第二例句库 545 句（填空/排序/找错不跟电打同一句）','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-262 ✦ 自学模式加「按教材自学」','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -3569,6 +3608,61 @@ function showHome(){
   const share=document.getElementById('search-share-btn'); if(share) share.style.display='none';
   // ★ v94:返回按钮默认始终显示(首页时点击 navBack 走 no-op),不再特意在 showHome 中隐藏
 }
+// ★ 262 按教材自学 —— 自学模式里选 教材 → 册 → 课，点字可以去掉不练的；上次选到哪一课会记住
+//   练的时候例词优先用这一课的词（同老师按课布置的任务）；成绩照自学模式（只存在这台设备上）
+var _tb={book:null,vol:null,unit:null,off:new Set()};
+function _tbUnitWord(k){ return k==='你真棒'?'单元':'课'; }
+function _tbSave(){ try{ localStorage.setItem('banlan_tb_last',JSON.stringify({book:_tb.book,vol:_tb.vol,unit:_tb.unit})); }catch(e){} }
+function tbTab(t){
+  document.querySelectorAll('.tb-tab').forEach(b=>b.classList.toggle('on',b.dataset.tb===t));
+  const g=document.querySelector('#level-select .level-grid'), p=document.getElementById('tb-panel');
+  if(g) g.style.display=(t==='hsk')?'':'none';
+  if(p) p.style.display=(t==='book')?'flex':'none';
+  try{ localStorage.setItem('banlan_tb_tab',t); }catch(e){}
+  if(t==='book'){ if(!_tb.book){ try{ const l=JSON.parse(localStorage.getItem('banlan_tb_last')||'null'); if(l&&BL_LESSONS[l.book]){ _tb.book=l.book; _tb.vol=l.vol; _tb.unit=l.unit; } }catch(e){} } tbRender(); }
+}
+function tbRender(){
+  if(typeof BL_LESSONS==='undefined') return;
+  const books=Object.keys(BL_LESSONS); if(!_tb.book) _tb.book=books[books.length-1];
+  const L=BL_LESSONS[_tb.book], vols=[...new Set(L.map(x=>x[0]))];
+  if(!vols.includes(_tb.vol)) _tb.vol=vols[0];
+  document.getElementById('tb-books').innerHTML=books.map(k=>`<button type="button" class="${k===_tb.book?'on':''}" onclick="tbPick('book','${k}')">${k}</button>`).join('');
+  // 册按年级排整齐：跨越丝路一行 6 册（手机一行 3 册），你真棒一行 4 册
+  const vb=document.getElementById('tb-vols'); vb.style.setProperty('--tb-cols',vols.length%6===0?6:Math.min(vols.length,6)); vb.style.setProperty('--tb-cols-m',vols.length%3===0?3:Math.min(vols.length,4));
+  document.getElementById('tb-vols').innerHTML=vols.map(v=>`<button type="button" class="${v===_tb.vol?'on':''}" onclick="tbPick('vol','${v}')">${v}</button>`).join('');
+  document.getElementById('tb-pick-home').appendChild(document.getElementById('tb-pick'));   // 先把字面板收回来，免得重画课表时被删掉
+  const us=L.filter(x=>x[0]===_tb.vol);
+  document.getElementById('tb-units').innerHTML=us.map(x=>`<button type="button" class="${x[1]===_tb.unit?'on':''}" onclick="tbPick('unit','${x[1]}')"><span>第${x[1]}${_tbUnitWord(_tb.book)} · ${x[2]}</span><i>${[...x[4]].length} 字</i></button>`).join('');
+  const cur=us.find(x=>x[1]===_tb.unit), pk=document.getElementById('tb-pick');
+  if(!cur){ pk.style.display='none'; document.getElementById('tb-pick-home').appendChild(pk); return; }
+  pk.style.display='flex';
+  // 选中的那一课下面直接展开字（整行），不用滑到最底下
+  const lst=document.getElementById('tb-units'), bs=[...lst.querySelectorAll(':scope>button')], k=bs.findIndex(b=>b.classList.contains('on'));
+  if(k>=0){ const cols=(getComputedStyle(lst).gridTemplateColumns||'').split(' ').filter(Boolean).length||1;   // 放在这一行的最后，两列时不会留空位
+    bs[Math.min(bs.length-1, Math.floor(k/cols)*cols+cols-1)].after(pk); }
+  document.getElementById('tb-pick-title').textContent=`${_tb.book} ${_tb.vol} 第${cur[1]}${_tbUnitWord(_tb.book)} · ${cur[2]}`;
+  const cs=[...cur[4]];
+  document.getElementById('tb-chips').innerHTML=cs.map((c,i)=>`<span class="tb-chip${_tb.off.has(i)?' off':''}" onclick="tbToggle(${i})">${c}</span>`).join('');
+  const n=cs.length-_tb.off.size;
+  document.getElementById('tb-info').innerHTML=`练 ${n} / ${cs.length} 个字 · 点字可以去掉不练的<span class="lang-swap"><span class="lang-en"> · ${n}/${cs.length} characters, tap to skip</span><span class="lang-ar"> · ${n}/${cs.length}</span></span>`;
+}
+function tbPick(k,v){
+  if(k==='book'){ _tb.book=v; _tb.vol=null; _tb.unit=null; }
+  if(k==='vol'){ _tb.vol=v; _tb.unit=null; }
+  if(k==='unit'){ _tb.unit=v; }
+  _tb.off=new Set(); _tbSave(); tbRender();
+  if(k==='unit'){ const pk=document.getElementById('tb-pick'); if(pk&&pk.scrollIntoView) pk.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+}
+function tbToggle(i){ _tb.off.has(i)?_tb.off.delete(i):_tb.off.add(i); tbRender(); }
+function tbStart(){
+  const cur=(BL_LESSONS[_tb.book]||[]).find(x=>x[0]===_tb.vol&&x[1]===_tb.unit); if(!cur) return;
+  const cs=[...cur[4]].filter((c,i)=>!_tb.off.has(i));
+  if(!cs.length){ showToast(tt('请至少留一个字','Keep at least one character','اترك حرفًا واحدًا على الأقل'),'error'); return; }
+  const inp=document.getElementById('teacher-input'); if(!inp) return;
+  window._blLesson={book:_tb.book,b:cur[0],u:cur[1],words:cur[3].split(','),text:cs.join('')};
+  inp.value=cs.join('');
+  startTeacherSession();
+}
 function showLevelSelect(){
   document.getElementById('home-screen').style.display='none';
   document.getElementById('level-select').style.display='';   // ★ 联动-142:不写死block,让CSS接管(桌面block/手机端flex)→9个HSK框在剩余空间垂直居中
@@ -3580,6 +3674,9 @@ function showLevelSelect(){
   });
   // 顶栏返回按钮：在等级选择页显示，点击回首页
   const nb=document.getElementById('nav-back-btn');if(nb)nb.style.display='block';
+  // ★ 262：回到上次用的那一页（HSK 级别 / 按教材）
+  let _t='hsk'; try{ _t=localStorage.getItem('banlan_tb_tab')||'hsk'; }catch(e){}
+  tbTab(_t==='book'?'book':'hsk');
 }
 // 统一的顶栏返回：根据当前页面智能判断回到哪一层
 function navBack(){
@@ -8472,7 +8569,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-261';
+  const VERSION = '部件联动-262';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

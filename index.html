@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-262 (2026-12-14) — 自学模式加「按教材自学」 -->
+<!-- 斑斓部件 · 部件联动-263 (2026-12-14) — 拼音/声调、书写/默写 二选一；修没拖部件时重复练同一个字 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-262">
+<meta name="version" content="部件联动-263">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2325,7 +2325,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-262 ✦ 自学模式加「按教材自学」','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-263 ✦ 拼音/声调、书写/默写 二选一；修没拖部件时重复练同一个字','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -3907,13 +3907,33 @@ function loadCharacter(char){
   // 搜索／查询模式与自学、班级模式统一：从①拼音开始，完成当前步骤后再逐步解锁②—⑤。
 }
 
+// ★ 263：第一题「选拼音 / 选声调」二选一（墨舟定）—— 抽到声调时，选项是同一个音节的四个声调（按 1→4 声排）
+//   仍走原来的拼音判对流程：对错记进拼音成绩、错题本，部件也照常在后台备好
+function _pyToneOn(char){
+  if(!window._pyTone||window._pyTone.char!==char){
+    const d=CHAR_DB[char]; let ok=false;
+    try{ ok=!!(d&&d.py&&/^[a-zü]+$/.test(pyParse(d.py).base)); }catch(e){}
+    window._pyTone={char, on: ok&&Math.random()<0.5};
+  }
+  return window._pyTone.on;
+}
 function renderPinyinOptions(char,data){
   const container=document.getElementById('pinyin-options');
   container.innerHTML='';
   container.style.display='';   // ★ 联动-13: 重置上一字 checkPinyin 选对时手机端设的 display:none
+  const _tone=_pyToneOn(char);
+  const _tt=container.closest('.card')&&container.closest('.card').querySelector('.step-title');
+  if(_tt){ if(!_tt.dataset.orig) _tt.dataset.orig=_tt.innerHTML;
+    _tt.innerHTML=_tone?'<span class="step-title-zh">① 选择声调</span><span class="lang-swap"><span class="step-title-en lang-en">Choose the Tone</span><span class="step-title-en lang-ar" dir="rtl">اختر النغمة</span></span>':_tt.dataset.orig; }
+  let options;
+  if(_tone){
+    const {base,tone}=pyParse(data.py);
+    options=(tone===0?[1,2,3,4,0]:[1,2,3,4]).map(t=>pyMark(base,t));
+  }else{
   const allPy=[...new Set(Object.values(CHAR_DB).map(d=>d.py))].filter(p=>p!==data.py);
   const distractors=allPy.sort(()=>Math.random()-0.5).slice(0,3);
-  const options=[...distractors,data.py].sort(()=>Math.random()-0.5);
+  options=[...distractors,data.py].sort(()=>Math.random()-0.5);
+  }
   options.forEach(py=>{
     const btn=document.createElement('button');
     btn.className='pinyin-btn';btn.textContent=py;
@@ -5438,6 +5458,7 @@ function resetDesktopFiveStep(){
   if(typing){ typing.classList.remove('typing-ready'); typing.innerHTML='<div class="desktop-typing-lock">🔒<br>先完成上一步<br><span class="lang-swap-block" style="font-family:Georgia;font-style:italic;font-size:.86em"><span class="lang-en">Complete the previous step first</span><span class="lang-ar" dir="rtl">أكمل الخطوة السابقة أولاً</span></span></div>'; }
   resetFirstStrokeStep();
   resetQuizSteps();   // ★ 部件联动-243
+  window._blIdxAtLoad=state.sessionIndex;   // ★ 263：记下这个字开始时的翻页计数
   buildPlan(state.currentChar);   // ★ 245：本字随机抽题
 }
 
@@ -5768,6 +5789,7 @@ function buildPlan(char){
   // ★ 260：新题看这个字有没有数据（和开发者面板同一套判断）；例句题要先知道电打出不出（不能用同一句）
   _plan=['py'].concat(fixed); window._senCache={};
   pool=pool.filter(t=>!Q_NEW.has(t)||!devCant(t,char));
+  pool=pool.filter(t=>t!=='tn'&&t!=='dx');   // ★ 263（墨舟定）：选声调↔选拼音、默写↔书写 二选一，不进随机
   const rest=[], has=t=>_plan.includes(t)||rest.includes(t);
   for(const t of _quizShuffle(pool.filter(t=>!fixed.includes(t)))){
     if(rest.length>=6-fixed.length) break;
@@ -5776,7 +5798,10 @@ function buildPlan(char){
     rest.push(t);
   }
   rest.sort((a,b)=>Q_ORDER.indexOf(a)-Q_ORDER.indexOf(b));
-  _plan=['py'].concat(fixed,rest,['write']);
+  // ★ 263：最后一题 书写 / 默写 二选一（各一半；没拼音的字只出书写）
+  const _last=(d.py&&Math.random()<0.5)?'dx':'write';
+  _pyToneOn(char);   // 第一题 拼音 / 声调 二选一（同样一半一半）
+  _plan=['py'].concat(fixed,rest,[_last]);
   _qDoneArr=_plan.map(()=>false);
   wizRebuildDots(); applyPlanTitles();
 }
@@ -5784,13 +5809,14 @@ function applyPlanTitles(){
   document.querySelectorAll('.qn[data-qn]').forEach(el=>{ const i=_plan.indexOf(el.dataset.qn); el.textContent=i>=0?(Q_MARKS[i]||String(i+1)):'·'; });
 }
 function _wizDotsHTML(){
-  return _plan.map((t,i)=>`<button class="wdot" data-s="${i+1}" onclick="wizGoto(${i+1})"><b>${Q_MARKS[i]||i+1}</b><i>${Q_LABEL[t]||''}</i></button>`).join('');
+  const _tl=t=>(t==='py'&&_pyToneOn(state.currentChar))?'声调':(Q_LABEL[t]||'');   // ★ 263 抽到声调时第一题叫「声调」
+  return _plan.map((t,i)=>`<button class="wdot" data-s="${i+1}" onclick="wizGoto(${i+1})"><b>${Q_MARKS[i]||i+1}</b><i>${_tl(t)}</i></button>`).join('');
 }
 function wizRebuildDots(){
   const nav=document.getElementById('wizard-nav'); if(!nav) return;
   nav.style.setProperty('--wiz-n', String(_plan.length));
   const box=nav.querySelector('.wizard-dots'); if(!box) return;
-  const sig=_plan.join(',');
+  const sig=_plan.join(',')+(_pyToneOn(state.currentChar)?'|tone':'');
   if(box.dataset.plan!==sig){ box.innerHTML=_wizDotsHTML(); box.dataset.plan=sig; }
 }
 // 一题答对 → 准备并解锁下一题；auto=true 时 0.65 秒后自动翻到下一题
@@ -6373,6 +6399,8 @@ function dxSubmit(){
   if(fb) fb.innerHTML='和标准字对照一下，然后点「下一步」<span class="lang-swap"><span class="lang-en"> · Compare with the model, then tap Next</span><span class="lang-ar"> · قارن مع النموذج ثم اضغط التالي</span></span>';
   requestAnimationFrame(fitPracticeUI);
   qDone('dx',false);   // 只解锁下一步，不自动翻页（给学生时间对照）
+  // ★ 263：默写是这个字的最后一题（代替书写）→ 对照 2.5 秒后照书写写完的方式收尾、进下一个字
+  if(_plan[_plan.length-1]==='dx'){ if(fb) fb.innerHTML='和标准字对照一下，马上进入下一个字<span class="lang-swap"><span class="lang-en"> · Compare with the model — next character coming</span><span class="lang-ar"> · قارن مع النموذج</span></span>'; setTimeout(()=>{ if(state.currentChar===_dx.char) _blFinishChar(); },2500); }
 }
 // ── K 找错字：例句里这个字被换成形近字（优先）或同音字；先点出错字，再从 3 个字里选对的换上去 ──
 //   换进去会变成真词的不要（用 ZUCI 里「和它挨着出现过的字」检查），例如「在→再」后面接「见」就不行
@@ -7100,34 +7128,8 @@ function startWritingQuiz(){
     if(_wSvg && !_wSvg.getAttribute('viewBox')) _wSvg.setAttribute('viewBox',`0 0 ${_wPx} ${_wPx}`);
     _writeWriter.quiz({
       // 全部写完 → 角落打勾 + 🎉 撒花庆祝
-      onComplete: ()=>{
-        // ★ Phase 4-2: 字学完, 任务模式下记录本字成绩(拼音+部件)
-        if(state.teacherMode && state.currentChar){
-          window._blsResults = window._blsResults || {};
-          var _r = { py: window._blsCurPy, comp: window._blsCurComp };
-          // ★ 部件联动-243：新题第一次对错（st=结构 sc=笔画数 sn=第几笔；没出到的题不带，电脑端目前都不带）
-          if(window._blsCurSt===true||window._blsCurSt===false) _r.st = window._blsCurSt;
-          if(window._blsCurSc===true||window._blsCurSc===false) _r.sc = window._blsCurSc;
-          if(window._blsCurSn===true||window._blsCurSn===false) _r.sn = window._blsCurSn;
-          // ★ 245：ss=结构同异 mi=缺失部件/笔画 wr=书写正误 nm=笔画名称（朗读不计）
-          ['Ss','Mi','Wr','Nm','Lk'].forEach(function(k){   // ★ 251：lk=形近字
-           var v=window['_blsCur'+k]; if(v===true||v===false) _r[k.toLowerCase()]=v; });
-          window._blsResults[state.currentChar] = _r;
-        }
-        var _shapeOK = (window._blsCurSt!==false)&&(window._blsCurSc!==false)&&(window._blsCurSn!==false)&&(window._blsCurSs!==false)&&(window._blsCurMi!==false)&&(window._blsCurWr!==false)&&(window._blsCurNm!==false)&&(window._blsCurLk!==false);   // ★ 部件联动-243：新题都第一次答对
-        // ★ 错题本(部件联动-18): 任何模式下都更新错题本(进/出/连对计数)
-        if(state.currentChar){
-          var _wbSrc = state.reviewMode ? 'review' : (state.teacherMode ? 'task' : 'free');
-          try{ WrongBook.record(state.currentChar, window._blsCurPy, window._blsCurComp, _wbSrc, _shapeOK); }catch(_e){ console.warn('[错题本] record 失败', _e); }
-        }
-        try{ var _gmAll=(window._blsCurPy!==false)&&(window._blsCurComp!==false)&&_shapeOK; Game.scoreWrite(_gmAll, state.currentChar); }catch(_gmE){ console.warn('[Game] scoreWrite 失败', _gmE); }
-        const c = document.getElementById('write-check'); if(c) c.classList.add('show');
-        // 两端统一：⑥书写是最后一步，撒花结束后自动进入下一个字。
-        celebrate();
-        setTimeout(()=>nextCharacter(),2200);
-        // ★ v64：电脑端「下一个字」按钮改到此处才点亮（原本在 mergeCharacter 拼对部件后就亮，已改为只有写对汉字后才亮）
-        const nbw=document.getElementById('next-btn-wrap'); if(nbw) nbw.style.display='block';
-      },
+      onComplete: ()=>{ _blFinishChar(); },   // ★ 263：收尾逻辑抽成 _blFinishChar()，默写做最后一题时也用它
+
     });
   }catch(err){
     console.warn('Writing quiz unavailable for', char, err);
@@ -7305,6 +7307,37 @@ function skipCharacter(){
   nextCharacter();
 }
 
+// ★ 263：一个字练完的收尾（记成绩、错题本、积分、撒花、进下一个字）——书写写完或默写做最后一题时都走这里
+function _blFinishChar(){
+        // ★ Phase 4-2: 字学完, 任务模式下记录本字成绩(拼音+部件)
+        if(state.teacherMode && state.currentChar){
+          window._blsResults = window._blsResults || {};
+          var _r = { py: window._blsCurPy, comp: window._blsCurComp };
+          // ★ 部件联动-243：新题第一次对错（st=结构 sc=笔画数 sn=第几笔；没出到的题不带，电脑端目前都不带）
+          if(window._blsCurSt===true||window._blsCurSt===false) _r.st = window._blsCurSt;
+          if(window._blsCurSc===true||window._blsCurSc===false) _r.sc = window._blsCurSc;
+          if(window._blsCurSn===true||window._blsCurSn===false) _r.sn = window._blsCurSn;
+          // ★ 245：ss=结构同异 mi=缺失部件/笔画 wr=书写正误 nm=笔画名称（朗读不计）
+          ['Ss','Mi','Wr','Nm','Lk'].forEach(function(k){   // ★ 251：lk=形近字
+           var v=window['_blsCur'+k]; if(v===true||v===false) _r[k.toLowerCase()]=v; });
+          window._blsResults[state.currentChar] = _r;
+        }
+        var _shapeOK = (window._blsCurSt!==false)&&(window._blsCurSc!==false)&&(window._blsCurSn!==false)&&(window._blsCurSs!==false)&&(window._blsCurMi!==false)&&(window._blsCurWr!==false)&&(window._blsCurNm!==false)&&(window._blsCurLk!==false);   // ★ 部件联动-243：新题都第一次答对
+        // ★ 错题本(部件联动-18): 任何模式下都更新错题本(进/出/连对计数)
+        if(state.currentChar){
+          var _wbSrc = state.reviewMode ? 'review' : (state.teacherMode ? 'task' : 'free');
+          try{ WrongBook.record(state.currentChar, window._blsCurPy, window._blsCurComp, _wbSrc, _shapeOK); }catch(_e){ console.warn('[错题本] record 失败', _e); }
+        }
+        try{ var _gmAll=(window._blsCurPy!==false)&&(window._blsCurComp!==false)&&_shapeOK; Game.scoreWrite(_gmAll, state.currentChar); }catch(_gmE){ console.warn('[Game] scoreWrite 失败', _gmE); }
+        const c = document.getElementById('write-check'); if(c) c.classList.add('show');
+        // 两端统一：⑥书写是最后一步，撒花结束后自动进入下一个字。
+        celebrate();
+        // ★ 263 修：没抽到「拖部件」的合体字，以前不会翻到下一个字（翻页计数只在拼好部件时 +1）→ 这里补上（已经 +1 过的不再加）
+        if(state.sessionIndex===window._blIdxAtLoad) state.sessionIndex++;
+        setTimeout(()=>nextCharacter(),2200);
+        // ★ v64：电脑端「下一个字」按钮改到此处才点亮（原本在 mergeCharacter 拼对部件后就亮，已改为只有写对汉字后才亮）
+        const nbw=document.getElementById('next-btn-wrap'); if(nbw) nbw.style.display='block';
+}
 function nextCharacter(){
   // ★ 错题本复习模式：按列表顺序逐字，到末尾回错题本
   if(state.reviewMode){
@@ -8569,7 +8602,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-262';
+  const VERSION = '部件联动-263';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀

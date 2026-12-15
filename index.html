@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- 斑斓部件 · 部件联动-264 (2026-12-14) — 推荐老师端改名《斑斓备字》 -->
+<!-- 斑斓部件 · 部件联动-265 (2026-12-15) — 首页改版：三本教材+长条搜索栏；作业/错题集进顶栏；反馈和汉字结构搬到入口页；读 ?lang= -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="部件联动-264">
+<meta name="version" content="部件联动-265">
 <title>斑斓练字</title>
 <meta name="theme-color" content="#55675a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1696,6 +1696,69 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
   #wizard-nav .wdot i{font-size:.78rem}
   #wizard-nav .wiz-btn{justify-content:center;font-size:1rem;padding:8px 10px}
 }
+
+/* ══ ★ 265 首页改版（墨舟定）══
+   ① 反馈 / 汉字基本结构 搬到入口页（斑斓汉字），这里不再显示
+   ② 语言按钮缩小（大的在入口页）
+   ③ 右上角：作业、错题集；上面一条长搜索栏（像谷歌）；下面三本教材 */
+#feedback-btn,#toggle-struct-btn{display:none !important}
+@media(min-width:769px){ .lang-switcher{transform:scale(.72);transform-origin:top right} }
+.home-screen{position:relative}
+.home-corner{position:absolute;top:14px;right:18px;display:flex;gap:10px;z-index:3}
+.hc-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:120px;padding:9px 16px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(20,40,30,.62);color:#fff;font-family:inherit;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(20,40,30,.25)}
+.hc-btn:hover{transform:translateY(-2px);background:rgba(20,40,30,.8);border-color:var(--bamboo-light)}
+.hc-btn.hc-wb{background:rgba(181,118,58,.9)}
+.hc-btn.hc-wb:hover{background:rgba(181,118,58,1)}
+.hc-top{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.hc-ic{font-size:1.15rem}
+.hc-zh{font-size:1.15rem;font-weight:700;letter-spacing:.06em}
+.hc-tr{font-size:.78rem;opacity:.85;font-family:Georgia,serif;font-style:italic}
+.hc-sub{font-size:.72rem;opacity:.82;line-height:1.3}
+.home-search{position:relative;z-index:2;display:flex;align-items:center;width:100%;max-width:640px;margin:0 auto 26px;background:#fff;border:1px solid rgba(20,40,30,.18);border-radius:999px;padding:5px 5px 5px 18px;box-shadow:0 4px 18px rgba(20,40,30,.18);box-sizing:border-box;transition:box-shadow .2s}
+.home-search:focus-within{box-shadow:0 6px 24px rgba(20,40,30,.32)}
+.hs-ic{width:20px;height:20px;color:#8a8577;flex:none}
+.hs-input{flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-family:inherit;font-size:1.15rem;color:var(--ink-dark);padding:10px 12px;letter-spacing:.04em;-webkit-ime-mode:active;ime-mode:active}
+.hs-input::placeholder{color:#a9a395;font-size:.95rem;letter-spacing:0}
+.hs-go{flex:none;display:flex;flex-direction:column;align-items:center;line-height:1.1;border:none;border-radius:999px;background:var(--bamboo);color:#fff;font-family:inherit;font-size:1rem;font-weight:600;padding:8px 22px;cursor:pointer}
+.hs-go .lang-swap{font-size:.7em;font-weight:400;opacity:.9}
+.hs-go:hover{background:var(--bamboo-light)}
+.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:769px){ .home-grid{width:1000px} }
+.ls-title{font-size:1.9rem;font-weight:700;color:#fff;letter-spacing:.08em;margin:2px 0 14px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.ls-title .lang-swap-block{font-size:.5em;font-weight:400;font-family:Georgia,serif;font-style:italic;opacity:.88;margin-top:2px}
+.tb-tabs,#tb-books{display:none !important}
+@media(max-width:768px){
+  .home-corner,.home-search{position:relative;z-index:3}
+  .home-corner{position:static;justify-content:flex-end;margin:0 0 10px}
+  .hc-btn{min-width:0;padding:6px 12px;border-radius:10px}
+  .hc-zh,.hc-ic{font-size:.95rem}
+  .hc-tr{font-size:.66rem}
+  .hc-sub{font-size:.6rem}
+  .home-search{margin:0 auto 14px;padding:3px 3px 3px 12px}
+  .hs-ic{width:16px;height:16px}
+  .hs-input{font-size:.95rem;padding:8px 8px}
+  .hs-input::placeholder{font-size:.75rem}
+  .hs-go{font-size:.8rem;padding:6px 14px}
+  .home-grid{grid-template-columns:1fr}
+  .home-grid .home-entry{max-width:240px}
+  .ls-title{font-size:1.35rem;margin:0 0 10px}
+}
+
+/* ★ 265：顶栏「作业」「错题集」——样式同「反馈」按钮，放在反馈原来的位置 */
+.hab-br{display:none}
+.hb-badge{display:none;position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c84b2f;color:#fff;font:700 11px/20px -apple-system,"Segoe UI",sans-serif;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2}
+@media(max-width:768px){
+  #hw-btn .tbw,#wb-btn .tbw{display:inline-flex !important;flex-direction:column;align-items:center;line-height:1.2}
+  #hw-btn .tbw-r1,#wb-btn .tbw-r1{display:inline-flex !important;align-items:center;column-gap:5px}
+  #hw-btn .tbw>.lang-swap,#wb-btn .tbw>.lang-swap{display:grid;justify-items:center;font-size:0.84em;font-weight:400;opacity:0.82}
+  #hw-btn .sl,#wb-btn .sl{display:none}
+  /* 手机：作业、错题集 固定在第二排（不折进「⋯」），各占一半 */
+  #header-actions-bar > div > .hab-br{display:block;order:6;flex-basis:100%;width:100%;height:0}
+  #header-actions-bar > div > #hw-btn,#header-actions-bar > div > #wb-btn{order:7;flex:1 1 0;min-width:0;width:auto !important;height:auto !important;min-height:42px}
+  #header-actions-bar.fold-open::after{order:8}
+  #header-actions-bar > div > .qr-wrap{order:9}
+  .hb-badge{top:-6px;right:-4px;min-width:17px;height:17px;font-size:10px;line-height:17px}
+}
 </style>
 </head>
 <body>
@@ -1752,7 +1815,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
     <div style="position:absolute;right:145px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px" onclick="event.stopPropagation()"><button id="feedback-btn" class="struct-action-btn" onclick="event.stopPropagation();openFeedback()" style="background:rgba(20,40,30,0.55);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;column-gap:6px">
       <span class="tbw"><span class="tbw-r1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>反馈</span><span class="lang-swap"><span class="lang-en"><span class="sl"> / </span>Feedback</span><span class="lang-ar"><span class="sl"> / </span>ملاحظات</span></span></span>
     </button>
-    <button id="toggle-struct-btn" class="struct-action-btn" onclick="event.stopPropagation();toggleStructBar()" style="background:rgba(20,40,30,0.55);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;column-gap:6px"><span class="tbw">汉字基本结构<span class="lang-swap"><span class="lang-en"><span class="sl"> / </span>Basic Hanzi Structures</span><span class="lang-ar"><span class="sl"> / </span>البنى الأساسية للحروف</span></span></span></button></div>
+    <button id="toggle-struct-btn" class="struct-action-btn" onclick="event.stopPropagation();toggleStructBar()" style="background:rgba(20,40,30,0.55);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;column-gap:6px"><span class="tbw">汉字基本结构<span class="lang-swap"><span class="lang-en"><span class="sl"> / </span>Basic Hanzi Structures</span><span class="lang-ar"><span class="sl"> / </span>البنى الأساسية للحروف</span></span></span></button><i class="hab-br" aria-hidden="true"></i><button id="hw-btn" class="struct-action-btn" onclick="event.stopPropagation();BLS.onCardClick()" style="background:rgba(20,40,30,0.55);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;column-gap:6px;position:relative"><span class="tbw"><span class="tbw-r1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="14" x2="15.5" y2="14"/></svg>作业</span><span class="lang-swap"><span class="lang-en"><span class="sl"> / </span>Homework</span><span class="lang-ar"><span class="sl"> / </span>الواجبات</span></span></span><span class="hb-badge" id="hb-hw"></span></button><button id="wb-btn" class="struct-action-btn" onclick="event.stopPropagation();showWrongBook()" style="background:rgba(20,40,30,0.55);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;column-gap:6px;position:relative"><span class="tbw"><span class="tbw-r1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><line x1="9" y1="8" x2="15" y2="8"/></svg>错题集</span><span class="lang-swap"><span class="lang-en"><span class="sl"> / </span>Mistakes</span><span class="lang-ar"><span class="sl"> / </span>الأخطاء</span></span></span><span class="hb-badge" id="hb-wb"></span></button></div>
     <div style="position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px" onclick="event.stopPropagation()"><button id="nav-back-btn" class="struct-action-btn nav-home-btn" onclick="event.stopPropagation();navBack()" style="background:var(--bamboo);border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;column-gap:6px"><span class="tb-col"><span class="nav-home-row1"><svg class="nav-home-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>返回主页</span></span><span class="lang-swap-block"><span class="lang-en">Home</span><span class="lang-ar" dir="rtl">الرئيسية</span></span></span></button><span class="qr-wrap" style="position:relative;display:inline-flex;align-items:center"><button id="qr-btn" class="struct-action-btn" onclick="event.stopPropagation();toggleQR()" style="background:rgba(20,40,30,0.55);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;column-gap:6px"><span class="tb-col"><span>二维码</span><span class="lang-swap-block"><span class="lang-en">QR Code</span><span class="lang-ar" dir="rtl">رمز QR</span></span></span> <svg id="qr-chevron" class="qr-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></button><div id="qr-popover" class="qr-popover" onclick="event.stopPropagation()"><div class="qr-title">扫码访问<span class="lang-swap"><span class="lang-en"> · Scan to open</span><span class="lang-ar"> · امسح للدخول</span></span></div><img src="data:image/png;base64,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" alt="斑斓练字 二维码" class="qr-img"><a class="qr-url" href="https://banlan-bujian.vercel.app/" target="_blank" rel="noopener">banlan-bujian.vercel.app</a><div class="qr-pop-btns"><button class="qr-pop-copy" onclick="blPocketCopy('https://banlan-bujian.vercel.app/', this)">复制链接<span class="lang-en">Copy</span><span class="lang-ar" dir="rtl">نسخ</span></button><button class="qr-pop-close" onclick="toggleQR()">关闭<span class="lang-en">Close</span><span class="lang-ar" dir="rtl">إغلاق</span></button></div></div></span><span id="gm-stat-bar" class="gm-stat-top gm-bar-pill gm-bar-stat" title="点开看成就 / Achievements"></span><span id="gm-combo-bar" class="gm-combo gm-bar-pill gm-bar-combo"></span></div>
     <svg class="struct-bar-chevron" id="struct-chevron" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
   </div>
@@ -1874,45 +1937,29 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         <div class="deco-merge-char" id="deco-merge-char"></div>
         <div class="deco-merge-pinyin" id="deco-merge-pinyin"></div>
       </div>
+      <!-- ★ 265 首页改版（墨舟定）：右上角「作业」「错题集」；上面一条长搜索栏；下面三本教材 -->
+      <!-- ★ 265：作业 / 错题集 已搬到顶栏（反馈按钮原来的位置）；这两行小字留着给原程序写任务数、复习数（不显示） -->
+      <div style="display:none"><span id="bls-entry-desc"></span><span id="wb-home-desc"></span></div>
+      <div class="home-search">
+        <svg class="hs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input id="teacher-input" class="hs-input" type="text" placeholder="输入汉字或词语，如：你好吗" enterkeyhint="search" onkeydown="if(event.key==='Enter')startTeacherSession()">
+        <button type="button" class="hs-go" onclick="startTeacherSession()">搜索<span class="lang-swap"><span class="lang-en">Search</span><span class="lang-ar">بحث</span></span></button>
+      </div>
       <div class="home-grid">
-        <!-- 入口 1：班级模式(BLS 模块) -->
-        <button class="home-entry" id="bls-entry-card" onclick="BLS.onCardClick()">
-          <div class="home-entry-header">
-            <span class="home-entry-icon">🧑‍🏫</span>
-            <span class="home-entry-zh">班级模式</span>
-          </div>
-          <div class="lang-swap-block"><div class="home-entry-en lang-en">Class Mode</div><div class="home-entry-en lang-ar" dir="rtl">وضع الفصل</div></div>
-          <div class="home-entry-desc entry-sub" id="bls-entry-desc"><div class="es-zh">点此加入班级</div><div class="lang-en">Join a class</div><div class="lang-ar" dir="rtl">انضمّ إلى فصل</div></div>
+        <button class="home-entry home-book" onclick="openBook('跨越丝路')">
+          <div class="home-entry-header"><span class="home-entry-icon">🐫</span><span class="home-entry-zh">跨越丝路</span></div>
+          <div class="lang-swap-block"><div class="home-entry-en lang-en">Across the Silk Road</div><div class="home-entry-en lang-ar" dir="rtl">عبر طريق الحرير</div></div>
+          <div class="home-entry-desc entry-sub" data-bk="跨越丝路"></div>
         </button>
-        <!-- 入口 2：自学模式(HSK 分级挑战) -->
-        <button class="home-entry" onclick="showLevelSelect()">
-          <div class="home-entry-header">
-            <span class="home-entry-icon">🏋️</span>
-            <span class="home-entry-zh">自学模式</span>
-          </div>
-          <div class="lang-swap-block"><div class="home-entry-en lang-en">Self-study Mode</div><div class="home-entry-en lang-ar" dir="rtl">وضع التعلّم الذاتي</div></div>
-          <div class="home-entry-desc entry-sub"><div class="es-zh">HSK分级挑战</div><div class="lang-en">HSK Level Challenge</div><div class="lang-ar" dir="rtl">تحدّي مستويات HSK</div></div>
+        <button class="home-entry home-book" onclick="openBook('你真棒')">
+          <div class="home-entry-header"><span class="home-entry-icon">🌟</span><span class="home-entry-zh">你真棒</span></div>
+          <div class="lang-swap-block"><div class="home-entry-en lang-en">You're Great</div><div class="home-entry-en lang-ar" dir="rtl">أنت رائع</div></div>
+          <div class="home-entry-desc entry-sub" data-bk="你真棒"></div>
         </button>
-        <!-- 入口 3：请输入字/词 -->
-        <div class="home-entry home-entry-input">
-          <div class="home-entry-header">
-            <span class="home-entry-icon">🔍</span>
-            <span class="home-entry-zh">搜索模式</span>
-          </div>
-          <div class="lang-swap-block"><div class="home-entry-en lang-en">Search Mode</div><div class="home-entry-en lang-ar" dir="rtl">وضع البحث</div></div>
-          <div class="home-input-row">
-            <input id="teacher-input" class="teacher-input" type="text" placeholder="如：你好吗" onkeydown="if(event.key==='Enter')startTeacherSession()">
-            <button class="teacher-go" onclick="startTeacherSession()"><span>搜索</span><span class="lang-swap-block"><span class="lang-en">Search</span><span class="lang-ar" dir="rtl">بحث</span></span></button>
-          </div>
-        </div>
-        <!-- ★ 部件联动-18: 入口 4 错题集 -->
-        <button class="home-entry wb-home-card" id="wb-entry-card" onclick="showWrongBook()">
-          <div class="home-entry-header">
-            <span class="home-entry-icon">📒</span>
-            <span class="home-entry-zh">错题集</span>
-          </div>
-          <div class="lang-swap-block"><div class="home-entry-en lang-en">Mistake Book</div><div class="home-entry-en lang-ar" dir="rtl">مجموعة الأخطاء</div></div>
-          <div class="home-entry-desc entry-sub" id="wb-home-desc"><div class="es-zh">暂无错题</div><div class="lang-en">All clear</div><div class="lang-ar" dir="rtl">لا أخطاء</div></div>
+        <button class="home-entry home-book" onclick="openBook('hsk')">
+          <div class="home-entry-header"><span class="home-entry-icon">📘</span><span class="home-entry-zh">新HSK</span></div>
+          <div class="lang-swap-block"><div class="home-entry-en lang-en">New HSK</div><div class="home-entry-en lang-ar" dir="rtl">HSK الجديد</div></div>
+          <div class="home-entry-desc entry-sub"><div class="es-zh">按级别练字</div><div class="lang-en">Practice by level</div><div class="lang-ar" dir="rtl">تدرّب حسب المستوى</div></div>
         </button>
       </div>
     </div>
@@ -1930,7 +1977,8 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
         </div>
         <div class="tj-btns"><button class="tj-btn-copy" onclick="blPocketCopy('https://banlan-hanzi.vercel.app/?teacher', this)">复制链接<span class="lang-en">Copy</span><span class="lang-ar" dir="rtl">نسخ</span></button><button class="tj-btn-close" onclick="tjCloseCard()">关闭<span class="lang-en">Close</span><span class="lang-ar" dir="rtl">إغلاق</span></button></div>
       </div>
-      <!-- ★ 262 按教材自学：自学模式里加「HSK 级别 / 按教材」切换 -->
+      <div class="ls-title" id="ls-title"></div>
+      <!-- ★ 262 按教材自学：自学模式里加「HSK 级别 / 按教材」切换（265 起切换条隐藏，由首页三本教材决定） -->
       <div class="tb-tabs"><button type="button" class="tb-tab on" data-tb="hsk" onclick="tbTab('hsk')">HSK 级别<span class="lang-swap"><span class="lang-en">HSK Levels</span><span class="lang-ar">مستويات HSK</span></span></button><button type="button" class="tb-tab" data-tb="book" onclick="tbTab('book')">📚 按教材<span class="lang-swap"><span class="lang-en">Textbook</span><span class="lang-ar">الكتاب</span></span></button></div>
       <div class="tb-panel" id="tb-panel" style="display:none">
         <div class="tb-row tb-books" id="tb-books"></div>
@@ -2325,7 +2373,7 @@ body.lang-mode-ar .step-title .lang-swap>.lang-ar{display:block!important;visibi
 
 
 <script>
-console.log('%c斑斓部件 · 部件联动-264 ✦ 推荐老师端改名《斑斓备字》','color:#b5763a;font-weight:bold;font-size:13px');
+console.log('%c斑斓部件 · 部件联动-265 ✦ 首页改版：三本教材+长条搜索栏；作业/错题集进顶栏；反馈和汉字结构搬到入口页；读 ?lang=','color:#b5763a;font-weight:bold;font-size:13px');
 // ============================================================
 // 汉字数据库 HSK1
 // ============================================================
@@ -3612,7 +3660,7 @@ function showHome(){
 //   练的时候例词优先用这一课的词（同老师按课布置的任务）；成绩照自学模式（只存在这台设备上）
 var _tb={book:null,vol:null,unit:null,off:new Set()};
 function _tbUnitWord(k){ return k==='你真棒'?'单元':'课'; }
-function _tbSave(){ try{ localStorage.setItem('banlan_tb_last',JSON.stringify({book:_tb.book,vol:_tb.vol,unit:_tb.unit})); }catch(e){} }
+function _tbSave(){ try{ const v=JSON.stringify({book:_tb.book,vol:_tb.vol,unit:_tb.unit}); localStorage.setItem('banlan_tb_last',v); localStorage.setItem('banlan_tb_last_'+_tb.book,v); }catch(e){} }
 function tbTab(t){
   document.querySelectorAll('.tb-tab').forEach(b=>b.classList.toggle('on',b.dataset.tb===t));
   const g=document.querySelector('#level-select .level-grid'), p=document.getElementById('tb-panel');
@@ -3663,6 +3711,34 @@ function tbStart(){
   inp.value=cs.join('');
   startTeacherSession();
 }
+// ★ 265 首页点教材：跨越丝路 / 你真棒 → 直接进这本书的选课；新HSK → 现在的 HSK 分级练习
+function openBook(k){
+  showLevelSelect();
+  const ls=document.getElementById('level-select'), t=document.getElementById('ls-title');
+  if(k==='hsk'){
+    if(t) t.innerHTML='📘 新HSK<span class="lang-swap-block"><span class="lang-en">New HSK</span><span class="lang-ar" dir="rtl">HSK الجديد</span></span>';
+    tbTab('hsk');
+  }else{
+    if(_tb.book!==k){
+      _tb.book=k; _tb.vol=null; _tb.unit=null; _tb.off=new Set();
+      try{ const l=JSON.parse(localStorage.getItem('banlan_tb_last_'+k)||localStorage.getItem('banlan_tb_last')||'null'); if(l&&l.book===k){ _tb.vol=l.vol; _tb.unit=l.unit; } }catch(e){}
+    }
+    const en={'跨越丝路':'Across the Silk Road','你真棒':"You're Great"}[k]||'', ar={'跨越丝路':'عبر طريق الحرير','你真棒':'أنت رائع'}[k]||'';
+    if(t) t.innerHTML=(k==='跨越丝路'?'🐫 ':'🌟 ')+k+'<span class="lang-swap-block"><span class="lang-en">'+en+'</span><span class="lang-ar" dir="rtl">'+ar+'</span></span>';
+    tbTab('book');
+  }
+  if(ls) ls.scrollTop=0; window.scrollTo(0,0);
+}
+// 首页教材卡片下面的小字：几册 · 几课
+function fillBookCards(){
+  if(typeof BL_LESSONS==='undefined') return;
+  document.querySelectorAll('.home-entry-desc[data-bk]').forEach(function(el){
+    const L=BL_LESSONS[el.dataset.bk]; if(!L) return;
+    const vols=[...new Set(L.map(x=>x[0]))], w=_tbUnitWord(el.dataset.bk);
+    el.innerHTML='<div class="es-zh">'+vols[0]+'–'+vols[vols.length-1]+' · '+L.length+' '+w+'</div><div class="lang-en">'+vols[0]+'–'+vols[vols.length-1]+' · '+L.length+' lessons</div><div class="lang-ar" dir="rtl">'+L.length+' دروس</div>';
+  });
+}
+function _hbSet(id,n){ var b=document.getElementById(id); if(!b) return; b.textContent=n>99?'99+':String(n); b.style.display=n>0?'flex':'none'; }
 function showLevelSelect(){
   document.getElementById('home-screen').style.display='none';
   document.getElementById('level-select').style.display='';   // ★ 联动-142:不写死block,让CSS接管(桌面block/手机端flex)→9个HSK框在剩余空间垂直居中
@@ -7477,6 +7553,7 @@ function updateWrongBookBadge(){
   var d = document.getElementById('wb-home-desc');
   if(!d) return;
   function sub(zh,en,ar){return '<div class="es-zh">'+zh+'</div><div class="lang-en">'+en+'</div><div class="lang-ar" dir="rtl">'+ar+'</div>';}
+  if(typeof _hbSet==='function') _hbSet('hb-wb', n);   // ★ 265：顶栏「错题集」红点=今天该复习几个
   if(m === 0){ d.innerHTML = sub('暂无错题','All clear','لا أخطاء'); }
   else if(n > 0){ d.innerHTML = sub('今天该复习 ' + n + ' 个', n + ' due today', 'للمراجعة اليوم: ' + n); }
   else { d.innerHTML = sub('今日已清 · 共 ' + m + ' 个', 'All done today · ' + m, 'تم اليوم · ' + m); }
@@ -7911,7 +7988,7 @@ function initDeco(){
   // ★ v88:safeRect 从"整个 grid 的大矩形"改为"每张卡片各自的 rect"数组
   //        意义:grid 100% 宽,但卡片实际只占 308 宽(手机端) — 旧逻辑禁止部件落到卡片左右两侧的留白和卡片之间的 gap
   //        新逻辑只规避每张卡片本身,允许部件落到卡片"周围"和"之间"
-  const entries = home.querySelectorAll('.home-grid .home-entry');
+  const entries = home.querySelectorAll('.home-grid .home-entry, .home-corner .hc-btn, .home-search');   // ★ 265:右上角作业/错题集、搜索栏也要躲开
   const safeRects = [...entries].map(el => {
     const r = el.getBoundingClientRect();
     return {x: r.left, y: r.top, w: r.width, h: r.height};
@@ -8543,6 +8620,7 @@ window._origLocked = document.getElementById('locked-overlay').innerHTML;
 window._origWordLocked = document.getElementById('word-locked').innerHTML;
 switchMode('learn');
 showHome();
+try{ fillBookCards(); }catch(e){}
 // 分享链接带 hanzi 参数；打开后自动进入同一组搜索练习。
 try{
   var _sp=new URLSearchParams(location.search);
@@ -8602,7 +8680,7 @@ try{
 (function(global){
   'use strict';
 
-  const VERSION = '部件联动-264';
+  const VERSION = '部件联动-265';
 
   // ─── 配置 ──────────────────────────────────────────────────
   const BLS_API_BASE = 'https://banlan-api.bruce-wu9207.workers.dev/api';  // ★ 带 /api 前缀
@@ -9736,6 +9814,7 @@ try{
     if(!el) return;
     function sub(zh,en,ar){return '<div class="es-zh">'+zh+'</div><div class="lang-en">'+en+'</div><div class="lang-ar" dir="rtl">'+ar+'</div>';}
     if(!state.studentCode){
+      if(typeof _hbSet==='function') _hbSet('hb-hw', 0);
       el.innerHTML = sub('点此加入班级','Join a class','انضمّ إلى فصل');
       return;
     }
@@ -9743,6 +9822,7 @@ try{
       return !state.completedTasks.includes(t.taskId);
     }).length;
     const code = escapeHtml(state.classCode);
+    if(typeof _hbSet==='function') _hbSet('hb-hw', newCount);   // ★ 265：顶栏「作业」红点=新任务数
     if(newCount > 0){
       el.innerHTML = sub(code + ' · 🔴 ' + newCount + ' 个新任务', code + ' · ' + newCount + ' new tasks', code + ' · ' + newCount + ' جديدة');
     } else {
@@ -10179,7 +10259,9 @@ window.addEventListener('load',function(){try{Game.init();}catch(e){console.warn
 /* ⑧ 语言切换:中文恒显,切换英文/阿语;记忆到 banlanLang,默认 en */
 (function(){
   var KEY='banlanLang';
-  var savedLang=(function(){try{return localStorage.getItem(KEY)||'en';}catch(e){return 'en';}})();
+  var savedLang=(function(){try{var q=new URLSearchParams(location.search).get('lang');   /* ★ 265：入口页点进来会带 ?lang= */
+    if(q==='en'||q==='ar'){localStorage.setItem(KEY,q);return q;}
+    return localStorage.getItem(KEY)||'en';}catch(e){return 'en';}})();
   function ensureClass(){var b=document.body;if(!b)return;b.classList.remove('lang-mode-en','lang-mode-ar');b.classList.add('lang-mode-'+savedLang);}
   if(document.body)ensureClass();else document.addEventListener('DOMContentLoaded',ensureClass);
   window.setBilingualLang=function(lang){
